@@ -7,76 +7,65 @@
 <meta name="description" content="مركز سلوى السبكي لتحفيظ القرآن الكريم بأم درمان، للشيخة د. رحاب حجازي: تحفيظ القرآن، متون العقيدة، فقه المرأة، برنامج رِكاز لتأهيل طالبة العلم، واليوم العلمي كل سبت.">
 <link rel="icon" href="assets/logo.svg">
 <style>
-:root{--pink:#9d1450;--pink2:#d6336c;--gold:#c9a227;--gold2:#e8c766;--cream:#fff8f6;--ink:#3d2430;--muted:#7d6470;--line:#f0dcc8}
+:root{--pink:#9d1450;--pink2:#c2185b;--gold:#b8912a;--gold2:#e8c766;--ink:#43303a;--muted:#8a707c;--line:#f3e2d8;--soft:#fdf7f4}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:"Noto Naskh Arabic","Traditional Arabic",Tahoma,serif;background:var(--cream);color:var(--ink);line-height:1.95;font-size:18px}
-h1,h2,h3{line-height:1.55;color:var(--pink);margin:0 0 .45em}
-a{color:inherit}.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
-header{position:sticky;top:0;z-index:20;background:rgba(255,248,246,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
-.nav{display:flex;align-items:center;gap:12px;padding:8px 0;flex-wrap:wrap}
-.nav img{height:58px}.nav b{color:var(--pink);font-size:1.05rem;line-height:1.4}
-.nav span{display:block;color:#8a6d14;font-size:.85rem}
-.nav nav{margin-inline-start:auto;display:flex;gap:16px;flex-wrap:wrap;font-size:.95rem}
-.nav nav a{text-decoration:none;color:var(--pink)}.nav nav a:hover{color:var(--gold)}
-.hero{text-align:center;padding:38px 0 48px;position:relative;overflow:hidden;color:#fdeef4;
- background:radial-gradient(circle at 14% 6%,rgba(232,199,102,.28),transparent 28%),radial-gradient(circle at 86% 16%,rgba(214,51,108,.42),transparent 32%),linear-gradient(180deg,#3a1024,#200a14)}
-.hero-logos{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap}
-.hero img.logo{width:min(470px,92vw);height:auto;filter:drop-shadow(0 14px 34px rgba(0,0,0,.45))}
-.official{background:#fff;border-radius:20px;padding:10px;box-shadow:0 14px 34px rgba(0,0,0,.4)}
-.official img{display:block;border-radius:12px}
-.hero .official img{width:min(245px,68vw);height:auto}
-.poster{margin:20px auto 0;max-width:330px;text-align:center}
-.poster img{width:100%;height:auto;border-radius:16px;border:1.5px solid var(--gold2);box-shadow:0 8px 26px rgba(157,20,80,.18)}
-.poster figcaption{color:var(--muted);font-size:.92rem;margin-top:8px}
-.hero h1{font-size:clamp(1.7rem,5vw,2.7rem);margin-top:14px;color:#e8c766}
-.hero .lead{max-width:760px;margin:0 auto 22px;color:#f6d7e4;font-size:1.12rem}
-.hero .badge{background:rgba(255,255,255,.08);border-color:rgba(232,199,102,.5);color:#f0d27a}
-.btn{display:inline-block;padding:11px 30px;border-radius:999px;text-decoration:none;font-weight:bold;margin:4px}
-.btn.gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#33270a}
-.btn.pink{background:linear-gradient(135deg,var(--pink2),var(--pink));color:#fff}
-.btn.ghost{border:1.5px solid var(--pink2);color:var(--pink);background:#fff}
-.badges{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:20px 0 8px}
-.badge{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 18px;color:var(--pink);font-size:.95rem}
-section{padding:44px 0}section.alt{background:#fdf0f5}
-section h2{text-align:center;font-size:1.85rem}
-.orn{text-align:center;color:var(--gold);letter-spacing:8px;margin:-8px 0 14px}
-.sub{text-align:center;color:var(--muted);max-width:780px;margin:0 auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:26px}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 3px 14px rgba(157,20,80,.07)}
-.card h3{font-size:1.2rem}.card p{margin:0;color:var(--muted)}
-.card .ic{font-size:1.6rem;color:var(--gold);display:block;margin-bottom:6px}
-.quote{background:linear-gradient(160deg,#fff,#fdf6e3);border:1.5px solid var(--gold2);border-radius:20px;padding:30px 34px;margin-top:28px;position:relative}
-.quote::before{content:"❝";position:absolute;top:-26px;inset-inline-start:26px;font-size:3.2rem;color:var(--gold);background:var(--cream);padding:0 10px}
-section.alt .quote::before{background:#fdf0f5}
-.quote p{font-size:1.13rem;line-height:2.15;margin:0}
-.quote footer{margin-top:16px;color:var(--pink);font-weight:bold}
-.quote footer span{display:block;color:var(--muted);font-weight:normal;font-size:.95rem}
-ul.books{list-style:none;padding:0;margin:24px auto 0;max-width:860px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
-ul.books li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 18px}
-ul.books li::before{content:"◆";color:var(--gold);margin-inline-end:10px;font-size:.75em}
-.feature{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:26px}
-.feature .card{border-top:5px solid var(--gold)}
-.feature .card.pink{border-top-color:var(--pink2)}
-.time{font-size:1.5rem;color:#8a6d14;font-weight:bold}
-.note{background:#fdf6e3;border:1px solid var(--line);border-radius:16px;padding:18px 24px;margin-top:24px;text-align:center}
-.photo{max-width:420px;margin:26px auto 0;text-align:center}
-.photo img{width:100%;border-radius:20px;border:1.5px solid var(--gold2);box-shadow:0 8px 26px rgba(157,20,80,.18)}
-.photo figcaption{color:var(--muted);font-size:.95rem;margin-top:8px}
-ul.notes{list-style:none;padding:0;margin:0;text-align:start}
-ul.notes li{padding:6px 0}
-ul.notes li::before{content:"◆";color:var(--gold);margin-inline-end:10px;font-size:.75em}
-.channels{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:24px}
-footer.site{background:#200a14;color:#fdeef4;text-align:center;padding:34px 18px 42px}
-footer.site img{width:260px;border-radius:16px}
-.foot-logos{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap}
-footer.site .official img{width:170px;height:auto}
-footer.site a{color:var(--gold2)}
-@media(max-width:640px){body{font-size:17px}.nav nav{display:none}.quote{padding:24px 20px}}
+body{margin:0;font-family:"Noto Naskh Arabic","Traditional Arabic",Tahoma,serif;background:#fff;color:var(--ink);line-height:2;font-size:18px}
+h1,h2,h3{line-height:1.6;color:var(--pink);margin:0 0 .4em;font-weight:bold}
+a{color:inherit}.wrap{max-width:820px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:12px;padding:10px 0}
+.nav img{height:46px;width:auto}.nav b{color:var(--pink);font-size:1rem;line-height:1.4}
+.nav span{display:block;color:var(--gold);font-size:.82rem}
+.nav nav{margin-inline-start:auto;display:flex;gap:18px;font-size:.95rem}
+.nav nav a{text-decoration:none;color:var(--muted)}.nav nav a:hover{color:var(--pink)}
+.hero{text-align:center;padding:64px 0 72px;background:linear-gradient(180deg,#fdf0f5,#fff8f3);border-bottom:1px solid var(--line)}
+.hero-logo{display:block;margin:0 auto 30px;width:min(520px,88vw);height:auto}
+.hero h1{font-size:clamp(1.6rem,5vw,2.4rem);margin:0 0 10px}
+.hero .rule{width:72px;height:2px;background:var(--gold2);margin:18px auto}
+.hero .lead{max-width:640px;margin:0 auto 28px;color:var(--muted);font-size:1.08rem}
+.btn{display:inline-block;padding:10px 30px;border-radius:999px;text-decoration:none;font-weight:bold;margin:4px;font-size:.98rem}
+.btn.pink{background:var(--pink);color:#fff}
+.btn.ghost{border:1.5px solid var(--gold2);color:var(--pink);background:#fff}
+section{padding:64px 0}section.alt{background:var(--soft)}
+section h2{text-align:center;font-size:1.7rem;margin-bottom:8px}
+section h2::after{content:"";display:block;width:56px;height:2px;background:var(--gold2);margin:14px auto 26px}
+.sub{text-align:center;color:var(--muted);max-width:680px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:30px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}
+.card h3{font-size:1.15rem}.card p{margin:0;color:var(--muted);font-size:.97rem}
+.quote{border-inline-start:3px solid var(--gold2);background:#fff;padding:8px 26px;margin:36px 0 0}
+.quote p{font-size:1.08rem;line-height:2.2;margin:0}
+.quote footer{margin-top:14px;color:var(--pink);font-weight:bold}
+.quote footer span{display:block;color:var(--muted);font-weight:normal;font-size:.93rem}
+ul.books{list-style:none;padding:0;margin:26px auto 0;max-width:640px}
+ul.books li{padding:10px 4px;border-bottom:1px solid var(--line)}
+ul.books li:last-child{border-bottom:none}
+ul.books li::before{content:"◆";color:var(--gold2);margin-inline-end:12px;font-size:.7em}
+.feature{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:30px}
+.time{font-size:1.25rem;color:var(--gold);font-weight:bold}
+.note{border:1px solid var(--line);border-radius:14px;padding:20px 28px;margin-top:28px;background:#fff}
+ul.notes{list-style:none;padding:0;margin:0}
+ul.notes li{padding:5px 0;color:var(--muted)}
+ul.notes li::before{content:"◆";color:var(--gold2);margin-inline-end:12px;font-size:.7em}
+.photo,.poster{max-width:380px;margin:30px auto 0;text-align:center}
+.photo img,.poster img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+.photo figcaption,.poster figcaption{color:var(--muted);font-size:.92rem;margin-top:8px}
+.channels{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+footer.site{border-top:1px solid var(--line);background:#fff;color:var(--muted);text-align:center;padding:44px 18px 50px}
+.foot-logos{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;margin-bottom:20px}
+.foot-logos img{height:92px;width:auto;max-width:40vw;object-fit:contain;border-radius:10px}
+footer.site a{color:var(--pink);text-decoration:none}
+@media(max-width:640px){body{font-size:17px}.nav nav{display:none}section{padding:48px 0}.hero{text-align:center;padding:64px 0 72px;background:linear-gradient(180deg,#fdf0f5,#fff8f3);border-bottom:1px solid var(--line)}.hero-logo{display:block;margin:0 auto 30px;width:min(520px,88vw);height:auto}}
+.about-logo{display:block;margin:34px auto 0;height:170px;width:auto;max-width:80vw;border-radius:14px}
+.rekaz-logo{position:relative;width:min(340px,84vw);margin:6px auto 28px}
+.rekaz-logo img{width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--line)}
+.rekaz-logo .soon{position:absolute;top:14px;inset-inline-start:14px;background:var(--pink);color:#fff;font-weight:bold;padding:4px 18px;border-radius:999px;font-size:.95rem;box-shadow:0 4px 14px rgba(157,20,80,.35)}
+.rekaz-h{text-align:center;font-size:1.3rem;margin:36px 0 4px}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
-  <img src="assets/logo.svg" alt="شعار مركز سلوى السبكي">
+  <img src="assets/alsubki-logo.png" alt="شعار مركز سلوى السبكي">
   <div><b>مركز سلوى السبكي</b><span>لتحفيظ القرآن الكريم</span></div>
   <nav>
     <a href="#about">عن الشيخة</a><a href="#programs">برامج المركز</a><a href="#rekaz">رِكاز</a>
@@ -85,19 +74,17 @@ footer.site a{color:var(--gold2)}
 </div></header>
 
 <div class="hero"><div class="wrap">
-  <div class="hero-logos">
-    <img class="logo" src="assets/rehab-logo.svg" alt="شعار الشيخة د. رحاب حجازي">
-    <div class="official"><img src="assets/alsubki-logo.png" alt="الشعار الرسمي لمركز سلوى السبكي لتحفيظ القرآن الكريم وتدريس علومه"></div>
-  </div>
+  <img class="hero-logo" src="assets/alsubki-logo.png" alt="شعار مركز سلوى السبكي لتحفيظ القرآن الكريم وتدريس علومه">
   <h1>مركز سلوى السبكي لتحفيظ القرآن الكريم</h1>
-  <p class="lead">للشيخة د. رحاب حجازي — دارٌ لتعليم القرآن الكريم والعقيدة والسنة للنساء، تجمع بين الحفظ والتأصيل العلمي والتربية على منهج السلف الصالح، في حي النهضة بأم درمان.</p>
-  <div class="badges"><span class="badge">تحفيظ القرآن الكريم</span><span class="badge">متون العقيدة</span><span class="badge">فقه المرأة</span><span class="badge">برنامج رِكاز</span></div>
-  <p><a class="btn gold" href="#programs">برامج المركز</a><a class="btn pink" href="https://t.me/rehabhjazy" target="_blank" rel="noopener">قناة الإسلام والسنة</a></p>
+  <div class="rule"></div>
+  <p class="lead">للشيخة د. رحاب حجازي — تعليم القرآن الكريم والعقيدة والسنة للنساء في حي النهضة بأم درمان.</p>
+  <p><a class="btn pink" href="#about">تعرّفي على المركز ↓</a></p>
 </div></div>
 
 <section id="about"><div class="wrap">
-  <h2>عن الشيخة د. رحاب حجازي</h2><div class="orn">◆ ◆ ◆</div>
+  <h2>عن الشيخة د. رحاب حجازي</h2>
   <p class="sub">معلمة سودانية سلفية، أستاذ مساعد بجامعة القرآن الكريم والعلوم الإسلامية، تلقّت العلم في المدينة المنورة على أيدي عدد من العلماء والمشايخ، وهي من تلميذات شيختها سلوى السبكي رحمها الله، تسير على نهجها في تعليم التوحيد والسنة. لها عناية واسعة بشرح متون العقيدة وكتب السلف الصالح وأدب الطلب والتزكية وفقه المرأة، وهي متخصصة في علم النفس، فتجمع في تربيتها لطالباتها بين التأصيل العلمي وفهم النفوس ومداخلها. قدّمت محاضرات كثيرة داخل السودان وخارجه، فانتفع بها جمع كبير من النساء.</p>
+  <img class="about-logo" src="assets/rehab-logo.svg" alt="شعار الشيخة د. رحاب حجازي">
   <div class="quote">
     <p>«الأخت الدكتورة رحاب حجازي الداعية المعروفة من خيرة من عرفت ممن يدعون إلى الله تعالى على منهج السلف الصالح وكانت تقوم بشيء من هذه الجهود حتى في المدينة النبوية قبل أن تنتقل إلى السودان وفي السودان نفع الله بها وخرجت أجيال حتى قبل أن تحصل على الدكتوراه ثم إنها ركزت على برامج مفيدة حول المنهج السلفي بعدة طرق مفيدة ونافعة وعندها ابتكارات في هذا الباب وهي من خاصة تلميذاتي ونحسبها على خير ولا نزكي على الله أحداً، أوصي الأخوات وبناتي السلفيات في دولة الكويت الطيبة أن يستفدن منها وأن يجتهدن في الحضور لتلقي دروسها التي أحسبها نافعة بإذن الله تبارك وتعالى فهي تتمتع بالعلم مع الهدوء والحكمة وغزارة العلم تتلمذت عندنا في المدينة على كثير من المشايخ ثم زادت ذلك لما فتحت منبراً للدعوة في السودان وقد خرجت هناك الأجيال وقد نفع الله بها»</p>
     <footer>الشيخ د. صالح السحيمي حفظه الله
@@ -116,27 +103,42 @@ footer.site a{color:var(--gold2)}
 </div></section>
 
 <section id="programs" class="alt"><div class="wrap">
-  <h2>برامج المركز</h2><div class="orn">◆ ◆ ◆</div>
+  <h2>برامج المركز</h2>
   <p class="sub">منظومة متكاملة لبناء طالبة العلم: حفظٌ لكتاب الله، وتأصيلٌ في العقيدة والفقه، وتزكيةٌ للنفس، وحصانةٌ من الشبهات.</p>
   <div class="grid">
-    <div class="card"><span class="ic">۞</span><h3>تحفيظ القرآن الكريم</h3><p>حفظ كتاب الله تعالى وضبطه ومراجعته في حلقات نسائية منظمة.</p></div>
-    <div class="card"><span class="ic">◆</span><h3>متون العقيدة</h3><p>دراسة وشرح متون العقيدة على منهج أهل السنة والجماعة.</p></div>
-    <div class="card"><span class="ic">❀</span><h3>فقه المرأة المسلمة</h3><p>أحكام المرأة في عبادتها وحياتها بفهم راسخ ودليل واضح.</p></div>
-    <div class="card"><span class="ic">✦</span><h3>آداب طالب العلم</h3><p>سمت الطالبة وأدبها مع العلم والشيخ والمكان.</p></div>
-    <div class="card"><span class="ic">❧</span><h3>علوم الآلة</h3><p>دراسة بعض علوم الآلة كالنحو وأصول الفقه ونحوها.</p></div>
-    <div class="card"><span class="ic">♡</span><h3>تزكية النفوس</h3><p>تهذيب النفس وربط القلب بالله على هدي الكتاب والسنة.</p></div>
-    <div class="card"><span class="ic">⬢</span><h3>محاضرات متنوعة</h3><p>محاربة الشبهات الفكرية والتحديات المعاصرة التي تواجه المرأة المسلمة.</p></div>
+    <div class="card"><h3>تحفيظ القرآن الكريم</h3><p>حفظ كتاب الله تعالى وضبطه ومراجعته في حلقات نسائية منظمة.</p></div>
+    <div class="card"><h3>متون العقيدة</h3><p>دراسة وشرح متون العقيدة على منهج أهل السنة والجماعة.</p></div>
+    <div class="card"><h3>فقه المرأة المسلمة</h3><p>أحكام المرأة في عبادتها وحياتها بفهم راسخ ودليل واضح.</p></div>
+    <div class="card"><h3>آداب طالب العلم</h3><p>سمت الطالبة وأدبها مع العلم والشيخ والمكان.</p></div>
+    <div class="card"><h3>علوم الآلة</h3><p>دراسة بعض علوم الآلة كالنحو وأصول الفقه ونحوها.</p></div>
+    <div class="card"><h3>تزكية النفوس</h3><p>تهذيب النفس وربط القلب بالله على هدي الكتاب والسنة.</p></div>
+    <div class="card"><h3>محاضرات متنوعة</h3><p>محاربة الشبهات الفكرية والتحديات المعاصرة التي تواجه المرأة المسلمة.</p></div>
   </div>
 </div></section>
 
 <section id="rekaz"><div class="wrap">
-  <h2>برامج مميزة</h2><div class="orn">◆ ◆ ◆</div>
-  <div class="feature">
-    <div class="card">
-      <h3>برنامج رِكاز لتأهيل طالبة العلم</h3>
-      <p>برنامج إقامي مكثف لشهرين متواصلين داخل المركز، لتأهيل نخبة من طالبات العلم علميًا وتربويًا، والمقاعد محدودة والاختيار بالمفاضلة. استضاف البرنامج محاضرات علمية لعدد من المشايخ، منهم الشيخ صالح السحيمي حفظه الله.</p>
-      <p style="margin-top:12px"><b>قريبًا يفتح التقديم لركاز 3</b> — رابط التقديم في التعليقات عند فتحه بإذن الله، فاستعدّي من الآن.</p>
-    </div>
+  <h2>برنامج رِكاز لتأهيل طالبة العلم</h2>
+  <div class="rekaz-logo"><img src="assets/rekaz-logo.jpg" alt="شعار برنامج رِكاز لتأهيل طالبة العلم"><span class="soon">ركاز 3 قريبًا</span></div>
+  <p class="sub">برنامج إقامي مكثف لشهرين متواصلين داخل المركز، لتأهيل نخبة من طالبات العلم علميًا وتربويًا، واستضاف محاضرات علمية لعدد من المشايخ، منهم الشيخ صالح السحيمي حفظه الله.</p>
+  <h3 class="rekaz-h">شروط التقديم</h3>
+  <ul class="books">
+    <li>المقاعد محدودة: 10 طالبات فقط، والاختيار بالمنافسة والمفاضلة</li>
+    <li>العمر من 20 إلى 30 سنة</li>
+    <li>حفظ القرآن الكريم كاملًا</li>
+    <li>دراسة شرعية سابقة</li>
+    <li>التفرغ التام طوال الشهرين</li>
+    <li>الالتزام الكامل بأنظمة المركز الداخلية</li>
+    <li>التسجيل النهائي بعد القبول والاختيار عبر ولي الأمر</li>
+  </ul>
+  <h3 class="rekaz-h">من كتب الشهرين</h3>
+  <ul class="books">
+    <li>حلية طالب العلم</li><li>منهج الأنبياء في الدعوة إلى الله</li><li>القواعد الأربعة</li><li>الأصول الثلاثة</li>
+    <li>الأصول الستة</li><li>الأربعون النووية</li><li>كتاب الطهارة من عمدة الأحكام</li><li>كتاب التوحيد</li>
+    <li>العقيدة الواسطية</li><li>كشف الشبهات</li><li>كتاب الصيام من عمدة الأحكام</li><li>دورة المرأة في إصلاح المجتمع</li>
+  </ul>
+  <p class="sub" style="margin-top:26px"><b>قريبًا يفتح التقديم لركاز 3 بإذن الله — رابط التقديم في التعليقات عند فتحه، فاستعدّي من الآن.</b></p>
+  <div class="channels"><a class="btn pink" href="https://rekaz-cell.github.io/rekaz/" target="_blank" rel="noopener">موقع برنامج رِكاز والتقديم</a></div>
+  <div class="feature" style="margin-top:40px">
     <div class="card pink">
       <h3>برنامج نقاء للفتيات الصغيرات</h3>
       <p>برنامج موجّه للفتيات الصغيرات لغرس العقيدة الصحيحة وحب القرآن والسنة منذ الصغر، استوعب في عام 2022 خمسين طالبة صغيرة.</p>
@@ -145,7 +147,7 @@ footer.site a{color:var(--gold2)}
 </div></section>
 
 <section id="books" class="alt"><div class="wrap">
-  <h2>كتب شرحتها الدكتورة رحاب حجازي</h2><div class="orn">◆ ◆ ◆</div>
+  <h2>كتب شرحتها الدكتورة رحاب حجازي</h2>
   <p class="sub">سلاسل شرح في العقيدة والسنة والفقه، في المركز وعبر البث المباشر على قناة الإسلام والسنة في تيليجرام.</p>
   <ul class="books">
     <li>كتاب التوحيد — وقد بدأت الشرح الرابع بفضل الله</li>
@@ -162,7 +164,7 @@ footer.site a{color:var(--gold2)}
 </div></section>
 
 <section id="weekly"><div class="wrap">
-  <h2>اليوم العلمي والدروس الأسبوعية</h2><div class="orn">◆ ◆ ◆</div>
+  <h2>اليوم العلمي والدروس الأسبوعية</h2>
   <div class="feature">
     <div class="card">
       <h3>اليوم العلمي — كل سبت في المركز</h3>
@@ -189,7 +191,7 @@ footer.site a{color:var(--gold2)}
 </div></section>
 
 <section class="alt"><div class="wrap">
-  <h2>مشاركات علمية في الكويت</h2><div class="orn">◆ ◆ ◆</div>
+  <h2>مشاركات علمية في الكويت</h2>
   <div class="grid">
     <div class="card"><h3>ملتقى المرأة المسلمة</h3><p>مشاركة علمية في ملتقى المرأة المسلمة بالكويت.</p></div>
     <div class="card"><h3>برنامج حصانة</h3><p>ضد تيار الشبهات الفكرية والتحديات المعاصرة.</p></div>
@@ -199,7 +201,7 @@ footer.site a{color:var(--gold2)}
 </div></section>
 
 <section id="visit"><div class="wrap">
-  <h2>الموقع والوصول</h2><div class="orn">◆ ◆ ◆</div>
+  <h2>الموقع والوصول</h2>
   <p class="sub"><b>حي النهضة – ود البخيت (محطة النهضة)، أم درمان</b><br>
   دخلة الشارع بين بقالة جبل الرحمة وبقالة المصطفى، ثم مشية بسيطة حتى المركز.<br>
   اركبي من الشهداء باتجاه الجرافة وانزلي محطة النهضة، واسألي أي أحد في الشارع يدلك، فالمركز واضح ومعروف.</p>
@@ -215,8 +217,8 @@ footer.site a{color:var(--gold2)}
 
 <footer class="site">
   <div class="foot-logos">
-    <img src="assets/logo.svg" alt="مركز سلوى السبكي لتحفيظ القرآن الكريم">
-    <div class="official"><img src="assets/alsubki-logo.png" alt="الشعار الرسمي لمركز سلوى السبكي"></div>
+    <img src="assets/rehab-logo.svg" alt="شعار الشيخة د. رحاب حجازي">
+    <img src="assets/alsubki-logo.png" alt="الشعار الرسمي لمركز سلوى السبكي">
   </div>
   <p><b>مركز سلوى السبكي لتحفيظ القرآن الكريم</b><br>للشيخة د. رحاب حجازي — حي النهضة، ود البخيت (محطة النهضة)، أم درمان</p>
   <p><a href="https://t.me/rehabhjazy" target="_blank" rel="noopener">قناة الإسلام والسنة</a> · <a href="https://facebook.com/d.rehab.hjazy" target="_blank" rel="noopener">فيسبوك</a></p>
