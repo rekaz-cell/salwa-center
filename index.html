@@ -97,14 +97,28 @@ footer.site a{color:var(--goldsoft);text-decoration:none}
 .modal h2{font-size:1.8rem}
 .modal p{font-family:"Amiri",serif;font-size:1.28rem;line-height:2.3}
 .highlight{outline:3px solid var(--gold2)!important;outline-offset:4px;border-radius:16px;transition:outline .3s}
-a.program-card{display:block;text-decoration:none;cursor:pointer}
 a.program-card:active{transform:scale(.98)}
 a.program-card:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
-.program-card .details-hint{display:block;margin-top:14px;color:var(--gold);font-family:"Amiri",serif;font-weight:700;font-size:1.05rem}
-.program-card .details-hint::after{content:" ↓";color:var(--pink2)}
 section[id],.card[id]{scroll-margin-top:110px}
 .flash{animation:goldFlash 2.6s ease}
 @keyframes goldFlash{0%,70%{outline:4px solid var(--gold2);outline-offset:5px;box-shadow:0 0 0 8px rgba(224,170,62,.25),0 18px 40px rgba(164,19,92,.18)}100%{outline:4px solid transparent;outline-offset:5px}}
+
+/* accordion titles: press title, detail appears below it */
+.accordion{display:grid;gap:12px;margin-top:26px;text-align:start}
+.acc-item{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 28px rgba(164,19,92,.08);overflow:hidden;transition:border-color .2s}
+.acc-item.open{border-color:var(--gold2)}
+.acc-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;background:none;border:none;padding:16px 22px;cursor:pointer;font-family:"Amiri","Noto Naskh Arabic",serif;font-size:1.38rem;font-weight:700;color:var(--pink);text-align:start;line-height:1.7}
+.acc-btn:active{transform:scale(.99)}
+.acc-btn:focus-visible{outline:3px solid var(--gold2);outline-offset:-3px}
+.acc-title::before{content:"❖ ";color:var(--gold2);font-size:.8em}
+.acc-arrow{flex:0 0 auto;width:36px;height:36px;display:grid;place-items:center;border:1.5px solid var(--gold2);border-radius:50%;color:var(--gold);font-size:1.05rem;transition:transform .3s ease,background .3s}
+.acc-item.open .acc-arrow{transform:rotate(180deg);background:var(--alt)}
+.acc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s ease}
+.acc-item.open .acc-panel{grid-template-rows:1fr}
+.acc-panel-inner{overflow:hidden;min-height:0}
+.acc-detail{padding:2px 24px 24px;color:var(--muted);font-size:1.05rem}
+.acc-detail p{margin:0 0 10px}
+.acc-detail ul{margin:6px 0 12px;padding-inline-start:22px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
 @media(max-width:700px){body{font-size:18px}.nav nav a{display:none}section{padding:44px 0}section h2{font-size:1.45rem}.nav b{font-size:1.2rem}}
 </style>
@@ -149,29 +163,29 @@ section[id],.card[id]{scroll-margin-top:110px}
   <p class="sub"><b>مركز الشيخة سلوى السبكي – رحمها الله</b></p>
   <p class="sub">مركزٌ يُعنى بالدعوة إلى الله على المنهج السلفي، منهج أهل السنة والجماعة، وتأصيل النساء على عقيدة السلف الصالح، والتمسك بالكتاب والسنة على فهم القرون المفضلة، ونبذ الفرقة والتحزّب.</p>
   <p class="sub">كما يُعنى بتزكية النفوس، وإيقاظ القلوب، ورعاية الفطرة، وبناء المرأة في إيمانها ونفسها وأنوثتها، لتجمع بين العلم النافع، والحياء والسكينة، وحسن الخُلُق والعمل.</p>
-  <div class="grid">
-    <div class="card"><h3>تحفيظ القرآن الكريم</h3><p>حفظ كتاب الله تعالى وضبطه ومراجعته في حلقات نسائية منظمة.</p></div>
-    <div class="card"><h3>تأصيل علمي</h3><p>دراسة متون العقيدة وكتب السنة والفقه على منهج أهل السنة والجماعة.</p></div>
-    <div class="card"><h3>تزكية وتربية</h3><p>تهذيب النفس وربط القلب بالله، وبناء المرأة في إيمانها وخُلُقها وعملها.</p></div>
-    <div class="card"><h3>للنساء فقط</h3><p>المركز ودروسه وبرامجه موجّهة للنساء والفتيات.</p></div>
+  <div class="accordion">
+    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-fb3dd603"><span class="acc-title">تحفيظ القرآن الكريم</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-fb3dd603"><div class="acc-panel-inner"><div class="acc-detail"><p>حفظ كتاب الله تعالى وضبطه ومراجعته في حلقات نسائية منظمة.</p></div></div></div></div>
+    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-fee09d33"><span class="acc-title">تأصيل علمي</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-fee09d33"><div class="acc-panel-inner"><div class="acc-detail"><p>دراسة متون العقيدة وكتب السنة والفقه على منهج أهل السنة والجماعة.</p></div></div></div></div>
+    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-7daf35ca"><span class="acc-title">تزكية وتربية</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-7daf35ca"><div class="acc-panel-inner"><div class="acc-detail"><p>تهذيب النفس وربط القلب بالله، وبناء المرأة في إيمانها وخُلُقها وعملها.</p></div></div></div></div>
+    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-240e4602"><span class="acc-title">للنساء فقط</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-240e4602"><div class="acc-panel-inner"><div class="acc-detail"><p>المركز ودروسه وبرامجه موجّهة للنساء والفتيات.</p></div></div></div></div>
   </div>
 </div></section>
 
 <section id="programs" class="alt"><div class="wrap">
   <h2>برامج المركز</h2>
   <p class="sub">منظومة متكاملة لبناء طالبة العلم: حفظٌ لكتاب الله، وتأصيلٌ في العقيدة والفقه، وتزكيةٌ للنفس، وحصانةٌ من الشبهات.</p>
-  <div class="grid">
-    <div class="card"><h3>تحفيظ القرآن الكريم</h3><p>حفظ كتاب الله تعالى وضبطه ومراجعته في حلقات نسائية منظمة.</p></div>
-    <div class="card"><h3>متون العقيدة</h3><p>دراسة وشرح متون العقيدة على منهج أهل السنة والجماعة.</p></div>
-    <div class="card"><h3>فقه المرأة المسلمة</h3><p>أحكام المرأة في عبادتها وحياتها بفهم راسخ ودليل واضح.</p></div>
-    <div class="card"><h3>آداب طالب العلم</h3><p>سمت الطالبة وأدبها مع العلم والشيخ والمكان.</p></div>
-    <div class="card"><h3>علوم الآلة</h3><p>دراسة بعض علوم الآلة كالنحو وأصول الفقه ونحوها.</p></div>
-    <div class="card"><h3>تزكية النفوس</h3><p>تهذيب النفس وربط القلب بالله على هدي الكتاب والسنة.</p></div>
-    <div class="card"><h3>محاضرات متنوعة</h3><p>محاربة الشبهات الفكرية والتحديات المعاصرة التي تواجه المرأة المسلمة.</p></div>
-    <a class="card program-card" href="#weekly-saturday" aria-label="اليوم العلمي كل سبت — اضغطي للتفاصيل"><h3>اليوم العلمي — كل سبت</h3><p>دروس حضورية في المركز من 7 أو 8 صباحًا حتى 12 ظهرًا، مع استراحة للفطور.</p><span class="details-hint">اضغطي للتفاصيل</span></a>
-    <a class="card program-card" href="#tawhid-lesson" aria-label="شرح كتاب التوحيد كل ثلاثاء — اضغطي للتفاصيل"><h3>شرح كتاب التوحيد — كل ثلاثاء</h3><p>درس أون لاين 7 مساءً بتوقيت السودان، 8 مساءً بتوقيت مكة، على قناة الإسلام والسنة.</p><span class="details-hint">اضغطي للتفاصيل</span></a>
-    <a class="card program-card" href="#rekaz" aria-label="برنامج رِكاز — اضغطي للتفاصيل"><h3>برنامج رِكاز</h3><p>برنامج إقامي مكثف لشهرين لتأهيل طالبة العلم، لعشر طالبات حافظات لكتاب الله.</p><span class="details-hint">اضغطي للتفاصيل</span></a>
-    <a class="card program-card" href="#naqa" aria-label="برنامج نقاء — اضغطي للتفاصيل"><h3>برنامج نقاء</h3><p>برنامج للفتيات الصغيرات لغرس العقيدة الصحيحة وحب القرآن والسنة منذ الصغر.</p><span class="details-hint">اضغطي للتفاصيل</span></a>
+  <div class="accordion">
+    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-fb3dd603-2"><span class="acc-title">تحفيظ القرآن الكريم</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-fb3dd603-2"><div class="acc-panel-inner"><div class="acc-detail"><p>حفظ كتاب الله تعالى وضبطه ومراجعته في حلقات نسائية منظمة.</p></div></div></div></div>
+    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-a35f3661"><span class="acc-title">متون العقيدة</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-a35f3661"><div class="acc-panel-inner"><div class="acc-detail"><p>دراسة وشرح متون العقيدة على منهج أهل السنة والجماعة.</p></div></div></div></div>
+    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-ca1c4885"><span class="acc-title">فقه المرأة المسلمة</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-ca1c4885"><div class="acc-panel-inner"><div class="acc-detail"><p>أحكام المرأة في عبادتها وحياتها بفهم راسخ ودليل واضح.</p></div></div></div></div>
+    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-11422ab5"><span class="acc-title">آداب طالب العلم</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-11422ab5"><div class="acc-panel-inner"><div class="acc-detail"><p>سمت الطالبة وأدبها مع العلم والشيخ والمكان.</p></div></div></div></div>
+    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-db9e9626"><span class="acc-title">علوم الآلة</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-db9e9626"><div class="acc-panel-inner"><div class="acc-detail"><p>دراسة بعض علوم الآلة كالنحو وأصول الفقه ونحوها.</p></div></div></div></div>
+    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-085c2eff"><span class="acc-title">تزكية النفوس</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-085c2eff"><div class="acc-panel-inner"><div class="acc-detail"><p>تهذيب النفس وربط القلب بالله على هدي الكتاب والسنة.</p></div></div></div></div>
+    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-c73c1ce9"><span class="acc-title">محاضرات متنوعة</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-c73c1ce9"><div class="acc-panel-inner"><div class="acc-detail"><p>محاربة الشبهات الفكرية والتحديات المعاصرة التي تواجه المرأة المسلمة.</p></div></div></div></div>
+    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-2e2750c4"><span class="acc-title">اليوم العلمي — كل سبت</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-2e2750c4"><div class="acc-panel-inner"><div class="acc-detail"><p class="time">7 أو 8 صباحًا حتى 12 ظهرًا، مع استراحة للفطور</p><p>دروس حضورية في المركز. وكُتبه الحالية: كتاب التوحيد، العقيدة الواسطية، والتعليق على كتاب روضة العقلاء؛ وقد أُكمل بفضل الله متن أصول السنة للإمام أحمد وباب الطهارة من عمدة الأحكام، والمواصلة جارية في بقية المتون.</p><p>دروس اليوم العلمي حضورية في المركز، ولا يوجد بث صوتي لها، ويُرجى عدم اصطحاب الأطفال إلا الرضّع.</p><p><a class="btn ghost" href="#visit">موقع المركز والوصول</a></p></div></div></div></div>
+    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-0167e60d"><span class="acc-title">شرح كتاب التوحيد — كل ثلاثاء</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-0167e60d"><div class="acc-panel-inner"><div class="acc-detail"><p class="time">كل ثلاثاء 7 مساءً بتوقيت السودان — 8 مساءً بتوقيت مكة</p><p>شرح كتاب التوحيد للإمام محمد بن عبد الوهاب رحمه الله، أون لاين على قناة الإسلام والسنة في تيليجرام، لمن لا تستطيع الحضور إلى المركز.</p><p><a class="btn pink" href="https://t.me/rehabhjazy" target="_blank" rel="noopener">قناة الإسلام والسنة</a></p><figure class="poster"><img src="assets/tawhid-poster.jpg" alt="ملصق درس شرح كتاب التوحيد — الثلاثاء من كل أسبوع، 7 مساءً بتوقيت السودان و8 مساءً بتوقيت مكة"><figcaption>درس شرح كتاب التوحيد — الثلاثاء من كل أسبوع</figcaption></figure></div></div></div></div>
+    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-f31aa0ae"><span class="acc-title">برنامج رِكاز</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-f31aa0ae"><div class="acc-panel-inner"><div class="acc-detail"><p>برنامج إقامي مكثف لشهرين متواصلين داخل المركز لتأهيل طالبة العلم علميًا وتربويًا، لعشر طالبات فقط حافظات لكتاب الله، والاختيار بالمنافسة والمفاضلة.</p><ul><li>العمر من 20 إلى 30 سنة، وحفظ القرآن الكريم كاملًا</li><li>دراسة شرعية سابقة، والتفرغ التام طوال الشهرين</li><li>الالتزام الكامل بأنظمة المركز الداخلية</li><li>التسجيل النهائي بعد القبول والاختيار عبر ولي الأمر</li></ul><p><b>ركاز 3 قريبًا بإذن الله — رابط التقديم في التعليقات عند فتحه.</b></p><p><a class="btn pink" href="https://rekaz-cell.github.io/rekaz/" target="_blank" rel="noopener">موقع برنامج رِكاز والتقديم</a> <a class="btn ghost" href="#rekaz">تفاصيل البرنامج وكتبه</a></p></div></div></div></div>
+    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-23890913"><span class="acc-title">برنامج نقاء</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-23890913"><div class="acc-panel-inner"><div class="acc-detail"><p>برنامج موجّه للفتيات الصغيرات لغرس العقيدة الصحيحة وحب القرآن والسنة منذ الصغر، استوعب في عام 2022 خمسين طالبة صغيرة.</p><p><a class="btn ghost" href="#visit">موقع المركز والوصول</a></p></div></div></div></div>
   </div>
 </div></section>
 
@@ -322,7 +336,7 @@ section[id],.card[id]{scroll-margin-top:110px}
     }catch(e){}
   }
   document.addEventListener("pointerdown",function(e){
-    if(e.target.closest("a.btn,button,[role='button'],a.program-card"))clickSound();
+    if(e.target.closest("a.btn,button,[role='button']"))clickSound();
   },{passive:true});
 
   // day / night, saved choice
@@ -335,25 +349,19 @@ section[id],.card[id]{scroll-margin-top:110px}
     try{localStorage.setItem("salwa-theme",next);}catch(e){}
     paintToggle();
   });
-  // program cards: smooth scroll to details + temporary gold frame
-  document.querySelectorAll("a.program-card").forEach(function(card){
-    card.addEventListener("click",function(e){
-      var target=document.querySelector(card.getAttribute("href"));
-      if(!target)return;
-      e.preventDefault();
-      target.scrollIntoView({behavior:"smooth",block:"start"});
-      target.classList.remove("flash");
-      void target.offsetWidth;
-      target.classList.add("flash");
-      setTimeout(function(){target.classList.remove("flash");},2700);
-      try{history.replaceState(null,"",card.getAttribute("href"));}catch(err){}
+  // accordion titles: press title to show detail below it, press again to hide
+  document.querySelectorAll(".acc-btn").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var item=btn.closest(".acc-item");
+      var open=item.classList.toggle("open");
+      btn.setAttribute("aria-expanded",open?"true":"false");
     });
   });
   // search within page sections
   var input=document.getElementById("searchInput"),results=document.getElementById("searchResults"),form=document.getElementById("siteSearch");
-  var targets=[].slice.call(document.querySelectorAll("section, .card, ul.books li"));
-  function label(el){var h=el.querySelector("h2,h3");return (h?h.textContent:el.textContent).trim().replace(/\s+/g," ").slice(0,80);}
-  function go(el){results.hidden=true;el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("highlight");setTimeout(function(){el.classList.remove("highlight");},2600);}
+  var targets=[].slice.call(document.querySelectorAll("section, .card, .acc-item, ul.books li"));
+  function label(el){var h=el.querySelector("h2,h3,.acc-title");return (h?h.textContent:el.textContent).trim().replace(/\s+/g," ").slice(0,80);}
+  function go(el){results.hidden=true;var acc=el.classList.contains("acc-item")?el:el.closest(".acc-item");if(acc){acc.classList.add("open");var b=acc.querySelector(".acc-btn");if(b)b.setAttribute("aria-expanded","true");el=acc;}el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("highlight");setTimeout(function(){el.classList.remove("highlight");},2600);}
   function search(q){
     q=q.trim();if(!q){results.hidden=true;return[];}
     var hits=targets.filter(function(el){return el.textContent.indexOf(q)>-1;}).slice(0,8);
