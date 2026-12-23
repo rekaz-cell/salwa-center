@@ -4,46 +4,51 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مركز سلوى السبكي لتحفيظ القرآن الكريم وتدريس علومه</title>
-<meta name="description" content="مركز سلوى السبكي لتحفيظ القرآن الكريم وتدريس علومه بأم درمان: تحفيظ القرآن، متون العقيدة، اليوم العلمي كل سبت، شرح كتاب التوحيد كل ثلاثاء، وبرنامج رِكاز لتأهيل طالبة العلم.">
-<link rel="icon" href="assets/logo.svg">
+<meta name="description" content="مركز سلوى السبكي لتحفيظ القرآن الكريم وتدريس علومه بأم درمان: برامج المركز ودروسه، اليوم العلمي كل سبت، شرح كتاب التوحيد كل ثلاثاء، وبرنامج رِكاز لتأهيل طالبة العلم.">
+<link rel="icon" href="assets/alsubki-logo-clear.png">
 <script>try{var t=localStorage.getItem("salwa-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--pink:#a4135c;--pink2:#c2185b;--deep:#3d0a24;--deep2:#5c1039;--gold:#b8860b;--gold2:#e0aa3e;--goldsoft:#f3d98b;--ink:#43303a;--muted:#7d6a72;--line:#efd9c4;--bg:#fffaf4;--card:#ffffff;--alt:#fff3f7;--header:#3d0a24}
-html[data-theme="dark"]{--pink:#f2a7c3;--pink2:#e7548f;--gold:#e0aa3e;--gold2:#f3d98b;--ink:#f7e8ee;--muted:#d8b9c6;--line:#6b2a4a;--bg:#24061a;--card:#38102a;--alt:#2d0a21;--header:#1e0414}
+:root{--pink:#a4135c;--pink2:#c2185b;--deep:#3d0a24;--deep2:#5c1039;--gold:#a97608;--gold2:#e0aa3e;--goldsoft:#f3d98b;--ink:#43303a;--muted:#7d6a72;--line:#efd9c4;--bg:#fffaf4;--card:#ffffff;--alt:#fff3f7;--header:#3d0a24;--shadow:0 14px 36px rgba(164,19,92,.10)}
+html[data-theme="dark"]{--pink:#f2a7c3;--pink2:#e7548f;--gold:#e0aa3e;--gold2:#f3d98b;--ink:#f7e8ee;--muted:#d8b9c6;--line:#6b2a4a;--bg:#24061a;--card:#38102a;--alt:#2d0a21;--header:#1e0414;--shadow:0 14px 36px rgba(0,0,0,.35)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:"Noto Naskh Arabic","Traditional Arabic",Tahoma,serif;background:var(--bg);color:var(--ink);line-height:2.1;font-size:19px;font-weight:500;transition:background .3s,color .3s}
+body{margin:0;font-family:"Noto Naskh Arabic","Traditional Arabic",Tahoma,serif;background:var(--bg);color:var(--ink);line-height:2.05;font-size:19px;font-weight:500;transition:background .3s,color .3s}
 h1,h2,h3,.time{font-family:"Amiri","Noto Naskh Arabic",serif;line-height:1.7;color:var(--pink);margin:0 0 .4em;font-weight:700}
-a{color:inherit}img{max-width:100%;height:auto;object-fit:contain}.wrap{max-width:920px;margin:0 auto;padding:0 22px}
-/* ornate dark header like reference, royal pink & gold */
+a{color:inherit}img{max-width:100%;height:auto;object-fit:contain}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+
+/* header */
 header{position:sticky;top:0;z-index:30;background:radial-gradient(circle at 15% 0,rgba(224,170,62,.35),transparent 45%),linear-gradient(135deg,var(--header),var(--deep2));border-bottom:3px solid var(--gold2);box-shadow:0 8px 26px rgba(61,10,36,.35)}
 .nav{display:flex;align-items:center;gap:14px;padding:12px 0}
-.nav .logo-chip{background:#fff;border:2px solid var(--gold2);border-radius:14px;padding:4px 8px;line-height:0}
+.logo-chip{background:#fff;border:2px solid var(--gold2);border-radius:14px;padding:4px 8px;line-height:0}
 .nav img{height:54px;width:84px;object-fit:contain}
 .nav b{font-family:"Amiri",serif;color:var(--goldsoft);font-size:1.45rem;line-height:1.4;display:block}
 .nav span{display:block;color:#f6cfdc;font-size:.85rem}
 .nav nav{margin-inline-start:auto;display:flex;gap:16px;font-size:.95rem;align-items:center}
-.nav nav a{text-decoration:none;color:#ffe9f1}.nav nav a:hover{color:var(--goldsoft)}
-.theme-btn{background:rgba(255,255,255,.12);border:1.5px solid var(--gold2);color:var(--goldsoft);border-radius:999px;padding:4px 18px;font-family:"Amiri",serif;font-weight:700;font-size:1rem;cursor:pointer}
+.nav nav a{text-decoration:none;color:#ffe9f1;transition:color .2s}
+.nav nav a:hover{color:var(--goldsoft)}
+.theme-btn{background:rgba(255,255,255,.12);border:1.5px solid var(--gold2);color:var(--goldsoft);border-radius:999px;padding:4px 18px;font-family:"Amiri",serif;font-weight:700;font-size:1rem;cursor:pointer;transition:transform .15s,background .2s}
+.theme-btn:hover{background:rgba(255,255,255,.22)}
 .theme-btn:active{transform:scale(.95)}
-.hero{text-align:center;background:var(--bg);border-bottom:1px solid var(--line);padding:0 0 34px}
-.hero-inner{max-width:none;margin:0 auto}
-.logo-button{display:block;width:100%;margin:0 auto;padding:0;background:none;border:none;cursor:pointer;transition:transform .15s}
-.logo-button:active{transform:scale(.995)}
+
+/* hero: banner only */
+.hero{text-align:center;border-bottom:1px solid var(--line);padding-bottom:30px;background:linear-gradient(180deg,var(--alt),var(--bg))}
+.logo-button{display:block;width:100%;margin:0 auto;padding:0;background:none;border:none;cursor:pointer}
 .hero-banner{display:block;width:100%;height:auto;object-fit:contain}
-.hero h1{font-size:clamp(2.1rem,8vw,3.5rem);margin:24px 0 2px}
-.hero-sub{font-family:"Amiri",serif;font-size:clamp(1.15rem,4vw,1.5rem);color:var(--gold);font-weight:700;margin:0}
-.hero-action{padding:18px 18px 0}
-.logo-hint{margin:12px 0 0;color:var(--gold);font-family:"Amiri",serif;font-weight:700}
-.logo-hint::before,.logo-hint::after{content:"◆";color:var(--gold2);font-size:.55em;vertical-align:middle;margin:0 10px}
-.btn{display:inline-block;padding:8px 32px 12px;border-radius:999px;text-decoration:none;font-family:"Amiri",serif;font-weight:700;margin:4px;font-size:1.12rem;cursor:pointer;border:none;transition:transform .12s}.btn:active{transform:scale(.96)}
+.hero-action{padding:20px 18px 0}
+.btn{display:inline-block;padding:8px 32px 12px;border-radius:999px;text-decoration:none;font-family:"Amiri",serif;font-weight:700;margin:4px;font-size:1.12rem;cursor:pointer;border:none;transition:transform .15s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.96)}
 .btn.pink{background:linear-gradient(120deg,#a4135c,#c2185b);color:#fff;box-shadow:0 8px 22px rgba(164,19,92,.3)}
 .btn.ghost{border:1.5px solid var(--gold2);color:var(--pink);background:var(--card)}
-/* search bar like reference */
-.searchbar{max-width:760px;margin:26px auto 0;position:relative}
-.searchbar form{display:flex;background:var(--card);border:2px solid var(--gold2);border-radius:16px;overflow:hidden;box-shadow:0 12px 30px rgba(164,19,92,.15)}
+
+/* search */
+.searchbar{max-width:760px;margin:28px auto 0;position:relative}
+.searchbar form{display:flex;background:var(--card);border:2px solid var(--gold2);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
 .searchbar input{flex:1;border:none;background:transparent;color:var(--ink);font-family:inherit;font-size:1.05rem;padding:12px 18px;outline:none;min-width:0}
 .searchbar button{background:linear-gradient(120deg,#a4135c,#8a0f4e);color:#fff;border:none;padding:0 34px;font-family:"Amiri",serif;font-weight:700;font-size:1.15rem;cursor:pointer}
 .search-results{position:absolute;inset-inline:0;top:calc(100% + 8px);background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 44px rgba(61,10,36,.25);text-align:start;overflow:hidden;z-index:25}
@@ -51,65 +56,28 @@ header{position:sticky;top:0;z-index:30;background:radial-gradient(circle at 15%
 .search-results button{display:block;width:100%;text-align:start;background:none;border:none;border-bottom:1px solid var(--line);padding:10px 18px;font-family:inherit;font-size:1rem;color:var(--ink);cursor:pointer}
 .search-results button:hover{background:var(--alt)}
 .search-results .none{padding:12px 18px;color:var(--muted)}
-/* announcement banner like reference */
-.announce{max-width:920px;margin:30px auto 0;padding:0 22px}
-.announce-inner{border:2px solid var(--gold2);border-radius:18px;background:linear-gradient(120deg,var(--alt),var(--card));padding:20px 26px;text-align:center;box-shadow:0 14px 34px rgba(164,19,92,.12)}
-.announce .tag{display:inline-block;background:#a4135c;color:#fff;border-radius:999px;padding:2px 26px;font-family:"Amiri",serif;font-weight:700}
-.announce p{margin:8px 0 0;font-family:"Amiri",serif;font-size:1.2rem;color:var(--pink)}
-section{padding:56px 0}section.alt{background:var(--alt)}
-/* side tab section titles like reference */
-section h2{display:inline-block;background:linear-gradient(120deg,var(--deep),var(--deep2));color:var(--goldsoft);font-size:1.7rem;padding:6px 34px 12px;border-radius:16px 16px 16px 4px;border-bottom:3px solid var(--gold2);margin-bottom:30px;box-shadow:0 12px 28px rgba(61,10,36,.28)}
-.sub{text-align:center;color:var(--muted);max-width:680px;margin:0 auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:26px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 12px 32px rgba(164,19,92,.08);transition:transform .18s}
-.card:hover{transform:translateY(-3px)}
-.card h3{font-size:1.32rem}.card h3::before{content:"❖ ";color:var(--gold2);font-size:.85em}
-.card p{margin:0;color:var(--muted);font-size:1.02rem}
-.quote{border:1px solid var(--line);border-inline-start:5px solid var(--gold2);background:var(--card);border-radius:20px;padding:26px 30px;margin:36px 0 0;box-shadow:0 12px 32px rgba(164,19,92,.08)}
-.quote p{font-family:"Amiri",serif;font-size:1.22rem;line-height:2.25;margin:0}
-.quote footer{margin-top:14px;color:var(--pink);font-weight:bold}
-.quote footer span{display:block;color:var(--muted);font-weight:normal;font-size:.93rem}
-ul.books{list-style:none;padding:0;margin:22px auto 0;max-width:680px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px 26px;box-shadow:0 12px 32px rgba(164,19,92,.07)}
-ul.books li{padding:10px 4px;border-bottom:1px solid var(--line)}
-ul.books li:last-child{border-bottom:none}
-ul.books li::before{content:"◆";color:var(--gold2);margin-inline-end:12px;font-size:.7em}
-.feature{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:8px}
-.time{font-size:1.25rem;color:var(--gold);font-weight:bold}
-.note{border:1px solid var(--line);border-radius:20px;padding:20px 30px;margin-top:26px;background:var(--card)}
-ul.notes{list-style:none;padding:0;margin:0}ul.notes li{padding:5px 0;color:var(--muted)}
-ul.notes li::before{content:"◆";color:var(--gold2);margin-inline-end:12px;font-size:.7em}
-.photo,.poster{max-width:380px;margin:28px auto 0;text-align:center}
-.photo img,.poster img{width:100%;object-fit:contain;border-radius:20px;border:2px solid var(--gold2)}
-.photo figcaption,.poster figcaption{color:var(--muted);font-size:.92rem;margin-top:8px}
-.channels{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
-footer.site{border-top:3px solid var(--gold2);background:linear-gradient(135deg,var(--header),var(--deep2));color:#f6cfdc;text-align:center;padding:42px 18px 48px}
-.foot-logos{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;margin-bottom:20px}
-.foot-logos img{width:min(190px,42vw);height:140px;object-fit:contain;border-radius:18px;border:2px solid var(--gold2);background:#fff}
-footer.site a{color:var(--goldsoft);text-decoration:none}
-.rekaz-logo{position:relative;width:min(340px,84vw);margin:6px auto 26px}
-.rekaz-logo img{width:100%;object-fit:contain;display:block;border-radius:20px;border:2px solid var(--gold2)}
-.rekaz-logo .soon{position:absolute;top:14px;inset-inline-start:14px;background:#a4135c;color:#fff;font-weight:bold;padding:4px 18px;border-radius:999px}
-.rekaz-h{text-align:center;font-size:1.35rem;margin:34px 0 4px}
-.modal-backdrop{position:fixed;inset:0;z-index:60;background:rgba(36,6,26,.62);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:20px}
-.modal-backdrop[hidden]{display:none}
-.modal{background:var(--card);border:2px solid var(--gold2);border-radius:20px;max-width:620px;width:100%;max-height:88vh;overflow:auto;padding:36px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.4)}
-.modal img{width:min(300px,76vw);max-height:210px;object-fit:contain;border-radius:16px;background:#fff;padding:8px}
-.modal h2{font-size:1.8rem}
-.modal p{font-family:"Amiri",serif;font-size:1.28rem;line-height:2.3}
-.highlight{outline:3px solid var(--gold2)!important;outline-offset:4px;border-radius:16px;transition:outline .3s}
-a.program-card:active{transform:scale(.98)}
-a.program-card:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
-section[id],.card[id]{scroll-margin-top:110px}
-.flash{animation:goldFlash 2.6s ease}
-@keyframes goldFlash{0%,70%{outline:4px solid var(--gold2);outline-offset:5px;box-shadow:0 0 0 8px rgba(224,170,62,.25),0 18px 40px rgba(164,19,92,.18)}100%{outline:4px solid transparent;outline-offset:5px}}
 
-/* accordion titles: press title, detail appears below it */
-.accordion{display:grid;gap:12px;margin-top:26px;text-align:start}
-.acc-item{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 28px rgba(164,19,92,.08);overflow:hidden;transition:border-color .2s}
+/* announcement (clickable title) */
+.announce{max-width:920px;margin:26px auto 0;padding:0 22px}
+.announce-inner{display:block;width:100%;border:2px solid var(--gold2);border-radius:18px;background:linear-gradient(120deg,var(--alt),var(--card));padding:18px 26px 22px;text-align:center;box-shadow:var(--shadow);cursor:pointer;font-family:inherit;transition:transform .18s,border-color .2s}
+.announce-inner:hover{transform:translateY(-2px)}
+.announce .tag{display:inline-block;background:#a4135c;color:#fff;border-radius:999px;padding:2px 26px;font-family:"Amiri",serif;font-weight:700}
+.announce p{margin:8px 0 0;font-family:"Amiri",serif;font-size:1.2rem;color:var(--pink);line-height:1.9}
+
+/* sections */
+section{padding:52px 0;scroll-margin-top:104px}
+section.alt{background:var(--alt)}
+section h2{display:inline-block;background:linear-gradient(120deg,var(--deep),var(--deep2));color:var(--goldsoft);font-size:1.7rem;padding:6px 34px 12px;border-radius:16px 16px 16px 4px;border-bottom:3px solid var(--gold2);margin-bottom:14px;box-shadow:0 12px 28px rgba(61,10,36,.28)}
+.sub{color:var(--muted);max-width:700px;margin:0}
+.time{font-size:1.22rem;color:var(--gold);font-weight:bold}
+
+/* accordion: every title opens its detail below it */
+.accordion{display:grid;gap:12px;margin-top:24px;text-align:start}
+.acc-item{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;transition:border-color .25s,transform .18s}
+.acc-item:hover{transform:translateY(-2px)}
 .acc-item.open{border-color:var(--gold2)}
 .acc-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;background:none;border:none;padding:16px 22px;cursor:pointer;font-family:"Amiri","Noto Naskh Arabic",serif;font-size:1.38rem;font-weight:700;color:var(--pink);text-align:start;line-height:1.7}
-.acc-btn:active{transform:scale(.99)}
-.acc-btn:focus-visible{outline:3px solid var(--gold2);outline-offset:-3px}
+.acc-btn:active{transform:scale(.995)}
 .acc-title::before{content:"❖ ";color:var(--gold2);font-size:.8em}
 .acc-arrow{flex:0 0 auto;width:36px;height:36px;display:grid;place-items:center;border:1.5px solid var(--gold2);border-radius:50%;color:var(--gold);font-size:1.05rem;transition:transform .3s ease,background .3s}
 .acc-item.open .acc-arrow{transform:rotate(180deg);background:var(--alt)}
@@ -118,9 +86,28 @@ section[id],.card[id]{scroll-margin-top:110px}
 .acc-panel-inner{overflow:hidden;min-height:0}
 .acc-detail{padding:2px 24px 24px;color:var(--muted);font-size:1.05rem}
 .acc-detail p{margin:0 0 10px}
+.acc-detail h3{font-size:1.25rem;margin:18px 0 2px}
 .acc-detail ul{margin:6px 0 12px;padding-inline-start:22px}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
-@media(max-width:700px){body{font-size:18px}.nav nav a{display:none}section{padding:44px 0}section h2{font-size:1.45rem}.nav b{font-size:1.2rem}}
+.acc-detail li{padding:3px 0}
+.acc-detail li::marker{color:var(--gold2)}
+.badge{display:inline-block;background:#a4135c;color:#fff;font-weight:bold;padding:1px 18px 4px;border-radius:999px;font-family:"Amiri",serif}
+.highlight{outline:3px solid var(--gold2)!important;outline-offset:4px}
+
+/* footer */
+footer.site{border-top:3px solid var(--gold2);background:linear-gradient(135deg,var(--header),var(--deep2));color:#f6cfdc;text-align:center;padding:40px 18px 46px}
+.foot-logo{width:min(190px,52vw);height:140px;object-fit:contain;border-radius:18px;border:2px solid var(--gold2);background:#fff;margin-bottom:18px}
+footer.site a{color:var(--goldsoft);text-decoration:none}
+footer.site a:hover{text-decoration:underline}
+
+/* centre definition modal */
+.modal-backdrop{position:fixed;inset:0;z-index:60;background:rgba(36,6,26,.62);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-backdrop[hidden]{display:none}
+.modal{background:var(--card);border:2px solid var(--gold2);border-radius:20px;max-width:620px;width:100%;max-height:88vh;overflow:auto;padding:36px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.modal img{width:min(300px,76vw);max-height:210px;object-fit:contain;border-radius:16px;background:#fff;padding:8px}
+.modal h2{font-size:1.8rem}
+.modal p{font-family:"Amiri",serif;font-size:1.28rem;line-height:2.3}
+@media(max-width:700px){body{font-size:18px}.nav nav a{display:none}section{padding:42px 0}section h2{font-size:1.45rem}.nav b{font-size:1.2rem}.acc-btn{font-size:1.25rem;padding:14px 18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -128,23 +115,22 @@ section[id],.card[id]{scroll-margin-top:110px}
   <span class="logo-chip"><img src="assets/alsubki-logo-clear.png" alt="شعار مركز سلوى السبكي"></span>
   <div><b>مركز سلوى السبكي</b><span>لتحفيظ القرآن الكريم</span></div>
   <nav>
-    <a href="#about">عن المركز</a><a href="#programs">برامج المركز</a><a href="#rekaz">رِكاز</a>
-    <a href="#books">دروس المركز وكتبه</a><a href="#weekly">اليوم العلمي</a><a href="#visit">الموقع والوصول</a>
+    <a href="#about">عن المركز</a><a href="#programs">برامج المركز</a>
+    <a href="#books">دروس المركز وكتبه</a><a href="#visit">الموقع والوصول</a>
   </nav>
   <button type="button" class="theme-btn" id="themeToggle" aria-label="تبديل الوضع الليلي والنهاري">☾ ليلي</button>
 </div></header>
 
-<div class="hero"><div class="hero-inner">
+<div class="hero">
   <h1 class="sr-only">مركز سلوى السبكي لتحفيظ القرآن الكريم وتدريس علومه</h1>
-  <button type="button" class="logo-button" id="logoOpen" aria-label="اضغطي على الشعار للتعريف بالمركز" aria-haspopup="dialog">
+  <button type="button" class="logo-button" id="logoOpen" aria-label="تعريف مركز سلوى السبكي" aria-haspopup="dialog">
     <img class="hero-banner" src="assets/hero-banner.png" alt="مركز الشيخة سلوى السبكي رحمها الله لتحفيظ القرآن الكريم وتدريس علومه">
   </button>
   <div class="hero-action">
-    <p class="logo-hint">اضغطي على الشعار للتعريف بالمركز</p>
-    <p style="margin-top:16px"><a class="btn pink" href="#about">تعرّفي على المركز ↓</a></p>
+    <a class="btn pink" href="#programs">برامج المركز ↓</a>
+    <a class="btn ghost" href="#visit">الموقع والوصول</a>
   </div>
-</div></div>
-
+</div>
 
 <div class="wrap"><div class="searchbar">
   <form id="siteSearch" role="search">
@@ -153,21 +139,26 @@ section[id],.card[id]{scroll-margin-top:110px}
   </form>
   <div class="search-results" id="searchResults" hidden></div>
 </div></div>
-<div class="announce"><div class="announce-inner">
-  <span class="tag">إعلان</span>
-  <p>قريبًا يفتح التقديم لبرنامج رِكاز 3 لتأهيل طالبة العلم بإذن الله — وشرح كتاب التوحيد أون لاين كل ثلاثاء 7 مساءً بتوقيت السودان</p>
-</div></div>
+
+<div class="announce">
+  <button type="button" class="announce-inner" id="announceBtn" aria-label="إعلان: تفاصيل برنامج رِكاز 3 وشرح كتاب التوحيد">
+    <span class="tag">إعلان</span>
+    <p>قريبًا يفتح التقديم لبرنامج رِكاز 3 لتأهيل طالبة العلم بإذن الله — وشرح كتاب التوحيد أون لاين كل ثلاثاء 7 مساءً بتوقيت السودان</p>
+  </button>
+</div>
 
 <section id="about"><div class="wrap">
   <h2>عن المركز</h2>
-  <p class="sub"><b>مركز الشيخة سلوى السبكي – رحمها الله</b></p>
-  <p class="sub">مركزٌ يُعنى بالدعوة إلى الله على المنهج السلفي، منهج أهل السنة والجماعة، وتأصيل النساء على عقيدة السلف الصالح، والتمسك بالكتاب والسنة على فهم القرون المفضلة، ونبذ الفرقة والتحزّب.</p>
-  <p class="sub">كما يُعنى بتزكية النفوس، وإيقاظ القلوب، ورعاية الفطرة، وبناء المرأة في إيمانها ونفسها وأنوثتها، لتجمع بين العلم النافع، والحياء والسكينة، وحسن الخُلُق والعمل.</p>
   <div class="accordion">
-    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-fb3dd603"><span class="acc-title">تحفيظ القرآن الكريم</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-fb3dd603"><div class="acc-panel-inner"><div class="acc-detail"><p>حفظ كتاب الله تعالى وضبطه ومراجعته في حلقات نسائية منظمة.</p></div></div></div></div>
-    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-fee09d33"><span class="acc-title">تأصيل علمي</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-fee09d33"><div class="acc-panel-inner"><div class="acc-detail"><p>دراسة متون العقيدة وكتب السنة والفقه على منهج أهل السنة والجماعة.</p></div></div></div></div>
-    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-7daf35ca"><span class="acc-title">تزكية وتربية</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-7daf35ca"><div class="acc-panel-inner"><div class="acc-detail"><p>تهذيب النفس وربط القلب بالله، وبناء المرأة في إيمانها وخُلُقها وعملها.</p></div></div></div></div>
-    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-240e4602"><span class="acc-title">للنساء فقط</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-240e4602"><div class="acc-panel-inner"><div class="acc-detail"><p>المركز ودروسه وبرامجه موجّهة للنساء والفتيات.</p></div></div></div></div>
+    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-about-1"><span class="acc-title">رسالة المركز</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-about-1"><div class="acc-panel-inner"><div class="acc-detail">
+      <p><b>مركز الشيخة سلوى السبكي – رحمها الله</b></p>
+      <p>مركزٌ يُعنى بالدعوة إلى الله على المنهج السلفي، منهج أهل السنة والجماعة، وتأصيل النساء على عقيدة السلف الصالح، والتمسك بالكتاب والسنة على فهم القرون المفضلة، ونبذ الفرقة والتحزّب.</p>
+      <p>كما يُعنى بتزكية النفوس، وإيقاظ القلوب، ورعاية الفطرة، وبناء المرأة في إيمانها ونفسها وأنوثتها، لتجمع بين العلم النافع، والحياء والسكينة، وحسن الخُلُق والعمل.</p>
+    </div></div></div></div>
+    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-about-2"><span class="acc-title">للنساء فقط</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-about-2"><div class="acc-panel-inner"><div class="acc-detail">
+      <p>المركز ودروسه وبرامجه موجّهة للنساء والفتيات.</p>
+      <p><a class="btn ghost" href="#visit">الموقع والوصول</a></p>
+    </div></div></div></div>
   </div>
 </div></section>
 
@@ -175,138 +166,125 @@ section[id],.card[id]{scroll-margin-top:110px}
   <h2>برامج المركز</h2>
   <p class="sub">منظومة متكاملة لبناء طالبة العلم: حفظٌ لكتاب الله، وتأصيلٌ في العقيدة والفقه، وتزكيةٌ للنفس، وحصانةٌ من الشبهات.</p>
   <div class="accordion">
-    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-fb3dd603-2"><span class="acc-title">تحفيظ القرآن الكريم</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-fb3dd603-2"><div class="acc-panel-inner"><div class="acc-detail"><p>حفظ كتاب الله تعالى وضبطه ومراجعته في حلقات نسائية منظمة.</p></div></div></div></div>
-    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-a35f3661"><span class="acc-title">متون العقيدة</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-a35f3661"><div class="acc-panel-inner"><div class="acc-detail"><p>دراسة وشرح متون العقيدة على منهج أهل السنة والجماعة.</p></div></div></div></div>
-    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-ca1c4885"><span class="acc-title">فقه المرأة المسلمة</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-ca1c4885"><div class="acc-panel-inner"><div class="acc-detail"><p>أحكام المرأة في عبادتها وحياتها بفهم راسخ ودليل واضح.</p></div></div></div></div>
-    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-11422ab5"><span class="acc-title">آداب طالب العلم</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-11422ab5"><div class="acc-panel-inner"><div class="acc-detail"><p>سمت الطالبة وأدبها مع العلم والشيخ والمكان.</p></div></div></div></div>
-    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-db9e9626"><span class="acc-title">علوم الآلة</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-db9e9626"><div class="acc-panel-inner"><div class="acc-detail"><p>دراسة بعض علوم الآلة كالنحو وأصول الفقه ونحوها.</p></div></div></div></div>
-    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-085c2eff"><span class="acc-title">تزكية النفوس</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-085c2eff"><div class="acc-panel-inner"><div class="acc-detail"><p>تهذيب النفس وربط القلب بالله على هدي الكتاب والسنة.</p></div></div></div></div>
-    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-c73c1ce9"><span class="acc-title">محاضرات متنوعة</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-c73c1ce9"><div class="acc-panel-inner"><div class="acc-detail"><p>محاربة الشبهات الفكرية والتحديات المعاصرة التي تواجه المرأة المسلمة.</p></div></div></div></div>
-    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-2e2750c4"><span class="acc-title">اليوم العلمي — كل سبت</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-2e2750c4"><div class="acc-panel-inner"><div class="acc-detail"><p class="time">7 أو 8 صباحًا حتى 12 ظهرًا، مع استراحة للفطور</p><p>دروس حضورية في المركز. وكُتبه الحالية: كتاب التوحيد، العقيدة الواسطية، والتعليق على كتاب روضة العقلاء؛ وقد أُكمل بفضل الله متن أصول السنة للإمام أحمد وباب الطهارة من عمدة الأحكام، والمواصلة جارية في بقية المتون.</p><p>دروس اليوم العلمي حضورية في المركز، ولا يوجد بث صوتي لها، ويُرجى عدم اصطحاب الأطفال إلا الرضّع.</p><p><a class="btn ghost" href="#visit">موقع المركز والوصول</a></p></div></div></div></div>
-    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-0167e60d"><span class="acc-title">شرح كتاب التوحيد — كل ثلاثاء</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-0167e60d"><div class="acc-panel-inner"><div class="acc-detail"><p class="time">كل ثلاثاء 7 مساءً بتوقيت السودان — 8 مساءً بتوقيت مكة</p><p>شرح كتاب التوحيد للإمام محمد بن عبد الوهاب رحمه الله، أون لاين على قناة الإسلام والسنة في تيليجرام، لمن لا تستطيع الحضور إلى المركز.</p><p><a class="btn pink" href="https://t.me/rehabhjazy" target="_blank" rel="noopener">قناة الإسلام والسنة</a></p><figure class="poster"><img src="assets/tawhid-poster.jpg" alt="ملصق درس شرح كتاب التوحيد — الثلاثاء من كل أسبوع، 7 مساءً بتوقيت السودان و8 مساءً بتوقيت مكة"><figcaption>درس شرح كتاب التوحيد — الثلاثاء من كل أسبوع</figcaption></figure></div></div></div></div>
-    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-f31aa0ae"><span class="acc-title">برنامج رِكاز</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-f31aa0ae"><div class="acc-panel-inner"><div class="acc-detail"><p>برنامج إقامي مكثف لشهرين متواصلين داخل المركز لتأهيل طالبة العلم علميًا وتربويًا، لعشر طالبات فقط حافظات لكتاب الله، والاختيار بالمنافسة والمفاضلة.</p><ul><li>العمر من 20 إلى 30 سنة، وحفظ القرآن الكريم كاملًا</li><li>دراسة شرعية سابقة، والتفرغ التام طوال الشهرين</li><li>الالتزام الكامل بأنظمة المركز الداخلية</li><li>التسجيل النهائي بعد القبول والاختيار عبر ولي الأمر</li></ul><p><b>ركاز 3 قريبًا بإذن الله — رابط التقديم في التعليقات عند فتحه.</b></p><p><a class="btn pink" href="https://rekaz-cell.github.io/rekaz/" target="_blank" rel="noopener">موقع برنامج رِكاز والتقديم</a> <a class="btn ghost" href="#rekaz">تفاصيل البرنامج وكتبه</a></p></div></div></div></div>
-    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-23890913"><span class="acc-title">برنامج نقاء</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-23890913"><div class="acc-panel-inner"><div class="acc-detail"><p>برنامج موجّه للفتيات الصغيرات لغرس العقيدة الصحيحة وحب القرآن والسنة منذ الصغر، استوعب في عام 2022 خمسين طالبة صغيرة.</p><p><a class="btn ghost" href="#visit">موقع المركز والوصول</a></p></div></div></div></div>
-  </div>
-</div></section>
-
-<section id="rekaz"><div class="wrap">
-  <h2>برنامج رِكاز لتأهيل طالبة العلم</h2>
-  <div class="rekaz-logo"><img src="assets/rekaz-logo.jpg" alt="شعار برنامج رِكاز لتأهيل طالبة العلم"><span class="soon">ركاز 3 قريبًا</span></div>
-  <p class="sub">برنامج إقامي مكثف لشهرين متواصلين داخل المركز، لتأهيل نخبة من طالبات العلم علميًا وتربويًا، ويستضيف محاضرات علمية لعدد من المشايخ.</p>
-  <h3 class="rekaz-h">شروط التقديم</h3>
-  <ul class="books">
-    <li>المقاعد محدودة: 10 طالبات فقط، والاختيار بالمنافسة والمفاضلة</li>
-    <li>العمر من 20 إلى 30 سنة</li>
-    <li>حفظ القرآن الكريم كاملًا</li>
-    <li>دراسة شرعية سابقة</li>
-    <li>التفرغ التام طوال الشهرين</li>
-    <li>الالتزام الكامل بأنظمة المركز الداخلية</li>
-    <li>التسجيل النهائي بعد القبول والاختيار عبر ولي الأمر</li>
-  </ul>
-  <h3 class="rekaz-h">من كتب الشهرين</h3>
-  <ul class="books">
-    <li>حلية طالب العلم</li><li>منهج الأنبياء في الدعوة إلى الله</li><li>القواعد الأربعة</li><li>الأصول الثلاثة</li>
-    <li>الأصول الستة</li><li>الأربعون النووية</li><li>كتاب الطهارة من عمدة الأحكام</li><li>كتاب التوحيد</li>
-    <li>العقيدة الواسطية</li><li>كشف الشبهات</li><li>كتاب الصيام من عمدة الأحكام</li><li>دورة المرأة في إصلاح المجتمع</li>
-  </ul>
-  <p class="sub" style="margin-top:26px"><b>قريبًا يفتح التقديم لركاز 3 بإذن الله — رابط التقديم في التعليقات عند فتحه، فاستعدّي من الآن.</b></p>
-  <div class="channels"><a class="btn pink" href="https://rekaz-cell.github.io/rekaz/" target="_blank" rel="noopener">موقع برنامج رِكاز والتقديم</a></div>
-  <div class="feature" style="margin-top:40px">
-    <div class="card">
-      <h3>توثيق برنامج رِكاز من بدايته إلى نهايته</h3>
-      <p>فيديو توثيقي من إحدى طالبات رِكاز، يروي رحلة البرنامج من بدايته إلى نهايته.</p>
-      <div class="channels" style="margin-top:18px"><a class="btn ghost" href="https://facebook.com/d.rehab.hjazy/videos/140506965621675/" target="_blank" rel="noopener">مشاهدة الفيديو</a></div>
-    </div>
-  </div>
-  <div class="feature" style="margin-top:40px">
-    <div class="card pink" id="naqa">
-      <h3>برنامج نقاء للفتيات الصغيرات</h3>
+    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-prog-quran"><span class="acc-title">تحفيظ القرآن الكريم</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-prog-quran"><div class="acc-panel-inner"><div class="acc-detail">
+      <p>حفظ كتاب الله تعالى وضبطه ومراجعته في حلقات نسائية منظمة.</p>
+    </div></div></div></div>
+    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-prog-aqida"><span class="acc-title">متون العقيدة</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-prog-aqida"><div class="acc-panel-inner"><div class="acc-detail">
+      <p>دراسة وشرح متون العقيدة على منهج أهل السنة والجماعة.</p>
+      <p><a class="btn ghost" href="#books">دروس المركز وكتبه</a></p>
+    </div></div></div></div>
+    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-prog-fiqh"><span class="acc-title">فقه المرأة المسلمة</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-prog-fiqh"><div class="acc-panel-inner"><div class="acc-detail">
+      <p>أحكام المرأة في عبادتها وحياتها بفهم راسخ ودليل واضح.</p>
+    </div></div></div></div>
+    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-prog-adab"><span class="acc-title">آداب طالب العلم</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-prog-adab"><div class="acc-panel-inner"><div class="acc-detail">
+      <p>سمت الطالبة وأدبها مع العلم والشيخ والمكان.</p>
+    </div></div></div></div>
+    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-prog-ala"><span class="acc-title">علوم الآلة</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-prog-ala"><div class="acc-panel-inner"><div class="acc-detail">
+      <p>دراسة بعض علوم الآلة كالنحو وأصول الفقه ونحوها.</p>
+    </div></div></div></div>
+    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-prog-tazkiya"><span class="acc-title">تزكية النفوس</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-prog-tazkiya"><div class="acc-panel-inner"><div class="acc-detail">
+      <p>تهذيب النفس وربط القلب بالله على هدي الكتاب والسنة، وبناء المرأة في إيمانها وخُلُقها وعملها.</p>
+    </div></div></div></div>
+    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-prog-lectures"><span class="acc-title">محاضرات متنوعة</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-prog-lectures"><div class="acc-panel-inner"><div class="acc-detail">
+      <p>محاربة الشبهات الفكرية والتحديات المعاصرة التي تواجه المرأة المسلمة.</p>
+    </div></div></div></div>
+    <div class="acc-item" id="weekly"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-prog-weekly"><span class="acc-title">اليوم العلمي — كل سبت</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-prog-weekly"><div class="acc-panel-inner"><div class="acc-detail">
+      <p class="time">7 أو 8 صباحًا حتى 12 ظهرًا، مع استراحة للفطور</p>
+      <p>دروس حضورية في المركز، ولا يوجد بث صوتي لها. وكُتبه الحالية: كتاب التوحيد، العقيدة الواسطية، والتعليق على كتاب روضة العقلاء؛ وقد أُكمل بفضل الله متن أصول السنة للإمام أحمد وباب الطهارة من عمدة الأحكام، والمواصلة جارية في بقية المتون.</p>
+      <ul>
+        <li>يُرجى عدم اصطحاب الأطفال إلى الدروس، إلا الرضّع.</li>
+        <li>بقية أيام الأسبوع خاصة بطالبات رِكاز المقيمات في المركز.</li>
+      </ul>
+      <p><a class="btn ghost" href="#visit">موقع المركز والوصول</a></p>
+    </div></div></div></div>
+    <div class="acc-item" id="tawhid-lesson"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-prog-tawhid"><span class="acc-title">شرح كتاب التوحيد — كل ثلاثاء</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-prog-tawhid"><div class="acc-panel-inner"><div class="acc-detail">
+      <p class="time">كل ثلاثاء 7 مساءً بتوقيت السودان — 8 مساءً بتوقيت مكة</p>
+      <p>شرح كتاب التوحيد للإمام محمد بن عبد الوهاب رحمه الله، أون لاين على قناة الإسلام والسنة في تيليجرام، لمن لا تستطيع الحضور إلى المركز.</p>
+      <p><a class="btn pink" href="https://t.me/rehabhjazy" target="_blank" rel="noopener">قناة الإسلام والسنة</a></p>
+    </div></div></div></div>
+    <div class="acc-item" id="rekaz"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-prog-rekaz"><span class="acc-title">برنامج رِكاز لتأهيل طالبة العلم</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-prog-rekaz"><div class="acc-panel-inner"><div class="acc-detail">
+      <p><span class="badge">ركاز 3 قريبًا</span></p>
+      <p>برنامج إقامي مكثف لشهرين متواصلين داخل المركز، لتأهيل نخبة من طالبات العلم علميًا وتربويًا، لعشر طالبات فقط حافظات لكتاب الله، والاختيار بالمنافسة والمفاضلة، ويستضيف محاضرات علمية لعدد من المشايخ.</p>
+      <h3>شروط التقديم</h3>
+      <ul>
+        <li>المقاعد محدودة: 10 طالبات فقط، والاختيار بالمنافسة والمفاضلة</li>
+        <li>العمر من 20 إلى 30 سنة</li>
+        <li>حفظ القرآن الكريم كاملًا</li>
+        <li>دراسة شرعية سابقة</li>
+        <li>التفرغ التام طوال الشهرين</li>
+        <li>الالتزام الكامل بأنظمة المركز الداخلية</li>
+        <li>التسجيل النهائي بعد القبول والاختيار عبر ولي الأمر</li>
+      </ul>
+      <h3>من كتب الشهرين</h3>
+      <ul>
+        <li>حلية طالب العلم</li><li>منهج الأنبياء في الدعوة إلى الله</li><li>القواعد الأربعة</li><li>الأصول الثلاثة</li>
+        <li>الأصول الستة</li><li>الأربعون النووية</li><li>كتاب الطهارة من عمدة الأحكام</li><li>كتاب التوحيد</li>
+        <li>العقيدة الواسطية</li><li>كشف الشبهات</li><li>كتاب الصيام من عمدة الأحكام</li><li>دورة المرأة في إصلاح المجتمع</li>
+      </ul>
+      <p><b>قريبًا يفتح التقديم لركاز 3 بإذن الله — رابط التقديم في التعليقات عند فتحه، فاستعدّي من الآن.</b></p>
+      <p><a class="btn pink" href="https://rekaz-cell.github.io/rekaz/" target="_blank" rel="noopener">موقع برنامج رِكاز والتقديم</a>
+      <a class="btn ghost" href="https://facebook.com/d.rehab.hjazy/videos/140506965621675/" target="_blank" rel="noopener">توثيق رِكاز من بدايته إلى نهايته</a></p>
+    </div></div></div></div>
+    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-prog-naqa"><span class="acc-title">برنامج نقاء للفتيات الصغيرات</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-prog-naqa"><div class="acc-panel-inner"><div class="acc-detail">
       <p>برنامج موجّه للفتيات الصغيرات لغرس العقيدة الصحيحة وحب القرآن والسنة منذ الصغر، استوعب في عام 2022 خمسين طالبة صغيرة.</p>
-      <p style="margin-top:12px"><a class="btn ghost" href="#visit">موقع المركز والوصول</a></p>
-    </div>
+      <p><a class="btn ghost" href="#visit">موقع المركز والوصول</a></p>
+    </div></div></div></div>
   </div>
 </div></section>
 
-<section id="books" class="alt"><div class="wrap">
+<section id="books"><div class="wrap">
   <h2>دروس المركز وكتبه</h2>
   <p class="sub">دروس المركز الحالية في اليوم العلمي كل سبت، وما أُكمل منها بفضل الله، والمواصلة جارية في بقية المتون.</p>
-  <h3 class="rekaz-h">الكتب الحالية</h3>
-  <ul class="books">
-    <li>كتاب التوحيد للإمام محمد بن عبد الوهاب رحمه الله</li>
-    <li>العقيدة الواسطية لشيخ الإسلام ابن تيمية رحمه الله</li>
-    <li>التعليق على كتاب روضة العقلاء</li>
-  </ul>
-  <h3 class="rekaz-h">أُكمل بفضل الله</h3>
-  <ul class="books">
-    <li>أصول السنة للإمام أحمد رحمه الله</li>
-    <li>باب الطهارة من عمدة الأحكام</li>
-  </ul>
-  <h3 class="rekaz-h">درس أون لاين</h3>
-  <ul class="books">
-    <li>شرح كتاب التوحيد — كل ثلاثاء 7 مساءً بتوقيت السودان، على قناة الإسلام والسنة في تيليجرام</li>
-  </ul>
-</div></section>
-
-<section id="weekly"><div class="wrap">
-  <h2>اليوم العلمي والدروس الأسبوعية</h2>
-  <div class="feature">
-    <div class="card" id="weekly-saturday">
-      <h3>اليوم العلمي — كل سبت في المركز</h3>
-      <p class="time">7 أو 8 صباحًا حتى 12 ظهرًا</p>
-      <p>مع استراحة للفطور. وكُتبه الحالية: كتاب التوحيد، العقيدة الواسطية، والتعليق على كتاب روضة العقلاء؛ وقد أُكمل بفضل الله متن أصول السنة للإمام أحمد وباب الطهارة من عمدة الأحكام، والمواصلة جارية في بقية المتون.</p>
-      <p style="margin-top:12px"><a class="btn ghost" href="#visit">موقع المركز والوصول</a></p>
-    </div>
-    <div class="card pink" id="tawhid-lesson">
-      <h3>شرح كتاب التوحيد — أون لاين</h3>
-      <p class="time">كل ثلاثاء 7 مساءً بتوقيت السودان — 8 مساءً بتوقيت مكة</p>
-      <p>شرح كتاب التوحيد للإمام محمد بن عبد الوهاب رحمه الله، على قناة الإسلام والسنة في تيليجرام، لمن لا تستطيع الحضور إلى المركز.</p>
-      <p style="margin-top:12px"><a class="btn pink" href="https://t.me/rehabhjazy" target="_blank" rel="noopener">قناة الإسلام والسنة</a></p>
-      <figure class="poster">
-        <img src="assets/tawhid-poster.jpg" alt="ملصق درس شرح كتاب التوحيد — الثلاثاء من كل أسبوع، 7 مساءً بتوقيت السودان و8 مساءً بتوقيت مكة">
-        <figcaption>درس شرح كتاب التوحيد — الثلاثاء من كل أسبوع</figcaption>
-      </figure>
-    </div>
+  <div class="accordion">
+    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-books-now"><span class="acc-title">الكتب الحالية</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-books-now"><div class="acc-panel-inner"><div class="acc-detail">
+      <ul>
+        <li>كتاب التوحيد للإمام محمد بن عبد الوهاب رحمه الله</li>
+        <li>العقيدة الواسطية لشيخ الإسلام ابن تيمية رحمه الله</li>
+        <li>التعليق على كتاب روضة العقلاء</li>
+      </ul>
+    </div></div></div></div>
+    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-books-done"><span class="acc-title">أُكمل بفضل الله</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-books-done"><div class="acc-panel-inner"><div class="acc-detail">
+      <ul>
+        <li>أصول السنة للإمام أحمد رحمه الله</li>
+        <li>باب الطهارة من عمدة الأحكام</li>
+      </ul>
+    </div></div></div></div>
   </div>
-  <div class="note"><ul class="notes">
-    <li>دروس اليوم العلمي حضورية في المركز، ولا يوجد بث صوتي لها.</li>
-    <li>يُرجى عدم اصطحاب الأطفال إلى الدروس، إلا الرضّع.</li>
-    <li>المركز ودروسه للنساء فقط.</li>
-    <li>بقية أيام الأسبوع خاصة بطالبات رِكاز المقيمات في المركز.</li>
-  </ul></div>
 </div></section>
 
-<section id="visit"><div class="wrap">
+<section id="visit" class="alt"><div class="wrap">
   <h2>الموقع والوصول</h2>
-  <p class="sub"><b>حي النهضة – ود البخيت (محطة النهضة)، أم درمان</b><br>
-  دخلة الشارع بين بقالة جبل الرحمة وبقالة المصطفى، ثم مشية بسيطة حتى المركز.<br>
-  اركبي من الشهداء باتجاه الجرافة وانزلي محطة النهضة، واسألي أي أحد في الشارع يدلك، فالمركز واضح ومعروف.</p>
-  <figure class="photo">
-    <img src="assets/center-front.jpg" alt="واجهة مركز سلوى السبكي ولافتته">
-    <figcaption>واجهة المركز ولافتته — المركز للنساء فقط</figcaption>
-  </figure>
-  <div class="channels">
-    <a class="btn pink" href="https://t.me/rehabhjazy" target="_blank" rel="noopener">تيليجرام: قناة الإسلام والسنة</a>
+  <div class="accordion">
+    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-visit-1"><span class="acc-title">عنوان المركز وكيفية الوصول</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-visit-1"><div class="acc-panel-inner"><div class="acc-detail">
+      <p><b>حي النهضة – ود البخيت (محطة النهضة)، أم درمان</b></p>
+      <p>دخلة الشارع بين بقالة جبل الرحمة وبقالة المصطفى، ثم مشية بسيطة حتى المركز. اركبي من الشهداء باتجاه الجرافة وانزلي محطة النهضة، واسألي أي أحد في الشارع يدلك، فالمركز واضح ومعروف.</p>
+    </div></div></div></div>
+    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-visit-2"><span class="acc-title">قناة الإسلام والسنة في تيليجرام</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-visit-2"><div class="acc-panel-inner"><div class="acc-detail">
+      <p>عليها درس شرح كتاب التوحيد أون لاين كل ثلاثاء 7 مساءً بتوقيت السودان.</p>
+      <p><a class="btn pink" href="https://t.me/rehabhjazy" target="_blank" rel="noopener">تيليجرام: قناة الإسلام والسنة</a></p>
+    </div></div></div></div>
   </div>
 </div></section>
 
 <footer class="site">
-  <div class="foot-logos">
-    <img src="assets/alsubki-logo-clear.png" alt="الشعار الرسمي لمركز سلوى السبكي">
-  </div>
+  <img class="foot-logo" src="assets/alsubki-logo-clear.png" alt="الشعار الرسمي لمركز سلوى السبكي">
   <p><b>مركز سلوى السبكي لتحفيظ القرآن الكريم</b><br>حي النهضة، ود البخيت (محطة النهضة)، أم درمان</p>
   <p><a href="https://t.me/rehabhjazy" target="_blank" rel="noopener">قناة الإسلام والسنة</a></p>
 </footer>
+
 <div class="modal-backdrop" id="centerModal" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="centerModalTitle">
-    <span class="logo-chip"><img src="assets/alsubki-logo-clear.png" alt="شعار مركز سلوى السبكي"></span>
+    <img src="assets/alsubki-logo-clear.png" alt="شعار مركز سلوى السبكي">
     <h2 id="centerModalTitle">مركز الشيخة سلوى السبكي – رحمها الله</h2>
     <p>مركزٌ يُعنى بالدعوة إلى الله على المنهج السلفي، منهج أهل السنة والجماعة، وتأصيل النساء على عقيدة السلف الصالح، والتمسك بالكتاب والسنة على فهم القرون المفضلة، ونبذ الفرقة والتحزّب.</p>
     <p>كما يُعنى بتزكية النفوس، وإيقاظ القلوب، ورعاية الفطرة، وبناء المرأة في إيمانها ونفسها وأنوثتها، لتجمع بين العلم النافع، والحياء والسكينة، وحسن الخُلُق والعمل.</p>
     <button type="button" class="btn pink" id="centerModalClose">إغلاق</button>
   </div>
 </div>
+
 <script>
 (function(){
+  // centre definition modal (banner click)
   var modal=document.getElementById("centerModal");
   var openBtn=document.getElementById("logoOpen");
   var closeBtn=document.getElementById("centerModalClose");
@@ -316,28 +294,6 @@ section[id],.card[id]{scroll-margin-top:110px}
   closeBtn.addEventListener("click",closeModal);
   modal.addEventListener("click",function(e){if(e.target===modal)closeModal();});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!modal.hidden)closeModal();});
-  var ctx=null;
-  function clickSound(){
-    try{
-      var AC=window.AudioContext||window.webkitAudioContext;
-      if(!AC)return;
-      if(!ctx)ctx=new AC();
-      if(ctx.state==="suspended")ctx.resume();
-      var t=ctx.currentTime;
-      var osc=ctx.createOscillator(),gain=ctx.createGain();
-      osc.type="triangle";
-      osc.frequency.setValueAtTime(660,t);
-      osc.frequency.exponentialRampToValueAtTime(390,t+0.07);
-      gain.gain.setValueAtTime(0.0001,t);
-      gain.gain.exponentialRampToValueAtTime(0.12,t+0.008);
-      gain.gain.exponentialRampToValueAtTime(0.0001,t+0.09);
-      osc.connect(gain).connect(ctx.destination);
-      osc.start(t);osc.stop(t+0.1);
-    }catch(e){}
-  }
-  document.addEventListener("pointerdown",function(e){
-    if(e.target.closest("a.btn,button,[role='button']"))clickSound();
-  },{passive:true});
 
   // day / night, saved choice
   var toggle=document.getElementById("themeToggle");
@@ -349,28 +305,62 @@ section[id],.card[id]{scroll-margin-top:110px}
     try{localStorage.setItem("salwa-theme",next);}catch(e){}
     paintToggle();
   });
-  // accordion titles: press title to show detail below it, press again to hide
+
+  // accordion: every title opens its detail below it, press again to hide
+  function setOpen(item,open){
+    item.classList.toggle("open",open);
+    var b=item.querySelector(".acc-btn");
+    if(b)b.setAttribute("aria-expanded",open?"true":"false");
+  }
   document.querySelectorAll(".acc-btn").forEach(function(btn){
     btn.addEventListener("click",function(){
       var item=btn.closest(".acc-item");
-      var open=item.classList.toggle("open");
-      btn.setAttribute("aria-expanded",open?"true":"false");
+      setOpen(item,!item.classList.contains("open"));
     });
   });
-  // search within page sections
+  function openAndGo(item){
+    if(!item)return;
+    setOpen(item,true);
+    item.scrollIntoView({behavior:"smooth",block:"center"});
+    item.classList.add("highlight");
+    setTimeout(function(){item.classList.remove("highlight");},2600);
+  }
+  // announcement title -> Rekaz detail
+  document.getElementById("announceBtn").addEventListener("click",function(){
+    openAndGo(document.getElementById("rekaz"));
+  });
+  // in-page links to an accordion title open it too
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener("click",function(){
+      var target=document.querySelector(a.getAttribute("href"));
+      if(target&&target.classList.contains("acc-item"))setOpen(target,true);
+    });
+  });
+
+  // search within accordion titles/details (deduplicated by title)
   var input=document.getElementById("searchInput"),results=document.getElementById("searchResults"),form=document.getElementById("siteSearch");
-  var targets=[].slice.call(document.querySelectorAll("section, .card, .acc-item, ul.books li"));
-  function label(el){var h=el.querySelector("h2,h3,.acc-title");return (h?h.textContent:el.textContent).trim().replace(/\s+/g," ").slice(0,80);}
-  function go(el){results.hidden=true;var acc=el.classList.contains("acc-item")?el:el.closest(".acc-item");if(acc){acc.classList.add("open");var b=acc.querySelector(".acc-btn");if(b)b.setAttribute("aria-expanded","true");el=acc;}el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("highlight");setTimeout(function(){el.classList.remove("highlight");},2600);}
+  var items=[].slice.call(document.querySelectorAll(".acc-item"));
+  function label(el){var h=el.querySelector(".acc-title");return (h?h.textContent:el.textContent).trim().replace(/\s+/g," ");}
   function search(q){
     q=q.trim();if(!q){results.hidden=true;return[];}
-    var hits=targets.filter(function(el){return el.textContent.indexOf(q)>-1;}).slice(0,8);
+    var seen={},hits=[];
+    items.forEach(function(el){
+      if(el.textContent.indexOf(q)>-1&&!seen[label(el)]){seen[label(el)]=1;hits.push(el);}
+    });
+    hits=hits.slice(0,8);
     results.innerHTML=hits.length?"":'<div class="none">لا توجد نتائج مطابقة</div>';
-    hits.forEach(function(el){var b=document.createElement("button");b.type="button";b.textContent=label(el);b.addEventListener("click",function(){go(el);});results.appendChild(b);});
+    hits.forEach(function(el){
+      var b=document.createElement("button");b.type="button";b.textContent=label(el);
+      b.addEventListener("click",function(){results.hidden=true;openAndGo(el);});
+      results.appendChild(b);
+    });
     results.hidden=false;return hits;
   }
   input.addEventListener("input",function(){search(input.value);});
-  form.addEventListener("submit",function(e){e.preventDefault();var h=search(input.value);if(h.length)go(h[0]);});
+  form.addEventListener("submit",function(e){
+    e.preventDefault();var h=search(input.value);
+    if(h.length){results.hidden=true;openAndGo(h[0]);}
+  });
   document.addEventListener("click",function(e){if(!e.target.closest(".searchbar"))results.hidden=true;});
 })();
 </script>
