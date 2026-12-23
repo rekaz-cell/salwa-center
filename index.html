@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مركز سلوى السبكي لتحفيظ القرآن الكريم — للشيخة د. رحاب حجازي</title>
-<meta name="description" content="مركز سلوى السبكي لتحفيظ القرآن الكريم بأم درمان، للشيخة د. رحاب حجازي: تحفيظ القرآن، متون العقيدة، فقه المرأة، برنامج رِكاز لتأهيل طالبة العلم، واليوم العلمي كل سبت.">
+<title>مركز سلوى السبكي لتحفيظ القرآن الكريم وتدريس علومه</title>
+<meta name="description" content="مركز سلوى السبكي لتحفيظ القرآن الكريم وتدريس علومه بأم درمان: تحفيظ القرآن، متون العقيدة، اليوم العلمي كل سبت، شرح كتاب التوحيد كل ثلاثاء، وبرنامج رِكاز لتأهيل طالبة العلم.">
 <link rel="icon" href="assets/logo.svg">
 <script>try{var t=localStorage.getItem("salwa-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,14 +28,14 @@ header{position:sticky;top:0;z-index:30;background:radial-gradient(circle at 15%
 .nav nav a{text-decoration:none;color:#ffe9f1}.nav nav a:hover{color:var(--goldsoft)}
 .theme-btn{background:rgba(255,255,255,.12);border:1.5px solid var(--gold2);color:var(--goldsoft);border-radius:999px;padding:4px 18px;font-family:"Amiri",serif;font-weight:700;font-size:1rem;cursor:pointer}
 .theme-btn:active{transform:scale(.95)}
-.hero{position:relative;overflow:hidden;text-align:center;background:radial-gradient(circle at 85% 8%,rgba(255,205,120,.6),transparent 34%),linear-gradient(160deg,var(--alt),var(--bg) 60%);border-bottom:1px solid var(--line);padding:38px 18px 40px}
-.hero::before{content:"❖ ❖ ❖";position:absolute;top:12px;inset-inline:0;color:var(--gold2);letter-spacing:18px;font-size:.8rem;opacity:.8}
-.hero-inner{position:relative;z-index:1;max-width:760px;margin:0 auto}
-.logo-button{display:block;margin:0 auto;padding:12px;background:#fff;border:2px solid var(--gold2);border-radius:26px;box-shadow:0 20px 50px rgba(164,19,92,.22);cursor:pointer;transition:transform .15s}
-.logo-button:active{transform:scale(.985)}
-.hero-logo{display:block;width:min(500px,86vw);max-height:48vh;object-fit:contain;border-radius:18px}
+.hero{text-align:center;background:var(--bg);border-bottom:1px solid var(--line);padding:0 0 34px}
+.hero-inner{max-width:none;margin:0 auto}
+.logo-button{display:block;width:100%;margin:0 auto;padding:0;background:none;border:none;cursor:pointer;transition:transform .15s}
+.logo-button:active{transform:scale(.995)}
+.hero-banner{display:block;width:100%;height:auto;object-fit:contain}
 .hero h1{font-size:clamp(2.1rem,8vw,3.5rem);margin:24px 0 2px}
 .hero-sub{font-family:"Amiri",serif;font-size:clamp(1.15rem,4vw,1.5rem);color:var(--gold);font-weight:700;margin:0}
+.hero-action{padding:18px 18px 0}
 .logo-hint{margin:12px 0 0;color:var(--gold);font-family:"Amiri",serif;font-weight:700}
 .logo-hint::before,.logo-hint::after{content:"◆";color:var(--gold2);font-size:.55em;vertical-align:middle;margin:0 10px}
 .btn{display:inline-block;padding:8px 32px 12px;border-radius:999px;text-decoration:none;font-family:"Amiri",serif;font-weight:700;margin:4px;font-size:1.12rem;cursor:pointer;border:none;transition:transform .12s}.btn:active{transform:scale(.96)}
@@ -86,7 +86,6 @@ footer.site{border-top:3px solid var(--gold2);background:linear-gradient(135deg,
 .foot-logos{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;margin-bottom:20px}
 .foot-logos img{width:min(190px,42vw);height:140px;object-fit:contain;border-radius:18px;border:2px solid var(--gold2);background:#fff}
 footer.site a{color:var(--goldsoft);text-decoration:none}
-.about-logo{display:block;margin:10px auto 24px;width:min(560px,92vw);height:auto;object-fit:contain;background:#111;border-radius:24px;border:3px solid var(--gold2);box-shadow:0 22px 54px rgba(61,10,36,.35)}
 .rekaz-logo{position:relative;width:min(340px,84vw);margin:6px auto 26px}
 .rekaz-logo img{width:100%;object-fit:contain;display:block;border-radius:20px;border:2px solid var(--gold2)}
 .rekaz-logo .soon{position:absolute;top:14px;inset-inline-start:14px;background:#a4135c;color:#fff;font-weight:bold;padding:4px 18px;border-radius:999px}
@@ -107,18 +106,17 @@ footer.site a{color:var(--goldsoft);text-decoration:none}
   <span class="logo-chip"><img src="assets/alsubki-logo-clear.png" alt="شعار مركز سلوى السبكي"></span>
   <div><b>مركز سلوى السبكي</b><span>لتحفيظ القرآن الكريم</span></div>
   <nav>
-    <a href="#about">عن الشيخة</a><a href="#programs">برامج المركز</a><a href="#rekaz">رِكاز</a>
-    <a href="#books">كتب شرحتها</a><a href="#weekly">اليوم العلمي</a><a href="#visit">الموقع والوصول</a>
+    <a href="#about">عن المركز</a><a href="#programs">برامج المركز</a><a href="#rekaz">رِكاز</a>
+    <a href="#books">دروس المركز وكتبه</a><a href="#weekly">اليوم العلمي</a><a href="#visit">الموقع والوصول</a>
   </nav>
   <button type="button" class="theme-btn" id="themeToggle" aria-label="تبديل الوضع الليلي والنهاري">☾ ليلي</button>
 </div></header>
 
 <div class="hero"><div class="hero-inner">
+  <h1 class="sr-only">مركز سلوى السبكي لتحفيظ القرآن الكريم وتدريس علومه</h1>
   <button type="button" class="logo-button" id="logoOpen" aria-label="اضغطي على الشعار للتعريف بالمركز" aria-haspopup="dialog">
-    <img class="hero-logo" src="assets/alsubki-logo-clear.png" alt="شعار مركز سلوى السبكي لتحفيظ القرآن الكريم وتدريس علومه">
+    <img class="hero-banner" src="assets/hero-banner.png" alt="مركز الشيخة سلوى السبكي رحمها الله لتحفيظ القرآن الكريم وتدريس علومه">
   </button>
-  <h1>مركز سلوى السبكي</h1>
-  <p class="hero-sub">لتحفيظ القرآن الكريم وتدريس علومه</p>
   <div class="hero-action">
     <p class="logo-hint">اضغطي على الشعار للتعريف بالمركز</p>
     <p style="margin-top:16px"><a class="btn pink" href="#about">تعرّفي على المركز ↓</a></p>
@@ -139,27 +137,16 @@ footer.site a{color:var(--goldsoft);text-decoration:none}
 </div></div>
 
 <section id="about"><div class="wrap">
-  <h2>عن الشيخة د. رحاب حجازي</h2>
-  <img class="about-logo" src="assets/rehab-gold-logo.jpg" alt="شعار الدكتورة رحاب حجازي — مخطوطة ذهبية">
-  <p class="sub"><b>الدكتورة رحاب حجازي</b></p>
-  <p class="sub">داعية ومعلّمة سودانية، تعنى بالدعوة إلى الله على المنهج السلفي، منهج أهل السنة والجماعة، وتعليم النساء وتأصيلهن في العقيدة والسنة وعلوم الشريعة.</p>
-  <p class="sub">تلقت العلم على أيدي عدد من المشايخ في المدينة النبوية، ولها عناية بتدريس متون العقيدة وكتب السنة، وآداب طلب العلم، وفقه المرأة، والتربية الإيمانية.</p>
-  <p class="sub">وتشرف على البرامج العلمية والدعوية في مركز الشيخة سلوى السبكي – رحمها الله – بأم درمان.</p>
-  <div class="quote">
-    <p>«الأخت الدكتورة رحاب حجازي الداعية المعروفة من خيرة من عرفت ممن يدعون إلى الله تعالى على منهج السلف الصالح وكانت تقوم بشيء من هذه الجهود حتى في المدينة النبوية قبل أن تنتقل إلى السودان وفي السودان نفع الله بها وخرجت أجيال حتى قبل أن تحصل على الدكتوراه ثم إنها ركزت على برامج مفيدة حول المنهج السلفي بعدة طرق مفيدة ونافعة وعندها ابتكارات في هذا الباب وهي من خاصة تلميذاتي ونحسبها على خير ولا نزكي على الله أحداً، أوصي الأخوات وبناتي السلفيات في دولة الكويت الطيبة أن يستفدن منها وأن يجتهدن في الحضور لتلقي دروسها التي أحسبها نافعة بإذن الله تبارك وتعالى فهي تتمتع بالعلم مع الهدوء والحكمة وغزارة العلم تتلمذت عندنا في المدينة على كثير من المشايخ ثم زادت ذلك لما فتحت منبراً للدعوة في السودان وقد خرجت هناك الأجيال وقد نفع الله بها»</p>
-    <footer>الشيخ د. صالح السحيمي حفظه الله
-      <span>مفتي المدينة المنورة سابقًا، مدرس بالحرم المدني، أستاذ مشارك بقسم العقيدة بكلية الدعوة وأصول الدين بالجامعة الإسلامية سابقًا</span>
-    </footer>
+  <h2>عن المركز</h2>
+  <p class="sub"><b>مركز الشيخة سلوى السبكي – رحمها الله</b></p>
+  <p class="sub">مركزٌ يُعنى بالدعوة إلى الله على المنهج السلفي، منهج أهل السنة والجماعة، وتأصيل النساء على عقيدة السلف الصالح، والتمسك بالكتاب والسنة على فهم القرون المفضلة، ونبذ الفرقة والتحزّب.</p>
+  <p class="sub">كما يُعنى بتزكية النفوس، وإيقاظ القلوب، ورعاية الفطرة، وبناء المرأة في إيمانها ونفسها وأنوثتها، لتجمع بين العلم النافع، والحياء والسكينة، وحسن الخُلُق والعمل.</p>
+  <div class="grid">
+    <div class="card"><h3>تحفيظ القرآن الكريم</h3><p>حفظ كتاب الله تعالى وضبطه ومراجعته في حلقات نسائية منظمة.</p></div>
+    <div class="card"><h3>تأصيل علمي</h3><p>دراسة متون العقيدة وكتب السنة والفقه على منهج أهل السنة والجماعة.</p></div>
+    <div class="card"><h3>تزكية وتربية</h3><p>تهذيب النفس وربط القلب بالله، وبناء المرأة في إيمانها وخُلُقها وعملها.</p></div>
+    <div class="card"><h3>للنساء فقط</h3><p>المركز ودروسه وبرامجه موجّهة للنساء والفتيات.</p></div>
   </div>
-  <h3 style="text-align:center;margin-top:36px;font-size:1.4rem">من كتاباتها واهتماماتها</h3>
-  <p class="sub">تكتب الدكتورة رحاب حجازي في موضوعات تمسّ حياة المرأة والأسرة، وتجمع فيها بين الفقه الشرعي وفهم النفس الإنسانية:</p>
-  <ul class="books">
-    <li>فقه النساء وأحكام الأسرة</li>
-    <li>إدارة الغضب ومجاهدة النفس</li>
-    <li>علم النفس المعرفي السلوكي</li>
-    <li>الرقائق وتهذيب القلب</li>
-    <li>تربية الأطفال بالقدوة</li>
-  </ul>
 </div></section>
 
 <section id="programs" class="alt"><div class="wrap">
@@ -173,13 +160,17 @@ footer.site a{color:var(--goldsoft);text-decoration:none}
     <div class="card"><h3>علوم الآلة</h3><p>دراسة بعض علوم الآلة كالنحو وأصول الفقه ونحوها.</p></div>
     <div class="card"><h3>تزكية النفوس</h3><p>تهذيب النفس وربط القلب بالله على هدي الكتاب والسنة.</p></div>
     <div class="card"><h3>محاضرات متنوعة</h3><p>محاربة الشبهات الفكرية والتحديات المعاصرة التي تواجه المرأة المسلمة.</p></div>
+    <div class="card"><h3>اليوم العلمي — كل سبت</h3><p>دروس حضورية في المركز من 7 أو 8 صباحًا حتى 12 ظهرًا، مع استراحة للفطور.</p></div>
+    <div class="card"><h3>شرح كتاب التوحيد — كل ثلاثاء</h3><p>درس أون لاين 7 مساءً بتوقيت السودان، 8 مساءً بتوقيت مكة، على قناة الإسلام والسنة.</p></div>
+    <div class="card"><h3>برنامج رِكاز</h3><p>برنامج إقامي مكثف لشهرين لتأهيل طالبة العلم، لعشر طالبات حافظات لكتاب الله.</p></div>
+    <div class="card"><h3>برنامج نقاء</h3><p>برنامج للفتيات الصغيرات لغرس العقيدة الصحيحة وحب القرآن والسنة منذ الصغر.</p></div>
   </div>
 </div></section>
 
 <section id="rekaz"><div class="wrap">
   <h2>برنامج رِكاز لتأهيل طالبة العلم</h2>
   <div class="rekaz-logo"><img src="assets/rekaz-logo.jpg" alt="شعار برنامج رِكاز لتأهيل طالبة العلم"><span class="soon">ركاز 3 قريبًا</span></div>
-  <p class="sub">برنامج إقامي مكثف لشهرين متواصلين داخل المركز، لتأهيل نخبة من طالبات العلم علميًا وتربويًا، واستضاف محاضرات علمية لعدد من المشايخ، منهم الشيخ صالح السحيمي حفظه الله.</p>
+  <p class="sub">برنامج إقامي مكثف لشهرين متواصلين داخل المركز، لتأهيل نخبة من طالبات العلم علميًا وتربويًا، ويستضيف محاضرات علمية لعدد من المشايخ.</p>
   <h3 class="rekaz-h">شروط التقديم</h3>
   <ul class="books">
     <li>المقاعد محدودة: 10 طالبات فقط، والاختيار بالمنافسة والمفاضلة</li>
@@ -214,19 +205,22 @@ footer.site a{color:var(--goldsoft);text-decoration:none}
 </div></section>
 
 <section id="books" class="alt"><div class="wrap">
-  <h2>كتب شرحتها الدكتورة رحاب حجازي</h2>
-  <p class="sub">سلاسل شرح في العقيدة والسنة والفقه، في المركز وعبر البث المباشر على قناة الإسلام والسنة في تيليجرام.</p>
+  <h2>دروس المركز وكتبه</h2>
+  <p class="sub">دروس المركز الحالية في اليوم العلمي كل سبت، وما أُكمل منها بفضل الله، والمواصلة جارية في بقية المتون.</p>
+  <h3 class="rekaz-h">الكتب الحالية</h3>
   <ul class="books">
-    <li>كتاب التوحيد — وقد بدأت الشرح الرابع بفضل الله</li>
-    <li>الأصول الثلاثة</li>
-    <li>شرح السنة للإمام المزني</li>
-    <li>اعتقاد أهل السنة لأبي بكر الإسماعيلي</li>
-    <li>كتاب الفتن من صحيح البخاري</li>
-    <li>الفتن وأشراط الساعة من صحيح مسلم</li>
-    <li>مقدمة أبي زيد القيرواني</li>
-    <li>كتاب الرقاق من صحيح البخاري</li>
-    <li>العقيدة الواسطية</li>
-    <li>وغيرها من متون العقيدة وكتب السلف</li>
+    <li>كتاب التوحيد للإمام محمد بن عبد الوهاب رحمه الله</li>
+    <li>العقيدة الواسطية لشيخ الإسلام ابن تيمية رحمه الله</li>
+    <li>التعليق على كتاب روضة العقلاء</li>
+  </ul>
+  <h3 class="rekaz-h">أُكمل بفضل الله</h3>
+  <ul class="books">
+    <li>أصول السنة للإمام أحمد رحمه الله</li>
+    <li>باب الطهارة من عمدة الأحكام</li>
+  </ul>
+  <h3 class="rekaz-h">درس أون لاين</h3>
+  <ul class="books">
+    <li>شرح كتاب التوحيد — كل ثلاثاء 7 مساءً بتوقيت السودان، على قناة الإسلام والسنة في تيليجرام</li>
   </ul>
 </div></section>
 
@@ -241,10 +235,10 @@ footer.site a{color:var(--goldsoft);text-decoration:none}
     <div class="card pink">
       <h3>شرح كتاب التوحيد — أون لاين</h3>
       <p class="time">كل ثلاثاء 7 مساءً بتوقيت السودان — 8 مساءً بتوقيت مكة</p>
-      <p>شرح كتاب التوحيد للإمام محمد بن عبد الوهاب رحمه الله، تقديم الدكتورة رحاب حجازي، على قناة الإسلام والسنة في تيليجرام <b dir="ltr">@REHABHJAZY</b>، لمن لا تستطيع الحضور إلى المركز.</p>
+      <p>شرح كتاب التوحيد للإمام محمد بن عبد الوهاب رحمه الله، على قناة الإسلام والسنة في تيليجرام، لمن لا تستطيع الحضور إلى المركز.</p>
       <p style="margin-top:12px"><a class="btn pink" href="https://t.me/rehabhjazy" target="_blank" rel="noopener">قناة الإسلام والسنة</a></p>
       <figure class="poster">
-        <img src="assets/tawhid-poster.jpg" alt="ملصق درس شرح كتاب التوحيد للدكتورة رحاب حجازي — الثلاثاء من كل أسبوع، 7 مساءً بتوقيت السودان و8 مساءً بتوقيت مكة">
+        <img src="assets/tawhid-poster.jpg" alt="ملصق درس شرح كتاب التوحيد — الثلاثاء من كل أسبوع، 7 مساءً بتوقيت السودان و8 مساءً بتوقيت مكة">
         <figcaption>درس شرح كتاب التوحيد — الثلاثاء من كل أسبوع</figcaption>
       </figure>
     </div>
@@ -255,16 +249,6 @@ footer.site a{color:var(--goldsoft);text-decoration:none}
     <li>المركز ودروسه للنساء فقط.</li>
     <li>بقية أيام الأسبوع خاصة بطالبات رِكاز المقيمات في المركز.</li>
   </ul></div>
-</div></section>
-
-<section class="alt"><div class="wrap">
-  <h2>مشاركات علمية في الكويت</h2>
-  <div class="grid">
-    <div class="card"><h3>ملتقى المرأة المسلمة</h3><p>مشاركة علمية في ملتقى المرأة المسلمة بالكويت.</p></div>
-    <div class="card"><h3>برنامج حصانة</h3><p>ضد تيار الشبهات الفكرية والتحديات المعاصرة.</p></div>
-    <div class="card"><h3>تزكية النفوس</h3><p>محاضرات تزكية في مدينة صباح الأحمد.</p></div>
-    <div class="card"><h3>مراكز نسائية</h3><p>محاضرات متعددة في عدد من المراكز النسائية بالكويت.</p></div>
-  </div>
 </div></section>
 
 <section id="visit"><div class="wrap">
@@ -278,7 +262,6 @@ footer.site a{color:var(--goldsoft);text-decoration:none}
   </figure>
   <div class="channels">
     <a class="btn pink" href="https://t.me/rehabhjazy" target="_blank" rel="noopener">تيليجرام: قناة الإسلام والسنة</a>
-    <a class="btn ghost" href="https://facebook.com/d.rehab.hjazy" target="_blank" rel="noopener">فيسبوك</a>
   </div>
 </div></section>
 
@@ -286,8 +269,8 @@ footer.site a{color:var(--goldsoft);text-decoration:none}
   <div class="foot-logos">
     <img src="assets/alsubki-logo-clear.png" alt="الشعار الرسمي لمركز سلوى السبكي">
   </div>
-  <p><b>مركز سلوى السبكي لتحفيظ القرآن الكريم</b><br>للشيخة د. رحاب حجازي — حي النهضة، ود البخيت (محطة النهضة)، أم درمان</p>
-  <p><a href="https://t.me/rehabhjazy" target="_blank" rel="noopener">قناة الإسلام والسنة</a> · <a href="https://facebook.com/d.rehab.hjazy" target="_blank" rel="noopener">فيسبوك</a></p>
+  <p><b>مركز سلوى السبكي لتحفيظ القرآن الكريم</b><br>حي النهضة، ود البخيت (محطة النهضة)، أم درمان</p>
+  <p><a href="https://t.me/rehabhjazy" target="_blank" rel="noopener">قناة الإسلام والسنة</a></p>
 </footer>
 <div class="modal-backdrop" id="centerModal" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="centerModalTitle">
