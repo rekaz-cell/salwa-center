@@ -64,6 +64,21 @@ footer.site a{color:var(--pink);text-decoration:none}
 .rekaz-logo img{width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--line)}
 .rekaz-logo .soon{position:absolute;top:14px;inset-inline-start:14px;background:var(--pink);color:#fff;font-weight:bold;padding:4px 18px;border-radius:999px;font-size:.95rem;box-shadow:0 4px 14px rgba(157,20,80,.35)}
 .rekaz-h{text-align:center;font-size:1.3rem;margin:36px 0 4px}
+.banner-wrap{position:relative}
+.logo-hotspot{position:absolute;left:9%;top:4%;width:36%;height:92%;background:transparent;border:0;padding:0;margin:0;cursor:pointer;border-radius:18px}
+.logo-hotspot:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.logo-hint{margin:14px 0 0;color:var(--gold);font-family:"Amiri","Noto Naskh Arabic",serif;font-weight:700;font-size:1.02rem}
+.logo-hint::before,.logo-hint::after{content:"◆";color:var(--gold2);font-size:.55em;vertical-align:middle;margin:0 10px}
+.modal-backdrop{position:fixed;inset:0;z-index:60;background:rgba(67,32,48,.55);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-backdrop[hidden]{display:none}
+.modal{background:linear-gradient(180deg,#fff8f1,#fff);border:1.5px solid var(--gold2);border-radius:20px;max-width:620px;width:100%;max-height:88vh;overflow:auto;padding:38px 36px 30px;text-align:center;box-shadow:0 24px 60px rgba(164,19,92,.28);animation:modalIn .25s ease}
+@keyframes modalIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.modal img{height:110px;width:auto;max-width:70vw;object-fit:contain;margin-bottom:10px}
+.modal h2{font-size:1.85rem;margin-bottom:6px}
+.modal h2::after{content:"";display:block;width:64px;height:3px;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--gold2));margin:14px auto 20px}
+.modal p{font-family:"Amiri","Noto Naskh Arabic",serif;font-size:1.28rem;line-height:2.3;margin:0 0 16px;color:var(--ink)}
+.modal .btn{margin-top:8px}
+@media(max-width:640px){.modal{padding:30px 22px 24px}.modal h2{font-size:1.55rem}.modal p{font-size:1.18rem}}
 </style>
 </head>
 <body>
@@ -78,9 +93,13 @@ footer.site a{color:var(--pink);text-decoration:none}
 
 <div class="hero">
   <h1 class="sr-only">مركز سلوى السبكي لتحفيظ القرآن الكريم</h1>
-  <img class="hero-banner" src="assets/hero-banner.png" alt="مركز الشيخة سلوى السبكي رحمها الله لتحفيظ القرآن الكريم وتدريس علومه">
+  <div class="banner-wrap">
+    <img class="hero-banner" src="assets/hero-banner.png" alt="مركز الشيخة سلوى السبكي رحمها الله لتحفيظ القرآن الكريم وتدريس علومه">
+    <button type="button" class="logo-hotspot" id="logoOpen" aria-label="اضغطي على الشعار للتعريف بالمركز" aria-haspopup="dialog"></button>
+  </div>
   <div class="hero-action">
-    <p><a class="btn pink" href="#about">تعرّفي على المركز ↓</a></p>
+    <p class="logo-hint">اضغطي على الشعار للتعريف بالمركز</p>
+    <p style="margin-top:16px"><a class="btn pink" href="#about">تعرّفي على المركز ↓</a></p>
   </div>
 </div>
 
@@ -233,8 +252,26 @@ footer.site a{color:var(--pink);text-decoration:none}
   <p><b>مركز سلوى السبكي لتحفيظ القرآن الكريم</b><br>للشيخة د. رحاب حجازي — حي النهضة، ود البخيت (محطة النهضة)، أم درمان</p>
   <p><a href="https://t.me/rehabhjazy" target="_blank" rel="noopener">قناة الإسلام والسنة</a> · <a href="https://facebook.com/d.rehab.hjazy" target="_blank" rel="noopener">فيسبوك</a></p>
 </footer>
+<div class="modal-backdrop" id="centerModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="centerModalTitle">
+    <img src="assets/alsubki-logo-clear.png" alt="شعار مركز سلوى السبكي">
+    <h2 id="centerModalTitle">مركز الشيخة سلوى السبكي – رحمها الله</h2>
+    <p>مركزٌ يُعنى بالدعوة إلى الله على المنهج السلفي، منهج أهل السنة والجماعة، وتأصيل النساء على عقيدة السلف الصالح، والتمسك بالكتاب والسنة على فهم القرون المفضلة، ونبذ الفرقة والتحزّب.</p>
+    <p>كما يُعنى بتزكية النفوس، وإيقاظ القلوب، ورعاية الفطرة، وبناء المرأة في إيمانها ونفسها وأنوثتها، لتجمع بين العلم النافع، والحياء والسكينة، وحسن الخُلُق والعمل.</p>
+    <button type="button" class="btn pink" id="centerModalClose">إغلاق</button>
+  </div>
+</div>
 <script>
 (function(){
+  var modal=document.getElementById("centerModal");
+  var openBtn=document.getElementById("logoOpen");
+  var closeBtn=document.getElementById("centerModalClose");
+  function openModal(){modal.hidden=false;document.body.style.overflow="hidden";closeBtn.focus();}
+  function closeModal(){modal.hidden=true;document.body.style.overflow="";openBtn.focus();}
+  openBtn.addEventListener("click",openModal);
+  closeBtn.addEventListener("click",closeModal);
+  modal.addEventListener("click",function(e){if(e.target===modal)closeModal();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!modal.hidden)closeModal();});
   var ctx=null;
   function clickSound(){
     try{
