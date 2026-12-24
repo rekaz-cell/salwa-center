@@ -141,9 +141,15 @@ section h2{display:inline-block;background:linear-gradient(120deg,var(--deep),va
 .qa-card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:24px;text-align:center}
 .qa-card h3{font-size:1.45rem;margin-bottom:6px}
 .qa-card p{color:var(--muted);margin:0 0 14px;font-size:1.05rem}
-.qa-admin{margin-top:18px;text-align:center}
-.qa-admin .btn{font-size:1rem;padding:6px 26px 10px}
+.qa-admin{margin-top:18px;text-align:center;background:var(--card);border:2px solid var(--gold2);border-radius:18px;box-shadow:var(--shadow);padding:24px}
+.qa-admin h3{font-size:1.45rem;margin-bottom:6px}
+.qa-admin .btn{font-size:1.25rem;padding:12px 44px 16px}
+.btn.admin{background:linear-gradient(120deg,#8a6d1f,#c9a227,#e6c65c);color:#2a0a1a;box-shadow:0 10px 26px rgba(201,162,39,.45);border:2px solid #f0d98a}
 .qa-note{color:var(--muted);font-size:.98rem;margin:8px 0 0}
+.qa-steps{text-align:right;margin:0 auto 16px;padding:0;list-style:none;max-width:420px}
+.qa-steps li{color:var(--muted);font-size:1.05rem;margin:8px 0;line-height:1.7}
+.qa-steps li b{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:linear-gradient(120deg,#a4135c,#c2185b);color:#fff;font-size:.95rem;margin-left:8px;vertical-align:middle}
+.qa-admin .qa-steps li b{background:linear-gradient(120deg,#8a6d1f,#c9a227);color:#2a0a1a}
 @media(max-width:640px){.qa-grid{grid-template-columns:1fr}}
 /* floating WhatsApp */
 .wa-float{position:fixed;bottom:20px;inset-inline-end:20px;z-index:50;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#a4135c,#c2185b);border:2px solid var(--gold2);box-shadow:0 12px 30px rgba(61,10,36,.4);transition:transform .15s}
@@ -434,8 +440,13 @@ footer.site a:hover{text-decoration:underline}
   <p class="sub">خدمة للرد على الأسئلة والرسائل، يمكنكِ إرسال سؤالك دون ذكر اسمك.</p>
   <div class="qa-grid">
     <div class="qa-card">
-      <h3>أرسلي سؤالك</h3>
+      <h3>للطالبة: أرسلي سؤالك</h3>
       <p>أرسلي سؤالك كمجهول الهوية؛ لا يُطلب الاسم ولا البريد الإلكتروني.</p>
+      <ol class="qa-steps">
+        <li><b>١</b> اضغطي «أرسلي سؤالك دون اسم»</li>
+        <li><b>٢</b> اكتبي سؤالك</li>
+        <li><b>٣</b> اضغطي إرسال</li>
+      </ol>
       <a class="btn pink" href="https://docs.google.com/forms/d/e/1FAIpQLSfGnfFfdnYdmr630gZ_4lxC72rCU_FajB9SeLBJIUm8iLbU4g/viewform" target="_blank" rel="noopener">أرسلي سؤالك دون اسم</a>
     </div>
     <div class="qa-card">
@@ -444,7 +455,14 @@ footer.site a:hover{text-decoration:underline}
     </div>
   </div>
   <div class="qa-admin">
-    <a class="btn ghost" href="https://docs.google.com/forms/d/1Ue7naFVV9g_XOzMU2OsKGDlpOiWeX87RqCq0NgCFs9U/edit" target="_blank" rel="noopener">دخول المشرف العام</a>
+    <h3>للمشرف العام: الرد على الأسئلة</h3>
+    <ol class="qa-steps">
+      <li><b>١</b> اضغط «دخول المشرف العام»</li>
+      <li><b>٢</b> سجّل الدخول بحساب المشرف</li>
+      <li><b>٣</b> افتح تبويب «الردود» لترى الأسئلة الواصلة</li>
+      <li><b>٤</b> أرسل الإجابة إلى نجيب لينشرها في قسم «الإجابات» بالموقع</li>
+    </ol>
+    <a class="btn admin" href="https://docs.google.com/forms/d/1Ue7naFVV9g_XOzMU2OsKGDlpOiWeX87RqCq0NgCFs9U/edit" target="_blank" rel="noopener">🔑 دخول المشرف العام</a>
     <p class="qa-note">خاص بالمشرف العام للرد على الأسئلة، ويطلب تسجيل الدخول.</p>
   </div>
 </div></section>
