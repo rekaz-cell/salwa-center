@@ -642,11 +642,15 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 (function(){
   var box=document.getElementById("qaAnswers");
   var pending=document.getElementById("qaPending");
-  var qaModal=document.getElementById("qaModal"), qaOpen=document.getElementById("qaOpenBtn"), qaOpen2=document.getElementById("qaOpenBtn2"), qaClose=document.getElementById("qaCloseBtn");
-  function openQa(){ if(!qaModal) return; qaModal.hidden=false; document.body.style.overflow="hidden"; if(qaClose) qaClose.focus(); }
-  function closeQa(){ if(!qaModal) return; qaModal.hidden=true; document.body.style.overflow=""; if(qaOpen) qaOpen.focus(); }
-  if(qaOpen) qaOpen.addEventListener("click",openQa);
-  if(qaOpen2) qaOpen2.addEventListener("click",openQa);
+  var qaModal=document.getElementById("qaModal"), qaClose=document.getElementById("qaCloseBtn"), qaLastFocus=null;
+  function openQa(from){ if(!qaModal) return; qaLastFocus=from||document.activeElement; qaModal.hidden=false; document.body.style.overflow="hidden"; if(qaClose) qaClose.focus(); }
+  function closeQa(){ if(!qaModal) return; qaModal.hidden=true; document.body.style.overflow=""; if(qaLastFocus&&qaLastFocus.focus) qaLastFocus.focus(); }
+  // Delegation: bottom-bar button (#qaOpenBtn2) is parsed after this script,
+  // so bind on document to catch every present/future opener.
+  document.addEventListener("click",function(e){
+    var opener=e.target.closest&&e.target.closest("#qaOpenBtn,#qaOpenBtn2,[data-qa-open]");
+    if(opener) openQa(opener);
+  });
   if(qaClose) qaClose.addEventListener("click",closeQa);
   if(qaModal) qaModal.addEventListener("click",function(e){ if(e.target===qaModal) closeQa(); });
   document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&qaModal&&!qaModal.hidden) closeQa(); });
@@ -745,7 +749,9 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
   function openAsk(){ if(!askFrame.src) askFrame.src=askFrame.getAttribute("data-src");
     askModal.hidden=false; document.body.style.overflow="hidden"; askClose.focus(); }
   function closeAsk(){ askModal.hidden=true; document.body.style.overflow=""; askOpen.focus(); }
-  askOpen.addEventListener("click",openAsk);
+  document.addEventListener("click",function(e){
+    if(e.target.closest&&e.target.closest("#askOpenBtn,[data-ask-open]")) openAsk();
+  });
   askClose.addEventListener("click",closeAsk);
   askModal.addEventListener("click",function(e){ if(e.target===askModal) closeAsk(); });
   document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&!askModal.hidden) closeAsk(); });
