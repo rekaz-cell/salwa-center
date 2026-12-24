@@ -104,6 +104,9 @@ section h2{display:inline-block;background:linear-gradient(120deg,var(--deep),va
 .supervision img{width:min(300px,78vw);height:auto;object-fit:contain;border-radius:18px;border:2px solid var(--gold2);box-shadow:0 12px 30px rgba(0,0,0,.18)}
 .supervision h3{font-family:"Amiri",serif;font-size:1.55rem;margin:18px 0 4px;color:var(--ink)}
 .supervision p{margin:0;color:var(--muted);font-size:1.05rem}
+.supervision .accordion{max-width:760px;margin:22px auto 0;text-align:start}
+.tazkiyah-sub{display:block;font-size:1rem;font-weight:400;color:var(--muted);line-height:1.6}
+.tazkiyah-video{display:block;width:min(420px,100%);max-height:75vh;margin:6px auto 0;border-radius:16px;border:2px solid var(--gold2);background:#000}
 
 
 /* location map + photos */
@@ -195,6 +198,18 @@ footer.site a:hover{text-decoration:underline}
     <img src="assets/rehab-gold-logo.jpg" alt="شعار الدكتورة رحاب حجازي">
     <h3>بإشراف الدكتورة رحاب حجازي</h3>
     <p>تتولى الإشراف على البرامج العلمية والدعوية في المركز ومتابعة تنفيذها.</p>
+    <div class="accordion">
+    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-rehab-bio"><span class="acc-title">التعريف بالدكتورة رحاب حجازي</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-rehab-bio"><div class="acc-panel-inner"><div class="acc-detail">
+      <h3>الدكتورة رحاب حجازي</h3>
+      <p>داعية ومعلّمة سودانية، عُرفت بالعناية بالدعوة إلى الله على المنهج السلفي، منهج أهل السنة والجماعة، والتمسك بالكتاب والسنة على فهم السلف الصالح، والدعوة إلى لزوم جماعة المسلمين واجتماع الكلمة على الحق.</p>
+      <p>وتقوم دعوتها على تقرير العقيدة الصحيحة، وتأصيل النساء على منهج أهل السنة والجماعة، والتحذير من البدع والمحدثات والمناهج المخالفة لمنهج السلف، والبعد عن التحزّب والتعصّب والانتساب إلى الجماعات والأحزاب، مع العناية بالعلم الشرعي وآداب طلبه والعمل به.</p>
+      <p>تلقت العلم على أيدي عدد من المشايخ في المدينة النبوية، ولها عناية بتدريس متون العقيدة وكتب السنة، وآداب طلب العلم، وفقه المرأة المسلمة، والتربية الإيمانية. وتشرف على البرامج العلمية والدعوية في مركز الشيخة سلوى السبكي – رحمها الله – بأم درمان.</p>
+      <p>وقد زكّاها فضيلة الشيخ الدكتور صالح السحيمي، وأثنى على جهودها في الدعوة والتعليم على منهج السلف الصالح، وذكر ما كان لها من نفع في السودان، وأوصى بالاستفادة من دروسها العلمية.</p>
+    </div></div></div></div>
+    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-tazkiyah"><span class="acc-title">التزكية: الشيخ صالح السحيمي حفظه الله<span class="tazkiyah-sub">مفتي المدينة المنورة، المدرس بالمسجد النبوي</span></span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-tazkiyah"><div class="acc-panel-inner"><div class="acc-detail">
+      <video class="tazkiyah-video" controls playsinline preload="none" src="assets/tazkiyah-suhaymi.mp4"></video>
+    </div></div></div></div>
+    </div>
   </div>
 </div></section>
 
@@ -392,6 +407,7 @@ footer.site a:hover{text-decoration:underline}
     item.classList.toggle("open",open);
     var b=item.querySelector(".acc-btn");
     if(b)b.setAttribute("aria-expanded",open?"true":"false");
+    if(!open){var v=item.querySelector("video");if(v)v.pause();}
   }
   document.querySelectorAll(".acc-btn").forEach(function(btn){
     btn.addEventListener("click",function(){
