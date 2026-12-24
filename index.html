@@ -106,6 +106,10 @@ section h2{display:inline-block;background:linear-gradient(120deg,var(--deep),va
 /* supervision */
 .supervision{margin-top:34px;text-align:center}
 .supervision img{width:min(300px,78vw);height:auto;object-fit:contain;border-radius:18px;border:2px solid var(--gold2);box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.supervision-logo-link{display:inline-block;border-radius:18px;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
+.supervision-logo-link:hover,.supervision-logo-link:focus-visible{transform:translateY(-2px)}
+.supervision-logo-link:focus-visible{outline:3px solid var(--gold2);outline-offset:4px}
+.supervision-logo-link img{display:block}
 .supervision h3{font-family:"Amiri",serif;font-size:1.55rem;margin:18px 0 4px;color:var(--ink)}
 .supervision p{margin:0;color:var(--muted);font-size:1.05rem}
 .supervision .accordion{max-width:760px;margin:22px auto 0;text-align:start}
@@ -132,7 +136,7 @@ section h2{display:inline-block;background:linear-gradient(120deg,var(--deep),va
 
 /* footer */
 footer.site{border-top:3px solid var(--gold2);background:linear-gradient(135deg,var(--header),var(--deep2));color:#f6cfdc;text-align:center;padding:40px 18px 46px}
-.foot-logo{width:min(190px,52vw);height:140px;object-fit:contain;border-radius:18px;border:2px solid var(--gold2);background:#fff;margin-bottom:18px}
+.foot-logo{width:min(360px,86vw);height:auto;object-fit:contain;background:transparent;border:0;border-radius:0;filter:drop-shadow(0 3px 10px rgba(212,175,55,.35));margin-bottom:18px}
 footer.site a{color:var(--goldsoft);text-decoration:none}
 footer.site a:hover{text-decoration:underline}
 
@@ -198,7 +202,7 @@ footer.site a:hover{text-decoration:underline}
     </div></div></div></div>
   </div>
   <div class="supervision">
-    <img src="assets/rehab-gold-logo.jpg" alt="شعار الدكتورة رحاب حجازي">
+    <a class="supervision-logo-link" href="https://facebook.com/d.rehab.hjazy" target="_blank" rel="noopener noreferrer" aria-label="صفحة الدكتورة رحاب حجازي في فيسبوك" title="صفحة الدكتورة رحاب حجازي في فيسبوك"><img src="assets/rehab-gold-logo.jpg" alt="شعار الدكتورة رحاب حجازي"></a>
     <h3>بإشراف الدكتورة رحاب حجازي</h3>
     <p>تتولى الإشراف على البرامج العلمية والدعوية في المركز ومتابعة تنفيذها.</p>
     <div class="accordion">
@@ -408,7 +412,7 @@ footer.site a:hover{text-decoration:underline}
 </div></section>
 
 <footer class="site">
-  <img class="foot-logo" src="assets/alsubki-logo-clear.png" alt="الشعار الرسمي لمركز سلوى السبكي">
+  <img class="foot-logo" src="assets/alsubki-gold-logo.png" alt="شعار مركز الشيخة سلوى السبكي لتحفيظ القرآن الكريم وتدريس علومه">
   <p><b>مركز سلوى السبكي لتحفيظ القرآن الكريم</b><br>حي النهضة، ود البخيت (محطة النهضة)، أم درمان</p>
   <p><a href="https://t.me/rehabhjazy" target="_blank" rel="noopener">قناة الإسلام والسنة</a></p>
 </footer>
