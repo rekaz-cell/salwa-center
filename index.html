@@ -470,9 +470,11 @@ footer.site a:hover{text-decoration:underline}
     <ol class="qa-steps">
       <li><b>١</b> اضغطي «أجيبي» بجانب السؤال</li>
       <li><b>٢</b> انسخي السؤال كما هو</li>
-      <li><b>٣</b> اكتبي الإجابة وأرسلي</li>
-      <li><b>٤</b> تظهر في الموقع خلال دقائق</li>
+      <li><b>٣</b> اكتبي الإجابة، واختاري «إظهار الإجابة في الموقع؟» نعم أو لا، ثم أرسلي</li>
+      <li><b>٤</b> إن اخترتِ «نعم» تظهر في الموقع خلال دقائق، وإن اخترتِ «لا» تبقى مخفية</li>
+      <li><b>٥</b> لإخفاء سؤال وإجابة ظاهرة: أعيدي إرسال الإجابة نفسها مع اختيار «لا»</li>
     </ol>
+    <p class="qa-note">التحكم فيما يظهر من الأسئلة والإجابات بيد المشرف العام، والأسئلة بلا إجابة لا تظهر للعامة أصلًا.</p>
     <div class="qa-pending" id="qaPending" aria-live="polite"><h4>الأسئلة بانتظار الإجابة</h4><p class="qa-empty">جارٍ تحميل الأسئلة…</p></div>
     <a class="btn admin" href="https://docs.google.com/forms/d/e/1FAIpQLSfv9ICkiTpcgHXsNDS53f6TKFzS9BCv7z33M7mSsee59vDCNQ/viewform" target="_blank" rel="noopener">🔑 دخول المشرف العام</a>
     <p class="qa-note">خاص بالمشرف العام للرد على الأسئلة.</p>
@@ -613,21 +615,23 @@ footer.site a:hover{text-decoration:underline}
     if(start<0||end<start) throw new Error("bad response");
     var data=JSON.parse(t.slice(start,end+1));
     var rows=(data.table && data.table.rows) || [];
-    var qIdx=1, aIdx=2;
+    var qIdx=1, aIdx=2, showIdx=3;
     // detect header row / column labels
     var cols=(data.table && data.table.cols) || [];
     cols.forEach(function(col,i){
       var label=(col.label||"").trim();
       if(label==="السؤال") qIdx=i;
       if(label==="الإجابة") aIdx=i;
+      if(label==="إظهار") showIdx=i;
     });
     var items=[], waiting=[];
     rows.forEach(function(row){
       var cells=row.c||[];
-      var q=cellText(cells[qIdx]), a=cellText(cells[aIdx]);
+      var q=cellText(cells[qIdx]), a=cellText(cells[aIdx]), show=cellText(cells[showIdx]);
       if(q==="السؤال" && a==="الإجابة") return; // header row
       if(!q) return;
-      if(!a){ waiting.push(q); return; } // بانتظار الإجابة
+      if(!a){ waiting.push(q); return; } // بلا إجابة: لا تظهر للعامة، في قائمة المشرف فقط
+      if(show!=="نعم") return; // التحكم بيد المشرف: لا يظهر إلا ما اختارت إظهاره
       items.push({q:q,a:a});
     });
     if(pending){
