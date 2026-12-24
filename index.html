@@ -86,6 +86,9 @@ section h2{display:inline-block;background:linear-gradient(120deg,var(--deep),va
 .acc-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;background:none;border:none;padding:16px 22px;cursor:pointer;font-family:"Amiri","Noto Naskh Arabic",serif;font-size:1.38rem;font-weight:700;color:var(--pink);text-align:start;line-height:1.7}
 .acc-btn:active{transform:scale(.995)}
 .acc-title::before{content:"❖ ";color:var(--gold2);font-size:.8em}
+.acc-title-shield::before{content:none}
+.acc-title-shield{display:inline-flex;align-items:center;gap:10px}
+.acc-title-shield svg{flex:none;width:26px;height:26px;color:var(--gold2)}
 .acc-arrow{flex:0 0 auto;width:36px;height:36px;display:grid;place-items:center;border:1.5px solid var(--gold2);border-radius:50%;color:var(--gold);font-size:1.05rem;transition:transform .3s ease,background .3s}
 .acc-item.open .acc-arrow{transform:rotate(180deg);background:var(--alt)}
 .acc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s ease}
@@ -302,6 +305,17 @@ footer.site a:hover{text-decoration:underline}
     </div></div></div></div>
     <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-subject-5"><span class="acc-title">تزكية النفوس والتربية الإيمانية</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-subject-5"><div class="acc-panel-inner"><div class="acc-detail">
       <p>دروس ومحاضرات في تزكية النفس وإصلاح القلوب.</p>
+    </div></div></div></div>
+    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-subject-hisana"><span class="acc-title acc-title-shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.5V11c0 4.6-3 8.1-7 9.5C8 19.1 5 15.6 5 11V5.5L12 3z"/><path d="M9 11.5l2 2 4-4.5"/></svg>الحصانة الفكرية ومواجهة الفلسفات المعاصرة</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-subject-hisana"><div class="acc-panel-inner"><div class="acc-detail">
+      <p><b>الفكر الباطني والفلسفات المعاصرة</b></p>
+      <p>تُعنى الدكتورة بدراسة الانحرافات الفكرية والعقدية، وكشف أصول الفلسفات المعاصرة والمذاهب الباطنية، ومناقشة الشبهات الفكرية الوافدة وبيان مخالفتها لعقيدة أهل السنة والجماعة.</p>
+      <p>ومن برامجها ودوراتها في هذا المجال:</p>
+      <ul>
+        <li>برنامج حصانة: للتحصين من الشبهات الفكرية والتحديات المعاصرة.</li>
+        <li>ملتقى المرأة المسلمة – الكويت.</li>
+        <li>محاضرات ودورات في تزكية النفوس بمدينة صباح الأحمد – الكويت.</li>
+        <li>محاضرات علمية في عدد من المراكز النسائية بدولة الكويت.</li>
+      </ul>
     </div></div></div></div>
     <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-subject-6"><span class="acc-title">اللغة العربية وعلوم الآلة</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-subject-6"><div class="acc-panel-inner"><div class="acc-detail">
       <p>دروس في النحو وأصول الفقه وغيرها من العلوم المعينة على فهم النصوص الشرعية.</p>
