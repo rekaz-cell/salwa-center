@@ -156,6 +156,11 @@ section h2{display:inline-block;background:linear-gradient(120deg,var(--deep),va
 .qa-item .qa-q{font-weight:700;color:var(--gold2);margin:0 0 6px;line-height:1.8;white-space:pre-wrap}
 .qa-item .qa-a{color:var(--text);margin:0;line-height:1.9;white-space:pre-wrap}
 .qa-empty{color:var(--muted)}
+.qa-pending{text-align:right;display:grid;gap:12px;margin:14px auto;max-width:720px}
+.qa-pending h4{margin:0;font-size:1.2rem;color:var(--gold2);text-align:center}
+.qa-pending-item{display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
+.qa-pending-item p{margin:0;line-height:1.8;white-space:pre-wrap;flex:1}
+.qa-pending-item .btn{flex-shrink:0;padding:8px 26px 11px}
 /* floating WhatsApp */
 .wa-float{position:fixed;bottom:20px;inset-inline-end:20px;z-index:50;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#a4135c,#c2185b);border:2px solid var(--gold2);box-shadow:0 12px 30px rgba(61,10,36,.4);transition:transform .15s}
 .wa-float:hover{transform:translateY(-3px) scale(1.04)}
@@ -463,13 +468,14 @@ footer.site a:hover{text-decoration:underline}
   <div class="qa-admin">
     <h3>للمشرف العام: الرد على الأسئلة</h3>
     <ol class="qa-steps">
-      <li><b>١</b> اضغط «دخول المشرف العام»</li>
-      <li><b>٢</b> سجّل الدخول بحساب المشرف</li>
-      <li><b>٣</b> اكتب الإجابة بجانب السؤال في عمود «الإجابة»</li>
-      <li><b>٤</b> تظهر الإجابة في الموقع تلقائيًا</li>
+      <li><b>١</b> اضغطي «أجيبي» بجانب السؤال</li>
+      <li><b>٢</b> انسخي السؤال كما هو</li>
+      <li><b>٣</b> اكتبي الإجابة وأرسلي</li>
+      <li><b>٤</b> تظهر في الموقع خلال دقائق</li>
     </ol>
-    <a class="btn admin" href="https://docs.google.com/spreadsheets/d/1zXiNNnH2TvKI5vVU7iQZEtFtcxskpMaQiH-nEDLkjy0/edit" target="_blank" rel="noopener">🔑 دخول المشرف العام</a>
-    <p class="qa-note">خاص بالمشرف العام للرد على الأسئلة، ويطلب تسجيل الدخول.</p>
+    <div class="qa-pending" id="qaPending" aria-live="polite"><h4>الأسئلة بانتظار الإجابة</h4><p class="qa-empty">جارٍ تحميل الأسئلة…</p></div>
+    <a class="btn admin" href="https://docs.google.com/forms/d/e/1FAIpQLSfv9ICkiTpcgHXsNDS53f6TKFzS9BCv7z33M7mSsee59vDCNQ/viewform" target="_blank" rel="noopener">🔑 دخول المشرف العام</a>
+    <p class="qa-note">خاص بالمشرف العام للرد على الأسئلة.</p>
   </div>
 </div></section>
 
@@ -597,6 +603,7 @@ footer.site a:hover{text-decoration:underline}
 <script>
 (function(){
   var box=document.getElementById("qaAnswers");
+  var pending=document.getElementById("qaPending");
   if(!box) return;
   var url="https://docs.google.com/spreadsheets/d/1zXiNNnH2TvKI5vVU7iQZEtFtcxskpMaQiH-nEDLkjy0/gviz/tq?tqx=out:json&sheet=" + encodeURIComponent("الورقة1");
   function cellText(c){ return (c && c.v!=null) ? String(c.v).trim() : ""; }
@@ -614,14 +621,29 @@ footer.site a:hover{text-decoration:underline}
       if(label==="السؤال") qIdx=i;
       if(label==="الإجابة") aIdx=i;
     });
-    var items=[];
+    var items=[], waiting=[];
     rows.forEach(function(row){
       var cells=row.c||[];
       var q=cellText(cells[qIdx]), a=cellText(cells[aIdx]);
       if(q==="السؤال" && a==="الإجابة") return; // header row
-      if(!q || !a) return; // skip rows without answer (or question)
+      if(!q) return;
+      if(!a){ waiting.push(q); return; } // بانتظار الإجابة
       items.push({q:q,a:a});
     });
+    if(pending){
+      pending.innerHTML="<h4>الأسئلة بانتظار الإجابة</h4>";
+      if(!waiting.length){
+        var none=document.createElement("p"); none.className="qa-empty"; none.textContent="لا أسئلة بانتظار الإجابة"; pending.appendChild(none);
+      }
+      waiting.forEach(function(q){
+        var div=document.createElement("div"); div.className="qa-pending-item";
+        var qp=document.createElement("p"); qp.textContent=q;
+        var btn=document.createElement("a"); btn.className="btn pink"; btn.textContent="أجيبي";
+        btn.href="https://docs.google.com/forms/d/e/1FAIpQLSfv9ICkiTpcgHXsNDS53f6TKFzS9BCv7z33M7mSsee59vDCNQ/viewform"; btn.target="_blank"; btn.rel="noopener";
+        btn.addEventListener("click",function(){ if(navigator.clipboard) navigator.clipboard.writeText(q).catch(function(){}); });
+        div.appendChild(qp); div.appendChild(btn); pending.appendChild(div);
+      });
+    }
     if(!items.length){ empty(); return; }
     box.innerHTML="";
     items.forEach(function(it){
@@ -630,7 +652,7 @@ footer.site a:hover{text-decoration:underline}
       var ap=document.createElement("p"); ap.className="qa-a"; ap.textContent="الإجابة: "+it.a;
       div.appendChild(qp); div.appendChild(ap); box.appendChild(div);
     });
-  }).catch(function(){ empty(); });
+  }).catch(function(){ empty(); if(pending) pending.innerHTML="<h4>الأسئلة بانتظار الإجابة</h4><p class=\"qa-empty\">تعذّر تحميل الأسئلة</p>"; });
 })();
 </script>
 </body>
