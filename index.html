@@ -188,11 +188,31 @@ footer.site a:hover{text-decoration:underline}
 .modal h2{font-size:1.8rem}
 .modal p{font-family:"Amiri",serif;font-size:1.28rem;line-height:2.3}
 @media(max-width:700px){body{font-size:18px}.nav img{height:80px}.nav nav a{display:none}section{padding:42px 0}section h2{font-size:1.45rem}.nav b{font-size:1.2rem}.acc-btn{font-size:1.25rem;padding:14px 18px}}
+
+/* bottom navigation bar (اطرحي سؤالك) */
+body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+.bottom-bar{position:fixed;left:0;right:0;bottom:0;z-index:55;background:radial-gradient(circle at 50% -30%,rgba(224,170,62,.45),transparent 55%),linear-gradient(135deg,var(--deep),var(--deep2) 55%,#a4135c);border-top:3px solid var(--gold2);box-shadow:0 -10px 30px rgba(61,10,36,.45);padding-bottom:env(safe-area-inset-bottom)}
+.bottom-bar-inner{max-width:760px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1.15fr 1fr 1fr;align-items:end}
+.bottom-item{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1px;padding:9px 2px 10px;color:#ffe9f1;text-decoration:none;background:none;border:none;font-family:"Amiri",serif;font-weight:700;font-size:.92rem;line-height:1.35;cursor:pointer;transition:color .2s,transform .15s}
+.bottom-item svg{width:25px;height:25px;fill:currentColor}
+.bottom-item:hover,.bottom-item:focus-visible{color:var(--goldsoft)}
+.bottom-item:active{transform:scale(.95)}
+.bottom-ask{position:relative;padding-top:0;color:var(--goldsoft)}
+.bottom-ask .ask-circle{width:66px;height:66px;margin-top:-30px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff7e0,#f3d98b 45%,#e0aa3e 75%,#a97608);border:3px solid #fff3f7;color:#7a0e45;font-family:"Amiri",serif;font-size:2.1rem;font-weight:700;line-height:1;box-shadow:0 12px 28px rgba(61,10,36,.5),0 0 0 5px rgba(224,170,62,.28);transition:transform .18s}
+.bottom-ask:hover .ask-circle,.bottom-ask:focus-visible .ask-circle{transform:translateY(-3px) scale(1.05)}
+.bottom-ask span:last-child{border-bottom:3px solid var(--gold2);padding-bottom:1px}
+.wa-float{bottom:calc(118px + env(safe-area-inset-bottom))}
+/* ask-question window */
+.ask-modal .modal{max-width:760px;text-align:right;padding:26px 22px}
+.ask-modal h2{text-align:center;margin-bottom:2px}
+.ask-privacy{color:var(--muted);text-align:center;font-size:1.02rem;line-height:1.9;margin:0 auto 14px;max-width:600px}
+.ask-frame{display:block;width:100%;height:min(68vh,720px);border:2px solid var(--gold2);border-radius:16px;background:#fff}
+@media(max-width:640px){.bottom-item{font-size:.8rem;padding-inline:1px}.bottom-item svg{width:23px;height:23px}.bottom-ask .ask-circle{width:60px;height:60px;font-size:1.9rem;margin-top:-26px}.ask-modal .modal{padding:20px 12px}.ask-frame{height:66vh}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav">
+<header id="top"><div class="wrap nav">
   <span class="logo-chip"><img src="assets/alsubki-gold-logo.png" alt="شعار مركز الشيخة سلوى السبكي لتحفيظ القرآن الكريم وتدريس علومه"></span>
   <nav>
     <a href="#about">عن المركز</a><a href="#programs">برامج المركز</a>
@@ -622,10 +642,11 @@ footer.site a:hover{text-decoration:underline}
 (function(){
   var box=document.getElementById("qaAnswers");
   var pending=document.getElementById("qaPending");
-  var qaModal=document.getElementById("qaModal"), qaOpen=document.getElementById("qaOpenBtn"), qaClose=document.getElementById("qaCloseBtn");
+  var qaModal=document.getElementById("qaModal"), qaOpen=document.getElementById("qaOpenBtn"), qaOpen2=document.getElementById("qaOpenBtn2"), qaClose=document.getElementById("qaCloseBtn");
   function openQa(){ if(!qaModal) return; qaModal.hidden=false; document.body.style.overflow="hidden"; if(qaClose) qaClose.focus(); }
   function closeQa(){ if(!qaModal) return; qaModal.hidden=true; document.body.style.overflow=""; if(qaOpen) qaOpen.focus(); }
   if(qaOpen) qaOpen.addEventListener("click",openQa);
+  if(qaOpen2) qaOpen2.addEventListener("click",openQa);
   if(qaClose) qaClose.addEventListener("click",closeQa);
   if(qaModal) qaModal.addEventListener("click",function(e){ if(e.target===qaModal) closeQa(); });
   document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&qaModal&&!qaModal.hidden) closeQa(); });
@@ -697,6 +718,37 @@ footer.site a:hover{text-decoration:underline}
       div.appendChild(qp); div.appendChild(ap); box.appendChild(div);
     });
   }).catch(function(){ empty(); if(pending) pending.innerHTML="<h4>الأسئلة بانتظار الإجابة</h4><p class=\"qa-empty\">تعذّر تحميل الأسئلة</p>"; });
+})();
+</script>
+
+<nav class="bottom-bar" aria-label="التنقل السفلي"><div class="bottom-bar-inner">
+  <a class="bottom-item" href="#top" aria-label="الرئيسية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 8h-3v9a1 1 0 0 1-1 1h-4v-6h-2v6H7a1 1 0 0 1-1-1v-9H3z"/></svg><span>الرئيسية</span></a>
+  <a class="bottom-item" href="#programs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>البرامج</span></a>
+  <button type="button" class="bottom-item bottom-ask" id="askOpenBtn" aria-haspopup="dialog"><span class="ask-circle" aria-hidden="true">؟</span><span>اطرحي سؤالك</span></button>
+  <button type="button" class="bottom-item" id="qaOpenBtn2" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-9l-5 4v-4H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm3 5v2h10V8zm0 4v2h7v-2z"/></svg><span>الأسئلة والإجابات</span></button>
+  <a class="bottom-item" href="https://wa.me/249925545545" target="_blank" rel="noopener" aria-label="التواصل العام عبر واتساب"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.3.7 4.6 1.9 6.5L4 29l7.8-2c1.3.7 2.7 1 4.2 1 6.6 0 12-5.3 12-11.9C28 8.3 22.6 3 16 3zm0 21.7c-1.4 0-2.8-.4-4-1.1l-.3-.2-3 .8.8-2.9-.2-.3a9.7 9.7 0 0 1-1.5-5.1C7.8 10.6 11.5 7 16 7s8.2 3.6 8.2 8-3.7 9.7-8.2 9.7zm4.5-7.2c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4 0-.2 0-.3-.1-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3z"/></svg><span>واتساب</span></a>
+</div></nav>
+
+<div class="modal-backdrop ask-modal" id="askModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="askModalTitle">
+    <h2 id="askModalTitle">اطرحي سؤالك</h2>
+    <p class="ask-privacy">نحرص على خصوصيتك: وسيلة التواصل التي تتركينها لن تُستخدم لغير إرسال الإجابة إليك، ولا يُطلب اسمك.</p>
+    <iframe class="ask-frame" id="askFrame" title="نموذج طرح السؤال دون اسم" loading="lazy" data-src="https://docs.google.com/forms/d/e/1FAIpQLSfGnfFfdnYdmr630gZ_4lxC72rCU_FajB9SeLBJIUm8iLbU4g/viewform?embedded=true"></iframe>
+    <button type="button" class="btn pink qa-modal-close" id="askCloseBtn">إغلاق</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var askModal=document.getElementById("askModal"),askOpen=document.getElementById("askOpenBtn"),
+      askClose=document.getElementById("askCloseBtn"),askFrame=document.getElementById("askFrame");
+  function openAsk(){ if(!askFrame.src) askFrame.src=askFrame.getAttribute("data-src");
+    askModal.hidden=false; document.body.style.overflow="hidden"; askClose.focus(); }
+  function closeAsk(){ askModal.hidden=true; document.body.style.overflow=""; askOpen.focus(); }
+  askOpen.addEventListener("click",openAsk);
+  askClose.addEventListener("click",closeAsk);
+  askModal.addEventListener("click",function(e){ if(e.target===askModal) closeAsk(); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&!askModal.hidden) closeAsk(); });
 })();
 </script>
 </body>
