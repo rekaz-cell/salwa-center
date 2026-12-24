@@ -161,6 +161,13 @@ section h2{display:inline-block;background:linear-gradient(120deg,var(--deep),va
 .qa-pending-item{display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
 .qa-pending-item p{margin:0;line-height:1.8;white-space:pre-wrap;flex:1}
 .qa-pending-item .btn{flex-shrink:0;padding:8px 26px 11px}
+.qa-pending-actions{display:flex;flex-direction:column;gap:8px;flex-shrink:0}
+.qa-pending-actions .btn{padding:8px 22px 11px;font-size:1rem}
+.qa-modal .modal{max-width:760px;text-align:right}
+.qa-modal h2{text-align:center}
+.qa-modal .qa-list{margin-top:18px}
+.qa-modal-close{display:block;margin:22px auto 0}
+@media(max-width:640px){.qa-pending-item{flex-direction:column;align-items:stretch;text-align:center}.qa-pending-actions{flex-direction:row;justify-content:center;flex-wrap:wrap}}
 /* floating WhatsApp */
 .wa-float{position:fixed;bottom:20px;inset-inline-end:20px;z-index:50;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#a4135c,#c2185b);border:2px solid var(--gold2);box-shadow:0 12px 30px rgba(61,10,36,.4);transition:transform .15s}
 .wa-float:hover{transform:translateY(-3px) scale(1.04)}
@@ -451,18 +458,19 @@ footer.site a:hover{text-decoration:underline}
   <div class="qa-grid">
     <div class="qa-card">
       <h3>للطالبة: أرسلي سؤالك</h3>
-      <p>أرسلي سؤالك كمجهول الهوية؛ لا يُطلب الاسم ولا البريد الإلكتروني.</p>
+      <p>أرسلي سؤالك كمجهول الهوية؛ لا يُطلب الاسم. ويمكنكِ ترك رقم واتساب أو بريد إلكتروني لتصلكِ الإجابة بنفسكِ، واختيار عرض سؤالك وإجابته عامًا أو عدم عرضه.</p>
       <ol class="qa-steps">
         <li><b>١</b> اضغطي «أرسلي سؤالك دون اسم»</li>
-        <li><b>٢</b> اكتبي سؤالك</li>
-        <li><b>٣</b> اضغطي إرسال</li>
+        <li><b>٢</b> اكتبي سؤالك، واتركي واتساب أو بريدًا إن رغبتِ أن تصلكِ الإجابة بنفسكِ</li>
+        <li><b>٣</b> اختاري: عرض السؤال والإجابة عامًا، أو عدم العرض</li>
+        <li><b>٤</b> اضغطي إرسال</li>
       </ol>
       <a class="btn pink" href="https://docs.google.com/forms/d/e/1FAIpQLSfGnfFfdnYdmr630gZ_4lxC72rCU_FajB9SeLBJIUm8iLbU4g/viewform" target="_blank" rel="noopener">أرسلي سؤالك دون اسم</a>
     </div>
     <div class="qa-card">
-      <h3>الإجابات</h3>
-      <p>تظهر الإجابات هنا مباشرة بعد رد المشرف العام بإذن الله.</p>
-      <div class="qa-list" id="qaAnswers" aria-live="polite"><p class="qa-empty">جارٍ تحميل الإجابات…</p></div>
+      <h3>الأسئلة والإجابات</h3>
+      <p>تظهر الأسئلة والإجابات العامة في نافذة خاصة بعد رد المشرف العام وموافقة السائلة على العرض العام بإذن الله.</p>
+      <button type="button" class="btn pink" id="qaOpenBtn" aria-haspopup="dialog">عرض الأسئلة والإجابات</button>
     </div>
   </div>
   <div class="qa-admin">
@@ -474,12 +482,20 @@ footer.site a:hover{text-decoration:underline}
       <li><b>٤</b> إن اخترتِ «نعم» تظهر في الموقع خلال دقائق، وإن اخترتِ «لا» تبقى مخفية</li>
       <li><b>٥</b> لإخفاء سؤال وإجابة ظاهرة: أعيدي إرسال الإجابة نفسها مع اختيار «لا»</li>
     </ol>
-    <p class="qa-note">التحكم فيما يظهر من الأسئلة والإجابات بيد المشرف العام، والأسئلة بلا إجابة لا تظهر للعامة أصلًا.</p>
+    <p class="qa-note">التحكم فيما يظهر من الأسئلة والإجابات بيد المشرف العام، والأسئلة بلا إجابة لا تظهر للعامة أصلًا. وإن تركت السائلة وسيلة تواصل ظهر بجانب سؤالها زر «إرسال الإجابة للسائلة» لإرسالها إليها بنفسها.</p>
     <div class="qa-pending" id="qaPending" aria-live="polite"><h4>الأسئلة بانتظار الإجابة</h4><p class="qa-empty">جارٍ تحميل الأسئلة…</p></div>
     <a class="btn admin" href="https://docs.google.com/forms/d/e/1FAIpQLSfv9ICkiTpcgHXsNDS53f6TKFzS9BCv7z33M7mSsee59vDCNQ/viewform" target="_blank" rel="noopener">🔑 دخول المشرف العام</a>
     <p class="qa-note">خاص بالمشرف العام للرد على الأسئلة.</p>
   </div>
 </div></section>
+
+<div class="modal-backdrop qa-modal" id="qaModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="qaModalTitle">
+    <h2 id="qaModalTitle">الأسئلة والإجابات</h2>
+    <div class="qa-list" id="qaAnswers" aria-live="polite"><p class="qa-empty">جارٍ تحميل الإجابات…</p></div>
+    <button type="button" class="btn pink qa-modal-close" id="qaCloseBtn">إغلاق</button>
+  </div>
+</div>
 
 <footer class="site">
   <img class="foot-logo" src="assets/alsubki-gold-logo.png" alt="شعار مركز الشيخة سلوى السبكي لتحفيظ القرآن الكريم وتدريس علومه">
@@ -606,6 +622,13 @@ footer.site a:hover{text-decoration:underline}
 (function(){
   var box=document.getElementById("qaAnswers");
   var pending=document.getElementById("qaPending");
+  var qaModal=document.getElementById("qaModal"), qaOpen=document.getElementById("qaOpenBtn"), qaClose=document.getElementById("qaCloseBtn");
+  function openQa(){ if(!qaModal) return; qaModal.hidden=false; document.body.style.overflow="hidden"; if(qaClose) qaClose.focus(); }
+  function closeQa(){ if(!qaModal) return; qaModal.hidden=true; document.body.style.overflow=""; if(qaOpen) qaOpen.focus(); }
+  if(qaOpen) qaOpen.addEventListener("click",openQa);
+  if(qaClose) qaClose.addEventListener("click",closeQa);
+  if(qaModal) qaModal.addEventListener("click",function(e){ if(e.target===qaModal) closeQa(); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&qaModal&&!qaModal.hidden) closeQa(); });
   if(!box) return;
   var url="https://docs.google.com/spreadsheets/d/1zXiNNnH2TvKI5vVU7iQZEtFtcxskpMaQiH-nEDLkjy0/gviz/tq?tqx=out:json&sheet=" + encodeURIComponent("الورقة1");
   function cellText(c){ return (c && c.v!=null) ? String(c.v).trim() : ""; }
@@ -615,7 +638,7 @@ footer.site a:hover{text-decoration:underline}
     if(start<0||end<start) throw new Error("bad response");
     var data=JSON.parse(t.slice(start,end+1));
     var rows=(data.table && data.table.rows) || [];
-    var qIdx=1, aIdx=2, showIdx=3;
+    var qIdx=1, aIdx=2, showIdx=3, contactIdx=4, consentIdx=5;
     // detect header row / column labels
     var cols=(data.table && data.table.cols) || [];
     cols.forEach(function(col,i){
@@ -623,15 +646,18 @@ footer.site a:hover{text-decoration:underline}
       if(label==="السؤال") qIdx=i;
       if(label==="الإجابة") aIdx=i;
       if(label==="إظهار") showIdx=i;
+      if(label.indexOf("تواصل")>=0) contactIdx=i;
+      if(label.indexOf("العرض العام")>=0||label.indexOf("موافقة")>=0) consentIdx=i;
     });
     var items=[], waiting=[];
     rows.forEach(function(row){
       var cells=row.c||[];
-      var q=cellText(cells[qIdx]), a=cellText(cells[aIdx]), show=cellText(cells[showIdx]);
+      var q=cellText(cells[qIdx]), a=cellText(cells[aIdx]), show=cellText(cells[showIdx]), contact=cellText(cells[contactIdx]), consent=cellText(cells[consentIdx]);
       if(q==="السؤال" && a==="الإجابة") return; // header row
       if(!q) return;
-      if(!a){ waiting.push(q); return; } // بلا إجابة: لا تظهر للعامة، في قائمة المشرف فقط
+      if(!a){ waiting.push({q:q,contact:contact}); return; } // بلا إجابة: لا تظهر للعامة، في قائمة المشرف فقط
       if(show!=="نعم") return; // التحكم بيد المشرف: لا يظهر إلا ما اختارت إظهاره
+      if(consent==="لا") return; // موافقة السائلة على العرض العام: لا تعني عدم العرض
       items.push({q:q,a:a});
     });
     if(pending){
@@ -639,13 +665,27 @@ footer.site a:hover{text-decoration:underline}
       if(!waiting.length){
         var none=document.createElement("p"); none.className="qa-empty"; none.textContent="لا أسئلة بانتظار الإجابة"; pending.appendChild(none);
       }
-      waiting.forEach(function(q){
+      waiting.forEach(function(it){
+        var q=it.q;
         var div=document.createElement("div"); div.className="qa-pending-item";
         var qp=document.createElement("p"); qp.textContent=q;
+        var actions=document.createElement("div"); actions.className="qa-pending-actions";
         var btn=document.createElement("a"); btn.className="btn pink"; btn.textContent="أجيبي";
         btn.href="https://docs.google.com/forms/d/e/1FAIpQLSfv9ICkiTpcgHXsNDS53f6TKFzS9BCv7z33M7mSsee59vDCNQ/viewform"; btn.target="_blank"; btn.rel="noopener";
         btn.addEventListener("click",function(){ if(navigator.clipboard) navigator.clipboard.writeText(q).catch(function(){}); });
-        div.appendChild(qp); div.appendChild(btn); pending.appendChild(div);
+        actions.appendChild(btn);
+        if(it.contact){
+          var msg="السلام عليكم ورحمة الله وبركاته،\nبخصوص سؤالك: "+q+"\nالإجابة: ";
+          var send=document.createElement("a"); send.className="btn"; send.textContent="إرسال الإجابة للسائلة";
+          if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(it.contact)){
+            send.href="mailto:"+it.contact+"?subject="+encodeURIComponent("إجابة عن سؤالك – مركز سلوى السبكي")+"&body="+encodeURIComponent(msg);
+          } else {
+            var digits=it.contact.replace(/[^0-9]/g,"");
+            if(digits.length>=7) send.href="https://wa.me/"+digits+"?text="+encodeURIComponent(msg);
+          }
+          if(send.href){ send.target="_blank"; send.rel="noopener"; actions.appendChild(send); }
+        }
+        div.appendChild(qp); div.appendChild(actions); pending.appendChild(div);
       });
     }
     if(!items.length){ empty(); return; }
