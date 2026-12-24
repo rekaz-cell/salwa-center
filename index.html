@@ -30,8 +30,8 @@ a{color:inherit}img{max-width:100%;height:auto;object-fit:contain}
 /* header */
 header{position:sticky;top:0;z-index:30;background:radial-gradient(circle at 15% 0,rgba(224,170,62,.35),transparent 45%),linear-gradient(135deg,var(--header),var(--deep2));border-bottom:3px solid var(--gold2);box-shadow:0 8px 26px rgba(61,10,36,.35)}
 .nav{display:flex;align-items:center;gap:14px;padding:12px 0}
-.logo-chip{background:#fff;border:2px solid var(--gold2);border-radius:14px;padding:4px 8px;line-height:0}
-.nav img{height:54px;width:84px;object-fit:contain}
+.logo-chip{background:transparent;border:none;padding:0;line-height:0}
+.nav img{height:66px;width:auto;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(224,170,62,.45))}
 .nav b{font-family:"Amiri",serif;color:var(--goldsoft);font-size:1.45rem;line-height:1.4;display:block}
 .nav span{display:block;color:#f6cfdc;font-size:.85rem}
 .nav nav{margin-inline-start:auto;display:flex;gap:16px;font-size:.95rem;align-items:center}
@@ -106,7 +106,6 @@ section h2{display:inline-block;background:linear-gradient(120deg,var(--deep),va
 .supervision h3{font-family:"Amiri",serif;font-size:1.55rem;margin:18px 0 4px;color:var(--ink)}
 .supervision p{margin:0;color:var(--muted);font-size:1.05rem}
 .supervision .accordion{max-width:760px;margin:22px auto 0;text-align:start}
-.tazkiyah-sub{display:block;font-size:1rem;font-weight:400;color:var(--muted);line-height:1.6}
 .tazkiyah-video{display:block;width:min(420px,100%);max-height:75vh;margin:6px auto 0;border-radius:16px;border:2px solid var(--gold2);background:#000}
 
 
@@ -147,8 +146,8 @@ footer.site a:hover{text-decoration:underline}
 </head>
 <body>
 <header><div class="wrap nav">
-  <span class="logo-chip"><img src="assets/alsubki-logo-clear.png" alt="شعار مركز سلوى السبكي"></span>
-  <div><b>مركز سلوى السبكي</b><span>لتحفيظ القرآن الكريم</span></div>
+  <span class="logo-chip"><img src="assets/alsubki-emblem.png" alt="شعار مركز سلوى السبكي"></span>
+  <div><b>مركز سلوى السبكي</b><span>لتحفيظ القرآن الكريم وعلومه</span></div>
   <nav>
     <a href="#about">عن المركز</a><a href="#programs">برامج المركز</a>
     <a href="#books">دروس المركز وكتبه</a><a href="#visit">الموقع والوصول</a>
@@ -208,7 +207,7 @@ footer.site a:hover{text-decoration:underline}
       <p>تلقت العلم على أيدي عدد من المشايخ في المدينة النبوية، ولها عناية بتدريس متون العقيدة وكتب السنة، وآداب طلب العلم، وفقه المرأة المسلمة، والتربية الإيمانية. وتشرف على البرامج العلمية والدعوية في مركز الشيخة سلوى السبكي – رحمها الله – بأم درمان.</p>
       <p>وقد زكّاها فضيلة الشيخ الدكتور صالح السحيمي، وأثنى على جهودها في الدعوة والتعليم على منهج السلف الصالح، وذكر ما كان لها من نفع في السودان، وأوصى بالاستفادة من دروسها العلمية.</p>
     </div></div></div></div>
-    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-tazkiyah"><span class="acc-title">التزكية: الشيخ صالح السحيمي حفظه الله<span class="tazkiyah-sub">مفتي المدينة المنورة، المدرس بالمسجد النبوي</span></span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-tazkiyah"><div class="acc-panel-inner"><div class="acc-detail">
+    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-tazkiyah"><span class="acc-title">تزكية الشيخ صالح السحيمي رحمه الله</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-tazkiyah"><div class="acc-panel-inner"><div class="acc-detail">
       <video class="tazkiyah-video" controls playsinline preload="none" src="assets/tazkiyah-suhaymi.mp4"></video>
     </div></div></div></div>
     </div>
@@ -409,7 +408,8 @@ footer.site a:hover{text-decoration:underline}
     item.classList.toggle("open",open);
     var b=item.querySelector(".acc-btn");
     if(b)b.setAttribute("aria-expanded",open?"true":"false");
-    if(!open){var v=item.querySelector("video");if(v)v.pause();}
+    var v=item.querySelector("video");
+    if(v){if(open){var p=v.play();if(p&&p.catch)p.catch(function(){});}else{v.pause();}}
   }
   document.querySelectorAll(".acc-btn").forEach(function(btn){
     btn.addEventListener("click",function(){
