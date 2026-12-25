@@ -96,6 +96,11 @@ html[data-theme="dark"] .announce-logo{filter:brightness(1.22) drop-shadow(0 3px
 .grad-warn{font-weight:700;color:var(--pink)!important}
 @media(max-width:640px){.grad-card{flex-direction:column;align-items:center;text-align:center}.grad-card img{width:210px;max-width:70vw}.grad-card .home-actions{justify-content:center}.grad-details{text-align:right}}
 
+.home-announce-buttons{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.home-announce-buttons button{flex:1 1 180px;max-width:280px;border:2px solid var(--gold2);border-radius:999px;background:linear-gradient(135deg,#a4135c,#8a0f4e);color:#fff;font-family:"Amiri",serif;font-weight:700;font-size:1.12rem;padding:10px 18px;cursor:pointer;box-shadow:var(--shadow);transition:transform .18s}
+.home-announce-buttons button:hover{transform:translateY(-2px)}
+.acc-detail .poster-zoom{width:min(280px,78vw);max-width:78vw;display:block;margin:0 auto 14px}
+.acc-detail .detail-img{width:min(300px,80vw);display:block;margin:0 auto 14px;border-radius:14px;border:2px solid var(--gold2);box-shadow:var(--shadow)}
 /* centre photo slideshow */
 .center-slides{max-width:920px;margin:26px auto 0;padding:0 22px}
 .center-slides h2{text-align:center;font-size:1.55rem;margin-bottom:12px}
@@ -332,37 +337,10 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 
 <div class="home-announce" id="homeAnnounce" aria-label="إعلانات المركز">
   <h2>إعلانات المركز</h2>
-  <div class="home-announce-grid">
-    <div class="home-card tawhid-card" data-card-acc="tawhid-lesson" title="اضغط لعرض تفاصيل إعلان درس التوحيد">
-      <button type="button" class="poster-zoom" data-full="assets/tawhid-poster.jpg?v=54" data-caption="إعلان شرح كتاب التوحيد" aria-label="تكبير صورة إعلان شرح كتاب التوحيد" title="اضغط لتكبير الصورة"><img src="assets/tawhid-poster.jpg?v=54" width="800" height="1133" alt="إعلان شرح كتاب التوحيد للإمام محمد بن عبد الوهاب رحمه الله، تقديم الدكتورة رحاب حجازي، الثلاثاء من كل أسبوع" loading="eager" decoding="async"></button>
-      <span><h3>درس شرح كتاب التوحيد</h3><p><span class="when">كل ثلاثاء ٧ مساءً</span> بتوقيت السودان، أونلاين على قناة الإسلام والسنة.</p>
-      <p class="home-actions"><button type="button" class="btn pink" data-open-acc="tawhid-lesson">إعلان درس التوحيد</button> <a class="btn ghost" href="https://t.me/rehabhjazy" target="_blank" rel="noopener noreferrer">قناة الإسلام والسنة</a></p></span>
-    </div>
-    <div class="home-card" data-card-acc="weekly" title="اضغط لعرض تفاصيل إعلان اليوم العلمي">
-      <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7zm12 8v10H5V10h14zM8.5 12a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zm0-1.8v1.2M5.2 13.7l1 .6M11.8 13.7l-1 .6M6.3 16.6l.9-.8M10.7 16.6l-.9-.8" fill-rule="evenodd"/></svg></span>
-      <span><h3>اليوم العلمي</h3><p><span class="when">كل سبت من ٧ أو ٨ صباحًا إلى ١٢ ظهرًا</span> حضوريًا في المركز.</p>
-      <p class="home-actions"><button type="button" class="btn pink" data-open-acc="weekly">إعلان اليوم العلمي</button></p></span>
-    </div>
-    <div class="home-card grad-card">
-      <img src="assets/rekaz-graduation.jpg?v=64" alt="إعلان تخريج الدفعة الثانية من طالبات برنامج رِكاز" loading="lazy">
-      <span><h3>تخريج الدفعة الثانية من طالبات برنامج رِكاز – السبت القادم</h3>
-      <p><span class="when">السبت القادم إن شاء الله</span>، من الساعة ٩ إلى ١١:٣٠ صباحًا، والدعوة عامة للنساء.</p>
-      <p class="home-actions"><button type="button" class="btn pink" id="gradDetailsBtn" aria-expanded="false" aria-controls="gradDetails">تفاصيل الإعلان</button></p>
-      <div class="grad-details" id="gradDetails" hidden>
-        <p>السبت القادم –إن شاء الله– تخريج طالبات برنامج رِكاز لتأهيل طالبة العلم، والدعوة عامة للنساء.</p>
-        <p><b>المكان:</b> صالة إنفينيتي في أم درمان: الملازمين، قريب لداخلية علي عبد الفتاح، بشارع مجلس المهن الطبية.</p>
-        <p><b>الوقت:</b> من الساعة التاسعة وحتى الساعة الحادية عشرة والنصف صباحًا.</p>
-        <p>ونكون قد أكملنا عامًا دراسيًا لعودة برامج المركز بعد الحرب. البرامج التي كانت خلال هذا العام:</p>
-        <ul>
-          <li>برنامج نقاء للأطفال.</li>
-          <li>برنامج نقاء لطالبات الثانوية.</li>
-          <li>تخريج طالبات الحلقة العليا وقد حفظن القرآن كاملًا.</li>
-          <li>حلقات تحفيظ القرآن والتي ستختمه بعد أربعة أشهر للحلقة الثانية، وعشرة أشهر للحلقة الثالثة.</li>
-        </ul>
-        <p class="grad-warn">تنبيه: يمنع الدخول بالجوال، ويمنع اصطحاب الأطفال.</p>
-        <p class="home-actions"><a class="btn pink" href="https://maps.app.goo.gl/mY47RWWcdVt8YfKa7?g_st=ac" target="_blank" rel="noopener">📍 موقع صالة إنفينيتي</a></p>
-      </div></span>
-    </div>
+  <div class="home-announce-buttons">
+    <button type="button" data-open-acc="graduation">🎓 تخريج رِكاز</button>
+    <button type="button" data-open-acc="tawhid-lesson">📖 درس التوحيد</button>
+    <button type="button" data-open-acc="weekly">🗓 اليوم العلمي</button>
   </div>
 </div>
 
@@ -449,6 +427,22 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
     <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-prog-lectures"><span class="acc-title">محاضرات متنوعة</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-prog-lectures"><div class="acc-panel-inner"><div class="acc-detail">
       <p>محاربة الشبهات الفكرية والتحديات المعاصرة التي تواجه المرأة المسلمة.</p>
     </div></div></div></div>
+    <div class="acc-item" id="graduation"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-prog-graduation"><span class="acc-title">تخريج الدفعة الثانية من طالبات برنامج رِكاز – السبت القادم</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-prog-graduation"><div class="acc-panel-inner"><div class="acc-detail">
+      <button type="button" class="poster-zoom" data-full="assets/rekaz-graduation.jpg?v=64" data-caption="إعلان تخريج الدفعة الثانية من طالبات برنامج رِكاز" aria-label="تكبير صورة إعلان التخريج" title="اضغط لتكبير الصورة"><img src="assets/rekaz-graduation.jpg?v=64" alt="إعلان تخريج الدفعة الثانية من طالبات برنامج رِكاز" loading="lazy"></button>
+      <p class="time">السبت القادم إن شاء الله، من الساعة ٩ إلى ١١:٣٠ صباحًا، والدعوة عامة للنساء.</p>
+      <p>السبت القادم –إن شاء الله– تخريج طالبات برنامج رِكاز لتأهيل طالبة العلم، والدعوة عامة للنساء.</p>
+      <p><b>المكان:</b> صالة إنفينيتي في أم درمان: الملازمين، قريب لداخلية علي عبد الفتاح، بشارع مجلس المهن الطبية.</p>
+      <p><b>الوقت:</b> من الساعة التاسعة وحتى الساعة الحادية عشرة والنصف صباحًا.</p>
+      <p>ونكون قد أكملنا عامًا دراسيًا لعودة برامج المركز بعد الحرب. البرامج التي كانت خلال هذا العام:</p>
+      <ul>
+        <li>برنامج نقاء للأطفال.</li>
+        <li>برنامج نقاء لطالبات الثانوية.</li>
+        <li>تخريج طالبات الحلقة العليا وقد حفظن القرآن كاملًا.</li>
+        <li>حلقات تحفيظ القرآن والتي ستختمه بعد أربعة أشهر للحلقة الثانية، وعشرة أشهر للحلقة الثالثة.</li>
+      </ul>
+      <p class="grad-warn">تنبيه: يمنع الدخول بالجوال، ويمنع اصطحاب الأطفال.</p>
+      <p><a class="btn pink" href="https://maps.app.goo.gl/mY47RWWcdVt8YfKa7?g_st=ac" target="_blank" rel="noopener">📍 موقع صالة إنفينيتي</a></p>
+    </div></div></div></div>
     <div class="acc-item" id="weekly"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-prog-weekly"><span class="acc-title">اليوم العلمي — كل سبت</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-prog-weekly"><div class="acc-panel-inner"><div class="acc-detail">
       <p class="time">7 أو 8 صباحًا حتى 12 ظهرًا، مع استراحة للفطور</p>
       <p>دروس حضورية في المركز، ولا يوجد بث صوتي لها. وكُتبه الحالية: كتاب التوحيد، العقيدة الواسطية، والتعليق على كتاب روضة العقلاء؛ وقد أُكمل بفضل الله متن أصول السنة للإمام أحمد وباب الطهارة من عمدة الأحكام، والمواصلة جارية في بقية المتون.</p>
@@ -459,6 +453,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
       <p><a class="btn ghost" href="#visit">موقع المركز والوصول</a></p>
     </div></div></div></div>
     <div class="acc-item" id="tawhid-lesson"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-prog-tawhid"><span class="acc-title">شرح كتاب التوحيد — كل ثلاثاء</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-prog-tawhid"><div class="acc-panel-inner"><div class="acc-detail">
+      <button type="button" class="poster-zoom" data-full="assets/tawhid-poster.jpg?v=54" data-caption="إعلان شرح كتاب التوحيد" aria-label="تكبير صورة إعلان شرح كتاب التوحيد" title="اضغط لتكبير الصورة"><img src="assets/tawhid-poster.jpg?v=54" width="800" height="1133" alt="إعلان شرح كتاب التوحيد للإمام محمد بن عبد الوهاب رحمه الله، تقديم الدكتورة رحاب حجازي، الثلاثاء من كل أسبوع" loading="lazy" decoding="async"></button>
       <p class="time">كل ثلاثاء 7 مساءً بتوقيت السودان — 8 مساءً بتوقيت مكة</p>
       <p>شرح كتاب التوحيد للإمام محمد بن عبد الوهاب رحمه الله، أون لاين على قناة الإسلام والسنة في تيليجرام، لمن لا تستطيع الحضور إلى المركز.</p>
       <p><a class="btn pink" href="https://t.me/rehabhjazy" target="_blank" rel="noopener">قناة الإسلام والسنة</a></p>
