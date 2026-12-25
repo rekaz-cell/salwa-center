@@ -232,6 +232,13 @@ html:not([data-theme="dark"]) .supervision-logo-link{background:#000;border-radi
 .qa-admin-open{display:block;margin:18px auto 0;background:none;border:1.5px solid var(--gold2);color:var(--pink);border-radius:999px;padding:4px 22px 7px;font-family:"Amiri",serif;font-weight:700;font-size:1rem;cursor:pointer;transition:transform .15s,background .2s}
 .qa-admin-open:hover{background:var(--alt)}
 .qa-login-form{display:grid;gap:14px;max-width:420px;margin:18px auto 0;text-align:right}
+.qa-password-form{display:grid;gap:12px;max-width:420px;margin:14px auto 0;text-align:right}
+.qa-password-form label{font-family:"Amiri",serif;font-weight:700;font-size:1.1rem;color:var(--pink)}
+.qa-password-form input{width:100%;box-sizing:border-box;padding:12px 16px;border:1.5px solid var(--gold2);border-radius:12px;background:var(--bg);color:var(--ink);font-family:inherit;font-size:1.05rem;text-align:left;direction:ltr}
+.qa-password-form input:focus{outline:2px solid var(--pink);outline-offset:1px}
+.qa-password-status{margin:0;color:var(--muted);line-height:1.8}
+.qa-password-status.error{color:#b00020}
+.qa-password-status.ok{color:#1b7a43;font-weight:700}
 .qa-login-form label{font-family:"Amiri",serif;font-weight:700;font-size:1.15rem;color:var(--pink)}
 .qa-login-form input{width:100%;box-sizing:border-box;padding:12px 16px;border:1.5px solid var(--gold2);border-radius:12px;background:var(--bg);color:var(--ink);font-family:inherit;font-size:1.05rem;text-align:left;direction:ltr}
 .qa-login-form input:focus{outline:2px solid var(--pink);outline-offset:1px}
@@ -662,6 +669,23 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
       <p class="qa-login-error" id="qaLoginError" role="alert" hidden>الإيميل أو الرقم السري غير صحيح، حاول مرة أخرى.</p>
       <button type="submit" class="btn pink" id="qaLoginSubmit">دخول</button>
     </form>
+    <button type="button" class="btn" id="qaForgotBtn" aria-expanded="false" aria-controls="qaForgotBox">نسيت الرقم السري؟</button>
+    <div id="qaForgotBox" hidden>
+      <p class="qa-note">الاسترجاع بالرجوع إلى إيميل ركاز نفسه: اضغطي «أرسل رمز الاسترجاع» فيصل رمز من ستة أرقام إلى إيميل ركاز خلال دقائق، ثم أدخليه هنا مع رقم سري جديد. الرمز صالح ١٥ دقيقة، ومن يملك إيميل ركاز وحده يستطيع إتمام الاسترجاع.</p>
+      <form class="qa-password-form" id="qaForgotForm" autocomplete="off">
+        <button type="button" class="btn pink" id="qaForgotRequestBtn">أرسل رمز الاسترجاع إلى إيميل ركاز</button>
+        <label for="qaForgotEmail">الإيميل</label>
+        <input type="email" id="qaForgotEmail" autocomplete="username" required>
+        <label for="qaForgotCode">رمز الاسترجاع الواصل إلى الإيميل</label>
+        <input type="text" id="qaForgotCode" inputmode="numeric" autocomplete="one-time-code" required>
+        <label for="qaForgotNew">الرقم السري الجديد</label>
+        <input type="password" id="qaForgotNew" autocomplete="new-password" required>
+        <label for="qaForgotConfirm">تأكيد الرقم السري الجديد</label>
+        <input type="password" id="qaForgotConfirm" autocomplete="new-password" required>
+        <p class="qa-password-status" id="qaForgotStatus" aria-live="polite"></p>
+        <button type="submit" class="btn pink" id="qaForgotSubmit">تعيين الرقم السري الجديد</button>
+      </form>
+    </div>
     <button type="button" class="btn pink qa-modal-close" id="qaLoginCloseBtn">إغلاق</button>
   </div>
 </div>
@@ -685,6 +709,22 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
     <div class="qa-pending" id="qaPublished" aria-live="polite"><h4>الأسئلة المُجابة</h4><p class="qa-empty">جارٍ تحميل الأسئلة…</p></div>
     <p class="qa-note">خاص بالمشرف العام للرد على الأسئلة مباشرة من هنا.</p>
   </div>
+    <div class="qa-admin">
+    <h3>تغيير الرقم السري</h3>
+    <p class="qa-note">غيّري الرقم السري من هنا، فيسري الجديد على كل الأجهزة خلال دقيقة تقريبًا بعد المزامنة، وتدخل به المشرفات من نفس إيميل ركاز. جلستك الحالية تبقى مفتوحة.</p>
+    <form class="qa-password-form" id="qaChangePasswordForm" autocomplete="off">
+      <label for="qaChangeEmail">الإيميل</label>
+      <input type="email" id="qaChangeEmail" autocomplete="username" required>
+      <label for="qaChangeCurrent">الرقم السري الحالي</label>
+      <input type="password" id="qaChangeCurrent" autocomplete="current-password" required>
+      <label for="qaChangeNew">الرقم السري الجديد</label>
+      <input type="password" id="qaChangeNew" autocomplete="new-password" required>
+      <label for="qaChangeConfirm">تأكيد الرقم السري الجديد</label>
+      <input type="password" id="qaChangeConfirm" autocomplete="new-password" required>
+      <p class="qa-password-status" id="qaChangeStatus" aria-live="polite"></p>
+      <button type="submit" class="btn pink" id="qaChangeSubmit">تغيير الرقم السري</button>
+    </form>
+    </div>
     <button type="button" class="btn qa-admin-logout" id="qaAdminLogoutBtn">تسجيل الخروج</button>
     <button type="button" class="btn pink qa-modal-close" id="qaAdminCloseBtn">إغلاق</button>
   </div>
@@ -838,6 +878,39 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
   var adminModal=document.getElementById("qaAdminModal"), adminOpen=document.getElementById("qaAdminOpenBtn"), adminClose=document.getElementById("qaAdminCloseBtn"), adminLogout=document.getElementById("qaAdminLogoutBtn");
   var loginModal=document.getElementById("qaLoginModal"), loginForm=document.getElementById("qaLoginForm"), loginEmail=document.getElementById("qaLoginEmail"), loginPassword=document.getElementById("qaLoginPassword"), loginError=document.getElementById("qaLoginError"), loginClose=document.getElementById("qaLoginCloseBtn");
   var ADMIN_HASH="50b500b58762dad8ff7e6abef269f295b9c5801e98aa1a8f5111a2f7ac8f2fef";
+  // تغيير الرقم السري من داخل اللوحة: تُرسل بصمة الرقم الجديد فقط (لا الرقم نفسه)
+  // عبر نموذج المشرف، وتكتبها المزامنة في صف خاص بالجدول، فيقرأه الموقع عند الدخول.
+  var ADMIN_MARKER="__رقم_المشرف__";
+  var RECOVERY_REQUEST_MARKER="__طلب_استرجاع_الرقم__";
+  var RECOVERY_CODE_MARKER="__رمز_الاسترجاع__";
+  var effectiveAdminHash=ADMIN_HASH;
+  var PENDING_HASH_KEY="salwa-admin-pending-hash";
+  function pendingAdminHash(){
+    try{
+      var v=JSON.parse(localStorage.getItem(PENDING_HASH_KEY)||"null");
+      if(v&&/^[0-9a-f]{64}$/.test(v.hash||"")&&Date.now()-(v.ts||0)<30*60*1000) return v.hash;
+    }catch(e){}
+    return "";
+  }
+  function savePendingAdminHash(hash){
+    try{ localStorage.setItem(PENDING_HASH_KEY,JSON.stringify({hash:hash,ts:Date.now()})); }catch(e){}
+  }
+  function sha256Hex(text){
+    return crypto.subtle.digest("SHA-256",new TextEncoder().encode(text)).then(function(buf){
+      return [].map.call(new Uint8Array(buf),function(b){ return ("0"+b.toString(16)).slice(-2); }).join("");
+    });
+  }
+  function submitAdminMarker(marker,payload){
+    var fd=new FormData();
+    fd.append("entry.694350954",marker);
+    fd.append("entry.1774482722",typeof payload==="string"?payload:JSON.stringify(payload));
+    fd.append("entry.807947350","حذف"); // صف خاص لا يظهر للعامة ولا في قوائم المشرف
+    return fetch("https://docs.google.com/forms/d/e/1FAIpQLSfv9ICkiTpcgHXsNDS53f6TKFzS9BCv7z33M7mSsee59vDCNQ/formResponse",{method:"POST",mode:"no-cors",body:fd});
+  }
+  function acceptedAdminHashes(){
+    var pending=pendingAdminHash();
+    return pending?[pending]:[effectiveAdminHash];
+  }
   var waitingItems=null, publishedItems=null, pendingFailed=false;
   var adminRefresh=document.getElementById("qaRefreshBtn");
   var qaRefreshPromise=null;
@@ -849,7 +922,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
       if(!adminModal||adminModal.hidden||!isAdmin()){ stopAdminAutoRefresh(); return; }
       if(document.hidden) return;
       // لا تحديث أثناء كتابة إجابة حتى لا يفقد المشرف موضع الكتابة
-      if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest(".qa-answer-form")) return;
+      if(document.activeElement&&document.activeElement.closest&&(document.activeElement.closest(".qa-answer-form")||document.activeElement.closest(".qa-password-form"))) return;
       refreshQa(true);
     },20000);
   }
@@ -872,18 +945,98 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
   });
   if(loginForm) loginForm.addEventListener("submit",function(e){
     e.preventDefault();
-    var value=(loginEmail.value.trim().toLowerCase())+":"+(loginPassword.value);
+    var email=loginEmail.value.trim().toLowerCase();
+    var value=email+":"+(loginPassword.value);
     function fail(){ if(loginError) loginError.hidden=false; loginPassword.value=""; loginPassword.focus(); }
     if(!window.crypto||!crypto.subtle||!window.TextEncoder){ fail(); return; }
-    crypto.subtle.digest("SHA-256",new TextEncoder().encode(value)).then(function(buf){
-      var hex=[].map.call(new Uint8Array(buf),function(b){ return ("0"+b.toString(16)).slice(-2); }).join("");
-      if(hex===ADMIN_HASH){
-        try{ sessionStorage.setItem("salwa-admin-auth","1"); }catch(err){}
+    // اقرأ أحدث بصمة من الجدول أولًا حتى يسري الرقم الجديد بعد تغييره من اللوحة
+    Promise.resolve().then(function(){ return loadQa(); }).catch(function(){}).then(function(){
+      return sha256Hex(value);
+    }).then(function(hex){
+      if(acceptedAdminHashes().indexOf(hex)>=0){
+        try{ sessionStorage.setItem("salwa-admin-auth","1"); sessionStorage.setItem("salwa-admin-email",email); }catch(err){}
         loginPassword.value=""; if(loginError) loginError.hidden=true;
         loginModal.hidden=true; openAdmin();
       } else fail();
     }).catch(fail);
   });
+  // تغيير الرقم السري من داخل اللوحة
+  var changeForm=document.getElementById("qaChangePasswordForm");
+  if(changeForm){
+    var changeEmail=document.getElementById("qaChangeEmail"), changeCurrent=document.getElementById("qaChangeCurrent"),
+        changeNew=document.getElementById("qaChangeNew"), changeConfirm=document.getElementById("qaChangeConfirm"),
+        changeStatus=document.getElementById("qaChangeStatus"), changeSubmit=document.getElementById("qaChangeSubmit");
+    try{ changeEmail.value=sessionStorage.getItem("salwa-admin-email")||""; }catch(e){}
+    changeForm.addEventListener("submit",function(e){
+      e.preventDefault();
+      function setStatus(msg,cls){ changeStatus.textContent=msg; changeStatus.className="qa-password-status"+(cls?" "+cls:""); }
+      var email=changeEmail.value.trim().toLowerCase();
+      if(!email){ setStatus("أدخلي الإيميل أولًا.","error"); changeEmail.focus(); return; }
+      if(changeNew.value.length<6){ setStatus("الرقم السري الجديد قصير، اجعليه ستة أحرف أو أرقام على الأقل.","error"); changeNew.focus(); return; }
+      if(changeNew.value!==changeConfirm.value){ setStatus("الرقم الجديد وتأكيده غير متطابقين.","error"); changeConfirm.focus(); return; }
+      if(changeNew.value===changeCurrent.value){ setStatus("الرقم الجديد هو الحالي نفسه.","error"); changeNew.focus(); return; }
+      changeSubmit.disabled=true; setStatus("جارٍ تغيير الرقم السري…");
+      Promise.resolve().then(function(){ return loadQa(); }).catch(function(){}).then(function(){
+        return sha256Hex(email+":"+changeCurrent.value);
+      }).then(function(currentHex){
+        if(acceptedAdminHashes().indexOf(currentHex)<0) throw new Error("current");
+        return sha256Hex(email+":"+changeNew.value).then(function(newHex){
+          return sha256Hex(currentHex+":"+newHex).then(function(proof){
+            return submitAdminMarker(ADMIN_MARKER,{v:2,hash:newHex,proof:proof,ts:Date.now()}).then(function(){ return newHex; });
+          });
+        });
+      }).then(function(newHex){
+        savePendingAdminHash(newHex);
+        changeCurrent.value=""; changeNew.value=""; changeConfirm.value="";
+        setStatus("✅ تم تغيير الرقم السري. يسري الجديد على كل الأجهزة خلال دقيقة تقريبًا بعد المزامنة، فاستعمليه عند الدخول التالي من نفس إيميل ركاز.","ok");
+      }).catch(function(err){
+        setStatus(err&&err.message==="current"?"الرقم السري الحالي غير صحيح.":"تعذّر تغيير الرقم السري، حاولي مرة أخرى.","error");
+      }).then(function(){ changeSubmit.disabled=false; });
+    });
+  }
+  // استرجاع الرقم المنسي بالرجوع إلى إيميل ركاز
+  var forgotBtn=document.getElementById("qaForgotBtn"), forgotBox=document.getElementById("qaForgotBox");
+  if(forgotBtn&&forgotBox) forgotBtn.addEventListener("click",function(){
+    forgotBox.hidden=!forgotBox.hidden;
+    forgotBtn.setAttribute("aria-expanded",forgotBox.hidden?"false":"true");
+  });
+  var forgotForm=document.getElementById("qaForgotForm");
+  if(forgotForm){
+    var forgotEmail=document.getElementById("qaForgotEmail"), forgotCode=document.getElementById("qaForgotCode"),
+        forgotNew=document.getElementById("qaForgotNew"), forgotConfirm=document.getElementById("qaForgotConfirm"),
+        forgotStatus=document.getElementById("qaForgotStatus"), forgotSubmit=document.getElementById("qaForgotSubmit"),
+        forgotRequest=document.getElementById("qaForgotRequestBtn");
+    function forgotSet(msg,cls){ forgotStatus.textContent=msg; forgotStatus.className="qa-password-status"+(cls?" "+cls:""); }
+    if(forgotRequest) forgotRequest.addEventListener("click",function(){
+      forgotRequest.disabled=true; forgotSet("جارٍ إرسال طلب الاسترجاع…");
+      var req=Math.random().toString(36).slice(2)+Date.now().toString(36);
+      submitAdminMarker(RECOVERY_REQUEST_MARKER,{req:req,ts:Date.now()}).then(function(){
+        forgotSet("أُرسل الطلب. افتحي إيميل ركاز خلال دقائق وخذي رمز الاسترجاع، ثم أدخليه هنا مع رقم سري جديد. الرمز صالح ١٥ دقيقة.","ok");
+        forgotCode.focus();
+      }).catch(function(){
+        forgotSet("تعذّر إرسال طلب الاسترجاع، حاولي مرة أخرى.","error");
+      }).then(function(){ forgotRequest.disabled=false; });
+    });
+    forgotForm.addEventListener("submit",function(e){
+      e.preventDefault();
+      var email=forgotEmail.value.trim().toLowerCase();
+      var code=forgotCode.value.trim();
+      if(!email){ forgotSet("أدخلي الإيميل أولًا.","error"); forgotEmail.focus(); return; }
+      if(!/^\d{6}$/.test(code)){ forgotSet("رمز الاسترجاع ستة أرقام كما وصلك في الإيميل.","error"); forgotCode.focus(); return; }
+      if(forgotNew.value.length<6){ forgotSet("الرقم السري الجديد قصير، اجعليه ستة أحرف أو أرقام على الأقل.","error"); forgotNew.focus(); return; }
+      if(forgotNew.value!==forgotConfirm.value){ forgotSet("الرقم الجديد وتأكيده غير متطابقين.","error"); forgotConfirm.focus(); return; }
+      forgotSubmit.disabled=true; forgotSet("جارٍ تعيين الرقم السري الجديد…");
+      sha256Hex(email+":"+forgotNew.value).then(function(newHex){
+        return submitAdminMarker(ADMIN_MARKER,{v:2,hash:newHex,recoveryCode:code,ts:Date.now()}).then(function(){ return newHex; });
+      }).then(function(newHex){
+        savePendingAdminHash(newHex);
+        forgotCode.value=""; forgotNew.value=""; forgotConfirm.value="";
+        forgotSet("✅ أُرسل تعيين الرقم الجديد. إن كان رمز الاسترجاع صحيحًا يسري خلال دقيقة تقريبًا بعد المزامنة، فجرّبي الدخول به من نفس إيميل ركاز.","ok");
+      }).catch(function(){
+        forgotSet("تعذّر تعيين الرقم الجديد، حاولي مرة أخرى.","error");
+      }).then(function(){ forgotSubmit.disabled=false; });
+    });
+  }
   function openQa(from){ if(!qaModal) return; qaLastFocus=from||document.activeElement; qaModal.hidden=false; document.body.style.overflow="hidden"; if(qaClose) qaClose.focus(); refreshQa(); }
   function closeQa(){ if(!qaModal) return; qaModal.hidden=true; document.body.style.overflow=""; if(qaLastFocus&&qaLastFocus.focus) qaLastFocus.focus(); }
   // Delegation: bottom-bar button (#qaOpenBtn2) is parsed after this script,
@@ -1096,6 +1249,11 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
             token=normalizeToken(cellText(cells[tokenIdx]));
         if(q==="السؤال" && a==="الإجابة") return; // header row
         if(!q) return;
+        if(q===ADMIN_MARKER){ // صف بصمة الرقم السري الحالي، لا يظهر لأحد
+          try{ var payload=JSON.parse(a); if(payload&&/^[0-9a-f]{64}$/.test(payload.hash||"")) effectiveAdminHash=payload.hash; }catch(e){}
+          return;
+        }
+        if(q===RECOVERY_REQUEST_MARKER||q===RECOVERY_CODE_MARKER) return; // صفوف استرجاع خاصة
         var isDeleted=(show==="حذف"||a==="__حذف__"); // حُذف من العامة: يختفي عن العامة والمشرف، ويبقى لصاحبه برمزه
         var answer=(a==="__إخفاء__"||a==="__حذف__")?"":a;
         var justSent=false;
