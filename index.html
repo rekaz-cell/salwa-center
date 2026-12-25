@@ -246,8 +246,8 @@ html:not([data-theme="dark"]) .supervision-logo-link{background:#000;border-radi
 .qa-login-error[hidden]{display:none}
 .qa-admin-logout{display:block;margin:14px auto 0}
 .qa-forgot-link{display:block;margin:10px auto 0;background:none;border:none;color:var(--muted);font-family:inherit;font-size:.95rem;cursor:pointer;text-decoration:underline;text-underline-offset:3px;opacity:.85;padding:4px 8px}
-.qa-change-details{margin:20px auto 0;text-align:center}
-.qa-change-details summary{display:inline-block;color:var(--muted);font-size:.95rem;cursor:pointer;opacity:.8;padding:4px 8px;list-style:none}
+.qa-change-details{margin:10px auto 0;text-align:center}
+.qa-change-details summary{display:inline-block;color:var(--muted);font-size:.82rem;cursor:pointer;opacity:.65;padding:2px 6px;list-style:none}
 .qa-change-details summary::-webkit-details-marker{display:none}
 .qa-change-details summary:hover,.qa-forgot-link:hover{opacity:1}
 .qa-change-details .qa-note{max-width:420px;margin-inline:auto}
@@ -718,7 +718,6 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
     <button type="button" class="btn qa-admin-logout" id="qaAdminLogoutBtn">تسجيل الخروج</button>
     <details class="qa-change-details" id="qaChangeDetails">
     <summary>تغيير الرقم السري</summary>
-    <p class="qa-note">غيّري الرقم السري من هنا، فيسري الجديد على كل الأجهزة خلال دقيقة تقريبًا بعد المزامنة، وتدخل به المشرفات من نفس إيميل ركاز. جلستك الحالية تبقى مفتوحة.</p>
     <form class="qa-password-form" id="qaChangePasswordForm" autocomplete="off">
       <label for="qaChangeEmail">الإيميل</label>
       <input type="email" id="qaChangeEmail" autocomplete="username" required>
@@ -1005,6 +1004,11 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
   if(forgotBtn&&forgotBox) forgotBtn.addEventListener("click",function(){
     forgotBox.hidden=!forgotBox.hidden;
     forgotBtn.setAttribute("aria-expanded",forgotBox.hidden?"false":"true");
+    if(!forgotBox.hidden){
+      forgotBox.scrollIntoView({behavior:"smooth",block:"start"});
+      var rb=document.getElementById("qaForgotRequestBtn");
+      if(rb) rb.focus({preventScroll:true});
+    }
   });
   var forgotForm=document.getElementById("qaForgotForm");
   if(forgotForm){
