@@ -639,6 +639,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
       <li><b>٥</b> لإخفاء سؤال وإجابة ظاهرة: أعيدي إرسال الإجابة نفسها مع اختيار «لا»</li>
     </ol>
     <p class="qa-note">التحكم فيما يظهر من الأسئلة والإجابات بيد المشرف العام، والأسئلة بلا إجابة لا تظهر للعامة أصلًا. وإن تركت السائلة وسيلة تواصل ظهر بجانب سؤالها زر «إرسال الإجابة للسائلة» لإرسالها إليها بنفسها.</p>
+    <button type="button" class="btn pink" id="qaRefreshBtn">تحديث الأسئلة</button>
     <div class="qa-pending" id="qaPending" aria-live="polite"><h4>الأسئلة بانتظار الإجابة</h4><p class="qa-empty">جارٍ تحميل الأسئلة…</p></div>
     <a class="btn admin" href="https://docs.google.com/forms/d/e/1FAIpQLSfv9ICkiTpcgHXsNDS53f6TKFzS9BCv7z33M7mSsee59vDCNQ/viewform" target="_blank" rel="noopener">🔑 فتح نموذج إجابة المشرف</a>
     <p class="qa-note">خاص بالمشرف العام للرد على الأسئلة.</p>
@@ -796,8 +797,10 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
   var loginModal=document.getElementById("qaLoginModal"), loginForm=document.getElementById("qaLoginForm"), loginEmail=document.getElementById("qaLoginEmail"), loginPassword=document.getElementById("qaLoginPassword"), loginError=document.getElementById("qaLoginError"), loginClose=document.getElementById("qaLoginCloseBtn");
   var ADMIN_HASH="50b500b58762dad8ff7e6abef269f295b9c5801e98aa1a8f5111a2f7ac8f2fef";
   var waitingItems=null, pendingFailed=false;
+  var adminRefresh=document.getElementById("qaRefreshBtn");
+  var qaRefreshPromise=null;
   function isAdmin(){ try{ return sessionStorage.getItem("salwa-admin-auth")==="1"; }catch(e){ return false; } }
-  function openAdmin(){ if(!adminModal||!isAdmin()) return; renderPending(); adminModal.hidden=false; document.body.style.overflow="hidden"; if(adminClose) adminClose.focus(); }
+  function openAdmin(){ if(!adminModal||!isAdmin()) return; adminModal.hidden=false; document.body.style.overflow="hidden"; if(adminClose) adminClose.focus(); refreshQa(); }
   function closeAdmin(){ if(!adminModal) return; adminModal.hidden=true; if(qaModal&&qaModal.hidden) document.body.style.overflow=""; if(adminOpen) adminOpen.focus(); }
   function openLogin(){ if(!loginModal) return; if(loginError) loginError.hidden=true; loginModal.hidden=false; document.body.style.overflow="hidden"; if(loginEmail) loginEmail.focus(); }
   function closeLogin(){ if(!loginModal) return; loginModal.hidden=true; if(loginPassword) loginPassword.value=""; if(qaModal&&qaModal.hidden) document.body.style.overflow=""; if(adminOpen) adminOpen.focus(); }
@@ -825,7 +828,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
       } else fail();
     }).catch(fail);
   });
-  function openQa(from){ if(!qaModal) return; qaLastFocus=from||document.activeElement; qaModal.hidden=false; document.body.style.overflow="hidden"; if(qaClose) qaClose.focus(); }
+  function openQa(from){ if(!qaModal) return; qaLastFocus=from||document.activeElement; qaModal.hidden=false; document.body.style.overflow="hidden"; if(qaClose) qaClose.focus(); refreshQa(); }
   function closeQa(){ if(!qaModal) return; qaModal.hidden=true; document.body.style.overflow=""; if(qaLastFocus&&qaLastFocus.focus) qaLastFocus.focus(); }
   // Delegation: bottom-bar button (#qaOpenBtn2) is parsed after this script,
   // so bind on document to catch every present/future opener.
@@ -873,7 +876,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
   var allItems=[];
   function normalizeToken(v){ return String(v||"").trim().toUpperCase().replace(/\s+/g,""); }
   function loadQa(){
-    return fetch(url,{cache:"no-store"}).then(function(r){ return r.text(); }).then(function(t){
+    return fetch(url+"&_="+Date.now(),{cache:"no-store"}).then(function(r){ return r.text(); }).then(function(t){
       var start=t.indexOf("{"), end=t.lastIndexOf("}");
       if(start<0||end<start) throw new Error("bad response");
       var data=JSON.parse(t.slice(start,end+1));
@@ -921,7 +924,19 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
       return all;
     });
   }
-  loadQa().catch(function(){ empty(); pendingFailed=true; if(isAdmin()) renderPending(); });
+  function refreshQa(){
+    if(qaRefreshPromise) return qaRefreshPromise;
+    box.innerHTML='<p class="qa-empty">جارٍ تحميل الأسئلة…</p>';
+    if(pending&&isAdmin()) pending.innerHTML="<h4>الأسئلة بانتظار الإجابة</h4><p class=\"qa-empty\">جارٍ تحميل الأسئلة…</p>";
+    if(adminRefresh){ adminRefresh.disabled=true; adminRefresh.textContent="جارٍ التحديث…"; }
+    qaRefreshPromise=loadQa().catch(function(){ empty(); pendingFailed=true; if(isAdmin()) renderPending(); }).then(function(){
+      qaRefreshPromise=null;
+      if(adminRefresh){ adminRefresh.disabled=false; adminRefresh.textContent="تحديث الأسئلة"; }
+    });
+    return qaRefreshPromise;
+  }
+  if(adminRefresh) adminRefresh.addEventListener("click",function(){ refreshQa(); });
+  refreshQa();
   // متابعة سؤالي: بالرمز السري وحده تظهر للسائلة حالتها وإجابتها، منشورة كانت أم خاصة
   var trackForm=document.getElementById("qaTrackForm"),
       trackInput=document.getElementById("qaTrackInput"),
