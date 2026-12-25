@@ -84,10 +84,10 @@ html[data-theme="dark"] .announce-logo{filter:brightness(1.22) drop-shadow(0 3px
 .home-card p{margin:0;color:var(--muted);font-size:.98rem;line-height:1.85}
 .home-card .when{color:var(--gold);font-weight:700}
 .home-actions{margin-top:12px!important;display:flex;flex-wrap:wrap;gap:8px}
-.poster-zoom{flex:0 0 auto;width:118px;padding:0;border:2px solid var(--gold2);border-radius:14px;overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:var(--shadow);line-height:0}
+.poster-zoom{flex:0 0 auto;width:150px;max-width:42vw;padding:0;border:2px solid var(--gold2);border-radius:14px;overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:var(--shadow);line-height:0}
 .poster-zoom img{width:100%;height:auto;display:block}
 .poster-zoom:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
-@media(max-width:640px){.home-announce-grid{grid-template-columns:1fr}.poster-zoom{width:104px}}
+@media(max-width:640px){.home-announce-grid{grid-template-columns:1fr}.tawhid-card{flex-direction:column;align-items:center;text-align:center}.tawhid-card .poster-zoom{width:min(230px,72vw);max-width:72vw}.tawhid-card .home-actions{justify-content:center}}
 .grad-card{grid-column:1/-1;cursor:default}
 .grad-card img{flex:0 0 auto;width:150px;max-width:38vw;border-radius:14px;border:2px solid var(--gold2);box-shadow:var(--shadow)}
 .grad-details{margin-top:12px;border-top:1px dashed var(--gold2);padding-top:10px}
@@ -224,7 +224,7 @@ html:not([data-theme="dark"]) .supervision-logo-link{background:#000;border-radi
 .qa-status{display:inline-block;border-radius:999px;padding:2px 16px 5px;font-weight:700;background:linear-gradient(120deg,#8a6d1f,#c9a227);color:#2a0a1a}
 .qa-status.done{background:linear-gradient(120deg,#a4135c,#c2185b);color:#fff}
 .qa-published-title{text-align:center;margin:24px 0 0;font-size:1.35rem}
-.ask-token{border:2px dashed var(--gold2);border-radius:16px;padding:14px 16px;margin:0 auto 14px;max-width:600px;text-align:center;background:var(--alt)}
+.ask-token{display:block;position:relative;z-index:2;border:2px dashed var(--gold2);border-radius:16px;padding:14px 16px;margin:0 auto 14px;max-width:600px;text-align:center;background:var(--alt)}
 .ask-token p{margin:0;color:var(--muted);font-size:1rem;line-height:1.8}
 .ask-token-code{display:block;direction:ltr;font-family:monospace;font-size:1.7rem;font-weight:700;letter-spacing:3px;color:var(--pink);margin:4px 0}
 .ask-token .btn{padding:6px 24px 9px;font-size:1rem}
@@ -310,8 +310,8 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 <div class="home-announce" id="homeAnnounce" aria-label="إعلانات المركز">
   <h2>إعلانات المركز</h2>
   <div class="home-announce-grid">
-    <div class="home-card" data-card-acc="tawhid-lesson" title="اضغطي لعرض تفاصيل إعلان درس التوحيد">
-      <button type="button" class="poster-zoom" data-full="assets/tawhid-poster.jpg" data-caption="إعلان شرح كتاب التوحيد" aria-label="تكبير صورة إعلان شرح كتاب التوحيد" title="اضغطي لتكبير الصورة"><img src="assets/tawhid-poster.jpg" alt="إعلان شرح كتاب التوحيد للإمام محمد بن عبد الوهاب رحمه الله، تقديم الدكتورة رحاب حجازي، الثلاثاء من كل أسبوع" loading="lazy"></button>
+    <div class="home-card tawhid-card" data-card-acc="tawhid-lesson" title="اضغطي لعرض تفاصيل إعلان درس التوحيد">
+      <button type="button" class="poster-zoom" data-full="assets/tawhid-poster.jpg?v=54" data-caption="إعلان شرح كتاب التوحيد" aria-label="تكبير صورة إعلان شرح كتاب التوحيد" title="اضغطي لتكبير الصورة"><img src="assets/tawhid-poster.jpg?v=54" width="800" height="1133" alt="إعلان شرح كتاب التوحيد للإمام محمد بن عبد الوهاب رحمه الله، تقديم الدكتورة رحاب حجازي، الثلاثاء من كل أسبوع" loading="eager" decoding="async"></button>
       <span><h3>درس شرح كتاب التوحيد</h3><p><span class="when">كل ثلاثاء ٧ مساءً</span> بتوقيت السودان، أونلاين على قناة الإسلام والسنة.</p>
       <p class="home-actions"><button type="button" class="btn pink" data-open-acc="tawhid-lesson">إعلان درس التوحيد</button> <a class="btn ghost" href="https://t.me/rehabhjazy" target="_blank" rel="noopener noreferrer">قناة الإسلام والسنة</a></p></span>
     </div>
@@ -972,14 +972,14 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 
 <div class="modal-backdrop ask-modal" id="askModal" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="askModalTitle">
-    <h2 id="askModalTitle">اطرحي سؤالك</h2>
+    <h2 id="askModalTitle" tabindex="-1">اطرحي سؤالك</h2>
     <p class="ask-privacy">نحرص على خصوصيتك: وسيلة التواصل التي تتركينها لن تُستخدم لغير إرسال الإجابة إليك، ولا يُطلب اسمك.</p>
     <div class="ask-token">
       <p>رمز متابعة سؤالك السري — احتفظي به، فبه وحدك تستطيعين معرفة حالة سؤالك وإجابته من «متابعة سؤالي». وهو ممتلئ جاهزًا في النموذج أدناه، فلا تحذفيه.</p>
       <span class="ask-token-code" id="askTokenCode" dir="ltr">SLW-······</span>
       <button type="button" class="btn" id="askTokenCopy">نسخ الرمز</button>
     </div>
-    <iframe class="ask-frame" id="askFrame" title="نموذج طرح السؤال دون اسم" loading="lazy" data-src="https://docs.google.com/forms/d/e/1FAIpQLSfGnfFfdnYdmr630gZ_4lxC72rCU_FajB9SeLBJIUm8iLbU4g/viewform?embedded=true"></iframe>
+    <iframe class="ask-frame" id="askFrame" title="نموذج طرح السؤال دون اسم" loading="lazy" data-src="https://docs.google.com/forms/d/e/1FAIpQLSfGnfFfdnYdmr630gZ_4lxC72rCU_FajB9SeLBJIUm8iLbU4g/viewform"></iframe>
     <button type="button" class="btn pink qa-modal-close" id="askCloseBtn">إغلاق</button>
   </div>
 </div>
@@ -1005,8 +1005,10 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
     if(askTokenCode) askTokenCode.textContent=currentToken;
     if(askTokenCopy) askTokenCopy.textContent="نسخ الرمز";
     // النموذج يفتح ممتلئًا برمز المتابعة السري
-    askFrame.src=askFrame.getAttribute("data-src")+"&usp=pp_url&entry.2132815952="+encodeURIComponent(currentToken);
-    askModal.hidden=false; document.body.style.overflow="hidden"; askClose.focus(); }
+    askFrame.src=askFrame.getAttribute("data-src")+"?usp=pp_url&entry.2132815952="+encodeURIComponent(currentToken)+"&embedded=true";
+    askModal.hidden=false; document.body.style.overflow="hidden";
+    var askBox=askModal.querySelector(".modal"); if(askBox) askBox.scrollTop=0;
+    var askTitle=document.getElementById("askModalTitle"); if(askTitle) askTitle.focus({preventScroll:true}); }
   if(askTokenCopy) askTokenCopy.addEventListener("click",function(){
     function done(){ askTokenCopy.textContent="تم نسخ الرمز ✓"; }
     if(navigator.clipboard&&navigator.clipboard.writeText){
