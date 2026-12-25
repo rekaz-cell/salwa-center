@@ -76,7 +76,7 @@ html[data-theme="dark"] .announce-logo{filter:brightness(1.22) drop-shadow(0 3px
 .home-announce{max-width:920px;margin:26px auto 0;padding:0 22px}
 .home-announce h2{text-align:center;font-size:1.55rem;margin-bottom:12px}
 .home-announce-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.home-card{display:flex;gap:14px;align-items:flex-start;text-decoration:none;background:linear-gradient(135deg,var(--card),var(--alt));border:1.5px solid var(--gold2);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);transition:transform .18s,border-color .2s}
+.home-card{cursor:pointer;display:flex;gap:14px;align-items:flex-start;text-decoration:none;background:linear-gradient(135deg,var(--card),var(--alt));border:1.5px solid var(--gold2);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);transition:transform .18s,border-color .2s}
 .home-card:hover{transform:translateY(-2px)}
 .home-card .icon{flex:0 0 auto;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#a4135c,#8a0f4e);color:var(--goldsoft);border:2px solid var(--gold2)}
 .home-card .icon svg{width:27px;height:27px;fill:currentColor}
@@ -282,15 +282,15 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
   <div class="search-results" id="searchResults" hidden></div>
 </div></div>
 
-<div class="home-announce" aria-label="إعلانات المركز">
+<div class="home-announce" id="homeAnnounce" aria-label="إعلانات المركز">
   <h2>إعلانات المركز</h2>
   <div class="home-announce-grid">
-    <div class="home-card">
+    <div class="home-card" data-card-acc="tawhid-lesson" title="اضغطي لعرض تفاصيل إعلان درس التوحيد">
       <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5.2C10.6 3.9 8.7 3 6.2 3H4v15h2.2c2 0 3.7.7 5.8 2.1 2.1-1.4 3.8-2.1 5.8-2.1H20V3h-2.2c-2.5 0-4.4.9-5.8 2.2zm0 13.1c-1.7-1-3.4-1.5-5.8-1.5H6V5h.2c2.2 0 3.9.8 5.8 2.6 1.9-1.8 3.6-2.6 5.8-2.6h.2v11.8h-.2c-2.4 0-4.1.5-5.8 1.5z"/></svg></span>
       <span><h3>درس شرح كتاب التوحيد</h3><p><span class="when">كل ثلاثاء ٧ مساءً</span> بتوقيت السودان، أونلاين على قناة الإسلام والسنة.</p>
       <p class="home-actions"><button type="button" class="btn pink" data-open-acc="tawhid-lesson">إعلان درس التوحيد</button> <a class="btn ghost" href="https://t.me/rehabhjazy" target="_blank" rel="noopener noreferrer">قناة الإسلام والسنة</a></p></span>
     </div>
-    <div class="home-card">
+    <div class="home-card" data-card-acc="weekly" title="اضغطي لعرض تفاصيل إعلان اليوم العلمي">
       <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7zm12 8v10H5V10h14zM8.5 12a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zm0-1.8v1.2M5.2 13.7l1 .6M11.8 13.7l-1 .6M6.3 16.6l.9-.8M10.7 16.6l-.9-.8" fill-rule="evenodd"/></svg></span>
       <span><h3>اليوم العلمي</h3><p><span class="when">كل سبت من ٧ أو ٨ صباحًا إلى ١٢ ظهرًا</span> حضوريًا في المركز.</p>
       <p class="home-actions"><button type="button" class="btn pink" data-open-acc="weekly">إعلان اليوم العلمي</button></p></span>
@@ -654,9 +654,15 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
     item.classList.add("highlight");
     setTimeout(function(){item.classList.remove("highlight");},2600);
   }
-  // home announcement buttons -> open and highlight the programme detail
+  // home announcement cards/buttons -> scroll down, open and highlight the detail below
   document.querySelectorAll("[data-open-acc]").forEach(function(btn){
     btn.addEventListener("click",function(){ openAndGo(document.getElementById(btn.getAttribute("data-open-acc"))); });
+  });
+  document.querySelectorAll("[data-card-acc]").forEach(function(card){
+    card.addEventListener("click",function(e){
+      if(e.target.closest("a,button"))return; // channel link and buttons keep their own action
+      openAndGo(document.getElementById(card.getAttribute("data-card-acc")));
+    });
   });
   // announcement title -> Rekaz detail
   document.getElementById("announceBtn").addEventListener("click",function(){
@@ -843,7 +849,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 </script>
 
 <nav class="bottom-bar" aria-label="التنقل السفلي"><div class="bottom-bar-inner">
-  <a class="bottom-item" href="#top" aria-label="الرئيسية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 8h-3v9a1 1 0 0 1-1 1h-4v-6h-2v6H7a1 1 0 0 1-1-1v-9H3z"/></svg><span>الرئيسية</span></a>
+  <a class="bottom-item" href="#homeAnnounce" aria-label="الرئيسية — إعلانات المركز"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 8h-3v9a1 1 0 0 1-1 1h-4v-6h-2v6H7a1 1 0 0 1-1-1v-9H3z"/></svg><span>الرئيسية</span></a>
   <a class="bottom-item" href="#programs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>البرامج</span></a>
   <button type="button" class="bottom-item bottom-ask" id="askOpenBtn" aria-haspopup="dialog"><span class="ask-circle" aria-hidden="true">؟</span><span>اطرحي سؤالك</span></button>
   <button type="button" class="bottom-item" id="qaOpenBtn2" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-9l-5 4v-4H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm3 5v2h10V8zm0 4v2h7v-2z"/></svg><span>الأسئلة والإجابات</span></button>
