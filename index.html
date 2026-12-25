@@ -643,7 +643,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
     <p class="qa-note">التحكم فيما يظهر من الأسئلة والإجابات بيد المشرف العام، والأسئلة بلا إجابة لا تظهر للعامة أصلًا. وإن ترك صاحب السؤال وسيلة تواصل ظهر بجانب سؤاله زر «إرسال الإجابة لصاحب السؤال» لإرسالها إليه.</p>
     <button type="button" class="btn pink" id="qaRefreshBtn">تحديث الأسئلة</button>
     <div class="qa-pending" id="qaPending" aria-live="polite"><h4>الأسئلة بانتظار الإجابة</h4><p class="qa-empty">جارٍ تحميل الأسئلة…</p></div>
-    <div class="qa-pending" id="qaPublished" aria-live="polite"><h4>الأسئلة المنشورة</h4><p class="qa-empty">جارٍ تحميل الأسئلة…</p></div>
+    <div class="qa-pending" id="qaPublished" aria-live="polite"><h4>الأسئلة المُجابة</h4><p class="qa-empty">جارٍ تحميل الأسئلة…</p></div>
     <a class="btn admin" href="https://docs.google.com/forms/d/e/1FAIpQLSfv9ICkiTpcgHXsNDS53f6TKFzS9BCv7z33M7mSsee59vDCNQ/viewform" target="_blank" rel="noopener">🔑 فتح نموذج إجابة المشرف</a>
     <p class="qa-note">خاص بالمشرف العام للرد على الأسئلة.</p>
   </div>
@@ -803,9 +803,21 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
   var waitingItems=null, publishedItems=null, pendingFailed=false;
   var adminRefresh=document.getElementById("qaRefreshBtn");
   var qaRefreshPromise=null;
+  var adminAutoRefreshTimer=null;
   function isAdmin(){ try{ return sessionStorage.getItem("salwa-admin-auth")==="1"; }catch(e){ return false; } }
-  function openAdmin(){ if(!adminModal||!isAdmin()) return; adminModal.hidden=false; document.body.style.overflow="hidden"; if(adminClose) adminClose.focus(); refreshQa(); }
-  function closeAdmin(){ if(!adminModal) return; adminModal.hidden=true; if(qaModal&&qaModal.hidden) document.body.style.overflow=""; if(adminOpen) adminOpen.focus(); }
+  function startAdminAutoRefresh(){
+    stopAdminAutoRefresh();
+    adminAutoRefreshTimer=setInterval(function(){
+      if(!adminModal||adminModal.hidden||!isAdmin()){ stopAdminAutoRefresh(); return; }
+      if(document.hidden) return;
+      refreshQa(true);
+    },20000);
+  }
+  function stopAdminAutoRefresh(){
+    if(adminAutoRefreshTimer){ clearInterval(adminAutoRefreshTimer); adminAutoRefreshTimer=null; }
+  }
+  function openAdmin(){ if(!adminModal||!isAdmin()) return; adminModal.hidden=false; document.body.style.overflow="hidden"; if(adminClose) adminClose.focus(); refreshQa(); startAdminAutoRefresh(); }
+  function closeAdmin(){ stopAdminAutoRefresh(); if(!adminModal) return; adminModal.hidden=true; if(qaModal&&qaModal.hidden) document.body.style.overflow=""; if(adminOpen) adminOpen.focus(); }
   function openLogin(){ if(!loginModal) return; if(loginError) loginError.hidden=true; loginModal.hidden=false; document.body.style.overflow="hidden"; if(loginEmail) loginEmail.focus(); }
   function closeLogin(){ if(!loginModal) return; loginModal.hidden=true; if(loginPassword) loginPassword.value=""; if(qaModal&&qaModal.hidden) document.body.style.overflow=""; if(adminOpen) adminOpen.focus(); }
   if(adminOpen) adminOpen.addEventListener("click",function(){ if(isAdmin()) openAdmin(); else openLogin(); });
@@ -869,10 +881,10 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
   }
   function renderPublished(){
     if(!published||!isAdmin()) return;
-    if(pendingFailed){ published.innerHTML="<h4>الأسئلة المنشورة</h4><p class=\"qa-empty\">تعذّر تحميل الأسئلة</p>"; return; }
+    if(pendingFailed){ published.innerHTML="<h4>الأسئلة المُجابة</h4><p class=\"qa-empty\">تعذّر تحميل الأسئلة</p>"; return; }
     var list=publishedItems||[];
-    published.innerHTML="<h4>الأسئلة المنشورة</h4>";
-    if(!list.length){ var n=document.createElement("p"); n.className="qa-empty"; n.textContent="لا أسئلة منشورة"; published.appendChild(n); }
+    published.innerHTML="<h4>الأسئلة المُجابة</h4>";
+    if(!list.length){ var n=document.createElement("p"); n.className="qa-empty"; n.textContent="لا أسئلة مُجابة"; published.appendChild(n); }
     list.forEach(function(it){
       var div=document.createElement("div"); div.className="qa-pending-item";
       var qp=document.createElement("p"); qp.textContent="السؤال: "+it.q+"\nالإجابة: "+it.a;
@@ -932,7 +944,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
         if(label.indexOf("العرض العام")>=0||label.indexOf("موافقة")>=0) consentIdx=i;
         if(label.indexOf("رمز")>=0) tokenIdx=i;
       });
-      var items=[], waiting=[], all=[];
+      var items=[], waiting=[], answered=[], all=[];
       rows.forEach(function(row){
         var cells=row.c||[];
         var q=cellText(cells[qIdx]), a=cellText(cells[aIdx]), show=cellText(cells[showIdx]),
@@ -945,13 +957,14 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
         all.push({q:q,a:answer,token:token}); // المتابعة بالرمز تعرض الإجابة حتى لو مخفية عن العامة
         if(deletedQuestions[q]) return; // حُذف من العامة للتو: لا يظهر للعامة ولا في قوائم المشرف
         if(!answer){ if(!(a==="__إخفاء__"&&show==="لا")) waiting.push({q:q,contact:contact}); return; } // بلا إجابة: لا تظهر للعامة، في قائمة المشرف فقط
+        answered.push({q:q,a:answer}); // قائمة المشرف: كل سؤال مُجاب، منشورًا كان أم مخفيًا عن العامة
         if(show!=="نعم") return; // النشر العام بموافقة المشرفة: لا يظهر إلا ما اختارت إظهاره
         if(consent==="لا") return; // وبموافقة صاحب السؤال على العرض العام
         items.push({q:q,a:a});
       });
       allItems=all;
       waitingItems=waiting;
-      publishedItems=items;
+      publishedItems=answered;
       pendingFailed=false;
       if(isAdmin()){ renderPending(); renderPublished(); }
       if(!items.length){ empty(); }
@@ -967,12 +980,14 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
       return all;
     });
   }
-  function refreshQa(){
+  function refreshQa(silent){
     if(qaRefreshPromise) return qaRefreshPromise;
-    box.innerHTML='<p class="qa-empty">جارٍ تحميل الأسئلة…</p>';
-    if(pending&&isAdmin()) pending.innerHTML="<h4>الأسئلة بانتظار الإجابة</h4><p class=\"qa-empty\">جارٍ تحميل الأسئلة…</p>";
-    if(published&&isAdmin()) published.innerHTML="<h4>الأسئلة المنشورة</h4><p class=\"qa-empty\">جارٍ تحميل الأسئلة…</p>";
-    if(adminRefresh){ adminRefresh.disabled=true; adminRefresh.textContent="جارٍ التحديث…"; }
+    if(!silent){
+      box.innerHTML='<p class="qa-empty">جارٍ تحميل الأسئلة…</p>';
+      if(pending&&isAdmin()) pending.innerHTML="<h4>الأسئلة بانتظار الإجابة</h4><p class=\"qa-empty\">جارٍ تحميل الأسئلة…</p>";
+      if(published&&isAdmin()) published.innerHTML="<h4>الأسئلة المُجابة</h4><p class=\"qa-empty\">جارٍ تحميل الأسئلة…</p>";
+      if(adminRefresh){ adminRefresh.disabled=true; adminRefresh.textContent="جارٍ التحديث…"; }
+    }
     qaRefreshPromise=loadQa().catch(function(){ empty(); pendingFailed=true; if(isAdmin()){ renderPending(); renderPublished(); } }).then(function(){
       qaRefreshPromise=null;
       if(adminRefresh){ adminRefresh.disabled=false; adminRefresh.textContent="تحديث الأسئلة"; }
