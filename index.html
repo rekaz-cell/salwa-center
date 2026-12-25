@@ -638,7 +638,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
       <li><b>٣</b> اكتب الإجابة واختر الإظهار وأرسل</li>
       <li><b>٤</b> إن اخترت «نعم» تظهر في الموقع خلال دقائق، وإن اخترت «لا» تبقى مخفية</li>
       <li><b>٥</b> لإخفاء سؤال وإجابة ظاهرة: أعد إرسال الإجابة نفسها مع اختيار «لا»</li>
-      <li><b>٦</b> لحذف سؤال وإجابته نهائيًا: اضغط «حذف» الأحمر بجانبه وأكّد، وسيُحذف تلقائيًا</li>
+      <li><b>٦</b> لحذف سؤال وإجابته من العامة فقط: اضغط «حذف من العامة» الأحمر بجانبه وأكّد، وسيختفي عن العامة ويبقى صاحب السؤال يرى إجابته برمزه</li>
     </ol>
     <p class="qa-note">التحكم فيما يظهر من الأسئلة والإجابات بيد المشرف العام، والأسئلة بلا إجابة لا تظهر للعامة أصلًا. وإن ترك صاحب السؤال وسيلة تواصل ظهر بجانب سؤاله زر «إرسال الإجابة لصاحب السؤال» لإرسالها إليه.</p>
     <button type="button" class="btn pink" id="qaRefreshBtn">تحديث الأسئلة</button>
@@ -848,22 +848,22 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
   function cellText(c){ return (c && c.v!=null) ? String(c.v).trim() : ""; }
   function empty(){ box.innerHTML='<p class="qa-empty">لا إجابات منشورة بعد</p>'; }
   var deletedQuestions={};
-  function deleteButton(q){
-    var del=document.createElement("button"); del.type="button"; del.className="btn qa-delete-btn"; del.textContent="حذف";
+  function deleteButton(q,a){
+    var del=document.createElement("button"); del.type="button"; del.className="btn qa-delete-btn"; del.textContent="حذف من العامة";
     del.addEventListener("click",function(){
-      if(!window.confirm("حذف هذا السؤال وإجابته نهائيًا؟")) return;
+      if(!window.confirm("حذف هذا السؤال وإجابته من العامة فقط؟ سيبقى صاحب السؤال قادرًا على رؤية إجابته برمزه.")) return;
       var item=del.closest?del.closest(".qa-pending-item"):null;
       deletedQuestions[q]=true;
-      var status=document.createElement("p"); status.className="qa-empty"; status.textContent="جارٍ حذف السؤال…";
+      var status=document.createElement("p"); status.className="qa-empty"; status.textContent="جارٍ الحذف من العامة…";
       if(item&&item.parentNode){ item.parentNode.insertBefore(status,item); item.style.display="none"; }
       del.disabled=true;
       var fd=new FormData();
       fd.append("entry.694350954",q);
-      fd.append("entry.1774482722","__حذف__");
-      fd.append("entry.807947350","حذف");
+      fd.append("entry.1774482722",a?a:"__إخفاء__");
+      fd.append("entry.807947350","لا");
       fetch("https://docs.google.com/forms/d/e/1FAIpQLSfv9ICkiTpcgHXsNDS53f6TKFzS9BCv7z33M7mSsee59vDCNQ/formResponse",{method:"POST",mode:"no-cors",body:fd})
-      .then(function(){ status.textContent="حُذف"; if(item&&item.parentNode) item.parentNode.removeChild(item); })
-      .catch(function(){ delete deletedQuestions[q]; status.textContent="تعذّر الحذف، حاول مرة أخرى"; if(item) item.style.display=""; del.disabled=false; });
+      .then(function(){ status.textContent="حُذف من العامة، ويبقى لصاحب السؤال برمزه"; if(item&&item.parentNode) item.parentNode.removeChild(item); })
+      .catch(function(){ delete deletedQuestions[q]; status.textContent="تعذّر الحذف من العامة، حاول مرة أخرى"; if(item) item.style.display=""; del.disabled=false; });
     });
     return del;
   }
@@ -877,7 +877,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
       var div=document.createElement("div"); div.className="qa-pending-item";
       var qp=document.createElement("p"); qp.textContent="السؤال: "+it.q+"\nالإجابة: "+it.a;
       var actions=document.createElement("div"); actions.className="qa-pending-actions";
-      actions.appendChild(deleteButton(it.q));
+      actions.appendChild(deleteButton(it.q,it.a));
       div.appendChild(qp); div.appendChild(actions); published.appendChild(div);
     });
   }
@@ -897,7 +897,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
       var btn=document.createElement("a"); btn.className="btn pink"; btn.textContent="أجيبي";
       btn.href="https://docs.google.com/forms/d/e/1FAIpQLSfv9ICkiTpcgHXsNDS53f6TKFzS9BCv7z33M7mSsee59vDCNQ/viewform?usp=pp_url&entry.694350954="+encodeURIComponent(q); btn.target="_blank"; btn.rel="noopener";
       actions.appendChild(btn);
-      actions.appendChild(deleteButton(q));
+      actions.appendChild(deleteButton(q,""));
       if(it.contact){
         var msg="السلام عليكم ورحمة الله وبركاته،\nبخصوص سؤالك: "+q+"\nالإجابة: ";
         var send=document.createElement("a"); send.className="btn"; send.textContent="إرسال الإجابة لصاحب السؤال";
@@ -940,9 +940,11 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
             token=normalizeToken(cellText(cells[tokenIdx]));
         if(q==="السؤال" && a==="الإجابة") return; // header row
         if(!q) return;
-        if(a==="__حذف__"||show==="حذف"||deletedQuestions[q]) return;
-        all.push({q:q,a:a,token:token});
-        if(!a){ waiting.push({q:q,contact:contact}); return; } // بلا إجابة: لا تظهر للعامة، في قائمة المشرف فقط
+        if(a==="__حذف__"||show==="حذف") return; // حذف قديم نهائي
+        var answer=(a==="__إخفاء__")?"":a;
+        all.push({q:q,a:answer,token:token}); // المتابعة بالرمز تعرض الإجابة حتى لو مخفية عن العامة
+        if(deletedQuestions[q]) return; // حُذف من العامة للتو: لا يظهر للعامة ولا في قوائم المشرف
+        if(!answer){ if(!(a==="__إخفاء__"&&show==="لا")) waiting.push({q:q,contact:contact}); return; } // بلا إجابة: لا تظهر للعامة، في قائمة المشرف فقط
         if(show!=="نعم") return; // النشر العام بموافقة المشرفة: لا يظهر إلا ما اختارت إظهاره
         if(consent==="لا") return; // وبموافقة صاحب السؤال على العرض العام
         items.push({q:q,a:a});
