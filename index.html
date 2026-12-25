@@ -85,6 +85,13 @@ html[data-theme="dark"] .announce-logo{filter:brightness(1.22) drop-shadow(0 3px
 .home-card .when{color:var(--gold);font-weight:700}
 .home-actions{margin-top:12px!important;display:flex;flex-wrap:wrap;gap:8px}
 @media(max-width:640px){.home-announce-grid{grid-template-columns:1fr}}
+.grad-card{grid-column:1/-1;cursor:default}
+.grad-card img{flex:0 0 auto;width:150px;max-width:38vw;border-radius:14px;border:2px solid var(--gold2);box-shadow:var(--shadow)}
+.grad-details{margin-top:12px;border-top:1px dashed var(--gold2);padding-top:10px}
+.grad-details p{margin:0 0 8px;color:var(--text)}
+.grad-details ul{margin:4px 0 10px;padding-inline-start:22px;color:var(--text);line-height:1.95}
+.grad-warn{font-weight:700;color:var(--pink)!important}
+@media(max-width:640px){.grad-card{flex-direction:column;align-items:center;text-align:center}.grad-card img{width:210px;max-width:70vw}.grad-card .home-actions{justify-content:center}.grad-details{text-align:right}}
 
 /* centre photo slideshow */
 .center-slides{max-width:920px;margin:26px auto 0;padding:0 22px}
@@ -295,6 +302,26 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
       <span><h3>اليوم العلمي</h3><p><span class="when">كل سبت من ٧ أو ٨ صباحًا إلى ١٢ ظهرًا</span> حضوريًا في المركز.</p>
       <p class="home-actions"><button type="button" class="btn pink" data-open-acc="weekly">إعلان اليوم العلمي</button></p></span>
     </div>
+    <div class="home-card grad-card">
+      <img src="assets/rekaz-graduation.jpg" alt="إعلان تخريج الدفعة الثانية من طالبات برنامج رِكاز" loading="lazy">
+      <span><h3>تخريج الدفعة الثانية من طالبات برنامج رِكاز – السبت القادم</h3>
+      <p><span class="when">السبت القادم إن شاء الله</span>، من الساعة ٩ إلى ١١:٣٠ صباحًا، والدعوة عامة للنساء.</p>
+      <p class="home-actions"><button type="button" class="btn pink" id="gradDetailsBtn" aria-expanded="false" aria-controls="gradDetails">تفاصيل الإعلان</button></p>
+      <div class="grad-details" id="gradDetails" hidden>
+        <p>السبت القادم –إن شاء الله– تخريج طالبات برنامج رِكاز لتأهيل طالبة العلم، والدعوة عامة للنساء.</p>
+        <p><b>المكان:</b> صالة إنفينيتي في أم درمان: الملازمين، قريب لداخلية علي عبد الفتاح، بشارع مجلس المهن الطبية.</p>
+        <p><b>الوقت:</b> من الساعة التاسعة وحتى الساعة الحادية عشرة والنصف صباحًا.</p>
+        <p>ونكون قد أكملنا عامًا دراسيًا لعودة برامج المركز بعد الحرب. البرامج التي كانت خلال هذا العام:</p>
+        <ul>
+          <li>برنامج نقاء للأطفال.</li>
+          <li>برنامج نقاء لطالبات الثانوية.</li>
+          <li>تخريج طالبات الحلقة العليا وقد حفظن القرآن كاملًا.</li>
+          <li>حلقات تحفيظ القرآن والتي ستختمه بعد أربعة أشهر للحلقة الثانية، وعشرة أشهر للحلقة الثالثة.</li>
+        </ul>
+        <p class="grad-warn">تنبيه: يمنع الدخول بالجوال، ويمنع اصطحاب الأطفال.</p>
+        <p class="home-actions"><button type="button" class="btn pink" data-open-acc="visit-location">📍 الموقع والوصول</button></p>
+      </div></span>
+    </div>
   </div>
 </div>
 
@@ -489,7 +516,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 <section id="visit" class="alt"><div class="wrap">
   <h2>الموقع والوصول</h2>
   <div class="accordion">
-    <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-visit-1"><span class="acc-title">📍 عنوان المركز وكيفية الوصول</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-visit-1"><div class="acc-panel-inner"><div class="acc-detail">
+    <div class="acc-item" id="visit-location"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-visit-1"><span class="acc-title">📍 عنوان المركز وكيفية الوصول</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-visit-1"><div class="acc-panel-inner"><div class="acc-detail">
       <p><b>الموقع: حي النهضة – ود البخيت (محطة النهضة).</b></p>
       <p>يقع المركز في محطة النهضة، المدخل من الشارع الواقع بين بقالة جبل الرحمة وبقالة المصطفى. وبمجرد السير في هذا الشارع مسافة قصيرة، ستجدين المركز أمامك.</p>
       <p>كيفية الوصول إلى المركز: يمكنكِ استقلال مواصلات الجرافة، والنزول عند محطة النهضة، ثم الدخول إلى الشارع الواقع بين البقالتين. والمركز معروف في المنطقة، ويمكنكِ الاستدلال عليه بسؤال المارة.</p>
@@ -663,6 +690,14 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
       if(e.target.closest("a,button"))return; // channel link and buttons keep their own action
       openAndGo(document.getElementById(card.getAttribute("data-card-acc")));
     });
+  });
+  // graduation announcement details toggle
+  var gradBtn=document.getElementById("gradDetailsBtn"),gradDetails=document.getElementById("gradDetails");
+  if(gradBtn&&gradDetails)gradBtn.addEventListener("click",function(){
+    var open=gradDetails.hidden;
+    gradDetails.hidden=!open;
+    gradBtn.setAttribute("aria-expanded",open?"true":"false");
+    gradBtn.textContent=open?"إخفاء التفاصيل":"تفاصيل الإعلان";
   });
   // announcement title -> Rekaz detail
   document.getElementById("announceBtn").addEventListener("click",function(){
