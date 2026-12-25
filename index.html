@@ -245,6 +245,12 @@ html:not([data-theme="dark"]) .supervision-logo-link{background:#000;border-radi
 .qa-login-error{margin:0;color:#c0392b;font-weight:700;text-align:center}
 .qa-login-error[hidden]{display:none}
 .qa-admin-logout{display:block;margin:14px auto 0}
+.qa-forgot-link{display:block;margin:10px auto 0;background:none;border:none;color:var(--muted);font-family:inherit;font-size:.95rem;cursor:pointer;text-decoration:underline;text-underline-offset:3px;opacity:.85;padding:4px 8px}
+.qa-change-details{margin:20px auto 0;text-align:center}
+.qa-change-details summary{display:inline-block;color:var(--muted);font-size:.95rem;cursor:pointer;opacity:.8;padding:4px 8px;list-style:none}
+.qa-change-details summary::-webkit-details-marker{display:none}
+.qa-change-details summary:hover,.qa-forgot-link:hover{opacity:1}
+.qa-change-details .qa-note{max-width:420px;margin-inline:auto}
 .qa-track{border:2px solid var(--gold2);border-radius:16px;padding:18px;margin-top:16px;background:var(--alt);text-align:right}
 .qa-track h3{margin:0 0 6px;text-align:center;font-size:1.35rem}
 .qa-track p{color:var(--muted);margin:0 0 12px;line-height:1.8;text-align:center}
@@ -669,7 +675,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
       <p class="qa-login-error" id="qaLoginError" role="alert" hidden>الإيميل أو الرقم السري غير صحيح، حاول مرة أخرى.</p>
       <button type="submit" class="btn pink" id="qaLoginSubmit">دخول</button>
     </form>
-    <button type="button" class="btn" id="qaForgotBtn" aria-expanded="false" aria-controls="qaForgotBox">نسيت الرقم السري؟</button>
+    <button type="button" class="qa-forgot-link" id="qaForgotBtn" aria-expanded="false" aria-controls="qaForgotBox">نسيت الرقم السري؟</button>
     <div id="qaForgotBox" hidden>
       <p class="qa-note">الاسترجاع بالرجوع إلى إيميل ركاز نفسه: اضغطي «أرسل رمز الاسترجاع» فيصل رمز من ستة أرقام إلى إيميل ركاز خلال دقائق، ثم أدخليه هنا مع رقم سري جديد. الرمز صالح ١٥ دقيقة، ومن يملك إيميل ركاز وحده يستطيع إتمام الاسترجاع.</p>
       <form class="qa-password-form" id="qaForgotForm" autocomplete="off">
@@ -709,8 +715,9 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
     <div class="qa-pending" id="qaPublished" aria-live="polite"><h4>الأسئلة المُجابة</h4><p class="qa-empty">جارٍ تحميل الأسئلة…</p></div>
     <p class="qa-note">خاص بالمشرف العام للرد على الأسئلة مباشرة من هنا.</p>
   </div>
-    <div class="qa-admin">
-    <h3>تغيير الرقم السري</h3>
+    <button type="button" class="btn qa-admin-logout" id="qaAdminLogoutBtn">تسجيل الخروج</button>
+    <details class="qa-change-details" id="qaChangeDetails">
+    <summary>تغيير الرقم السري</summary>
     <p class="qa-note">غيّري الرقم السري من هنا، فيسري الجديد على كل الأجهزة خلال دقيقة تقريبًا بعد المزامنة، وتدخل به المشرفات من نفس إيميل ركاز. جلستك الحالية تبقى مفتوحة.</p>
     <form class="qa-password-form" id="qaChangePasswordForm" autocomplete="off">
       <label for="qaChangeEmail">الإيميل</label>
@@ -724,8 +731,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
       <p class="qa-password-status" id="qaChangeStatus" aria-live="polite"></p>
       <button type="submit" class="btn pink" id="qaChangeSubmit">تغيير الرقم السري</button>
     </form>
-    </div>
-    <button type="button" class="btn qa-admin-logout" id="qaAdminLogoutBtn">تسجيل الخروج</button>
+    </details>
     <button type="button" class="btn pink qa-modal-close" id="qaAdminCloseBtn">إغلاق</button>
   </div>
 </div>
