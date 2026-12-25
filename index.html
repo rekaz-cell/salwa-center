@@ -195,12 +195,23 @@ html:not([data-theme="dark"]) .supervision-logo-link{background:#000;border-radi
 .qa-empty{color:var(--muted)}
 .qa-pending{text-align:right;display:grid;gap:12px;margin:14px auto;max-width:720px}
 .qa-pending h4{margin:0;font-size:1.2rem;color:var(--gold2);text-align:center}
-.qa-pending-item{display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
+.qa-pending-item{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
 .qa-pending-item p{margin:0;line-height:1.8;white-space:pre-wrap;flex:1}
 .qa-pending-item .btn{flex-shrink:0;padding:8px 26px 11px}
 .qa-pending-actions{display:flex;flex-direction:column;gap:8px;flex-shrink:0}
 .qa-pending-actions .btn{padding:8px 22px 11px;font-size:1rem}
 .qa-delete-btn{background:#b91c1c!important;color:#fff!important;border-color:#7f1d1d!important}
+.qa-answer-form{flex:1 1 100%;display:grid;gap:10px;text-align:right;border-top:1px dashed var(--gold2);padding-top:12px}
+.qa-answer-form[hidden]{display:none}
+.qa-answer-form label{font-family:"Amiri",serif;font-weight:700;color:var(--pink)}
+.qa-answer-form textarea{width:100%;box-sizing:border-box;min-height:110px;padding:12px 16px;border:1.5px solid var(--gold2);border-radius:12px;background:var(--card);color:var(--ink);font-family:inherit;font-size:1.05rem;line-height:1.9;resize:vertical}
+.qa-answer-form textarea:focus{outline:2px solid var(--pink);outline-offset:1px}
+.qa-answer-show{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.qa-answer-show label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--ink)}
+.qa-answer-show input{width:20px;height:20px;accent-color:#a4135c;cursor:pointer}
+.qa-answer-status{margin:0!important;flex:none!important;color:var(--muted);text-align:center}
+.qa-answer-status.error{color:#c0392b;font-weight:700}
+.qa-sent{flex:1 1 100%!important;color:var(--gold);font-weight:700;text-align:center}
 .qa-modal .modal{max-width:760px;text-align:right}
 .qa-modal h2{text-align:center}
 .qa-modal .qa-list{margin-top:18px}
@@ -634,18 +645,17 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
     <h3>للمشرف العام: الرد على الأسئلة</h3>
     <ol class="qa-steps">
       <li><b>١</b> اضغط «أجيبي» بجانب السؤال</li>
-      <li><b>٢</b> سيظهر السؤال جاهزًا في النموذج</li>
-      <li><b>٣</b> اكتب الإجابة واختر الإظهار وأرسل</li>
-      <li><b>٤</b> إن اخترت «نعم» تظهر في الموقع خلال دقائق، وإن اخترت «لا» تبقى مخفية</li>
-      <li><b>٥</b> لإخفاء سؤال وإجابة ظاهرة: أعد إرسال الإجابة نفسها مع اختيار «لا»</li>
+      <li><b>٢</b> سيفتح مربع كتابة الإجابة أسفل السؤال هنا في الموقع</li>
+      <li><b>٣</b> اكتب الإجابة واختر الإظهار ثم اضغط «إرسال الإجابة»</li>
+      <li><b>٤</b> إن اخترت «نعم» تظهر في الموقع خلال دقائق، وإن اخترت «لا» تبقى مخفية عن العامة ويراها صاحب السؤال برمزه</li>
+      <li><b>٥</b> لإخفاء سؤال وإجابة ظاهرة: اضغط «حذف من العامة» بجانبه</li>
       <li><b>٦</b> لحذف سؤال وإجابته من العامة فقط: اضغط «حذف من العامة» الأحمر بجانبه وأكّد، وسيختفي عن العامة ويبقى صاحب السؤال يرى إجابته برمزه</li>
     </ol>
     <p class="qa-note">التحكم فيما يظهر من الأسئلة والإجابات بيد المشرف العام، والأسئلة بلا إجابة لا تظهر للعامة أصلًا. وإن ترك صاحب السؤال وسيلة تواصل ظهر بجانب سؤاله زر «إرسال الإجابة لصاحب السؤال» لإرسالها إليه.</p>
     <button type="button" class="btn pink" id="qaRefreshBtn">تحديث الأسئلة</button>
     <div class="qa-pending" id="qaPending" aria-live="polite"><h4>الأسئلة بانتظار الإجابة</h4><p class="qa-empty">جارٍ تحميل الأسئلة…</p></div>
     <div class="qa-pending" id="qaPublished" aria-live="polite"><h4>الأسئلة المُجابة</h4><p class="qa-empty">جارٍ تحميل الأسئلة…</p></div>
-    <a class="btn admin" href="https://docs.google.com/forms/d/e/1FAIpQLSfv9ICkiTpcgHXsNDS53f6TKFzS9BCv7z33M7mSsee59vDCNQ/viewform" target="_blank" rel="noopener">🔑 فتح نموذج إجابة المشرف</a>
-    <p class="qa-note">خاص بالمشرف العام للرد على الأسئلة.</p>
+    <p class="qa-note">خاص بالمشرف العام للرد على الأسئلة مباشرة من هنا.</p>
   </div>
     <button type="button" class="btn qa-admin-logout" id="qaAdminLogoutBtn">تسجيل الخروج</button>
     <button type="button" class="btn pink qa-modal-close" id="qaAdminCloseBtn">إغلاق</button>
@@ -810,6 +820,8 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
     adminAutoRefreshTimer=setInterval(function(){
       if(!adminModal||adminModal.hidden||!isAdmin()){ stopAdminAutoRefresh(); return; }
       if(document.hidden) return;
+      // لا تحديث أثناء كتابة إجابة حتى لا يفقد المشرف موضع الكتابة
+      if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest(".qa-answer-form")) return;
       refreshQa(true);
     },20000);
   }
@@ -860,6 +872,8 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
   function cellText(c){ return (c && c.v!=null) ? String(c.v).trim() : ""; }
   function empty(){ box.innerHTML='<p class="qa-empty">لا إجابات منشورة بعد</p>'; }
   var deletedQuestions={};
+  var locallyAnswered={}; // أُجيب للتو من الموقع: يبقى في «المُجابة» حتى تصل المزامنة
+  var answerDrafts={}; // مسودة إجابة قيد الكتابة، تُستعاد بعد أي تحديث للقائمة
   function deleteButton(q,a){
     var del=document.createElement("button"); del.type="button"; del.className="btn qa-delete-btn"; del.textContent="حذف من العامة";
     del.addEventListener("click",function(){
@@ -890,7 +904,9 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
       var qp=document.createElement("p"); qp.textContent="السؤال: "+it.q+"\nالإجابة: "+it.a;
       var actions=document.createElement("div"); actions.className="qa-pending-actions";
       actions.appendChild(deleteButton(it.q,it.a));
-      div.appendChild(qp); div.appendChild(actions); published.appendChild(div);
+      div.appendChild(qp); div.appendChild(actions);
+      if(it.justSent){ var sent=document.createElement("p"); sent.className="qa-sent"; sent.textContent="✅ أُرسلت الإجابة"; div.appendChild(sent); }
+      published.appendChild(div);
     });
   }
   function renderPending(){
@@ -906,8 +922,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
       var div=document.createElement("div"); div.className="qa-pending-item";
       var qp=document.createElement("p"); qp.textContent=q;
       var actions=document.createElement("div"); actions.className="qa-pending-actions";
-      var btn=document.createElement("a"); btn.className="btn pink"; btn.textContent="أجيبي";
-      btn.href="https://docs.google.com/forms/d/e/1FAIpQLSfv9ICkiTpcgHXsNDS53f6TKFzS9BCv7z33M7mSsee59vDCNQ/viewform?usp=pp_url&entry.694350954="+encodeURIComponent(q); btn.target="_blank"; btn.rel="noopener";
+      var btn=document.createElement("button"); btn.type="button"; btn.className="btn pink"; btn.textContent="أجيبي";
       actions.appendChild(btn);
       actions.appendChild(deleteButton(q,""));
       if(it.contact){
@@ -921,7 +936,66 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
         }
         if(send.href){ send.target="_blank"; send.rel="noopener"; actions.appendChild(send); }
       }
-      div.appendChild(qp); div.appendChild(actions); pending.appendChild(div);
+      // مربع إجابة داخل الموقع أسفل السؤال، دون فتح نموذج قوقل
+      var form=document.createElement("div"); form.className="qa-answer-form"; form.hidden=true;
+      var draft=answerDrafts[q]||{text:"",show:"نعم",open:false};
+      var answerLabel=document.createElement("label"); answerLabel.textContent="الإجابة";
+      var textarea=document.createElement("textarea"); textarea.placeholder="اكتب الإجابة هنا…"; textarea.value=draft.text||"";
+      answerLabel.appendChild(textarea);
+      var showRow=document.createElement("div"); showRow.className="qa-answer-show";
+      var showTitle=document.createElement("span"); showTitle.textContent="إظهار الإجابة في الموقع؟"; showRow.appendChild(showTitle);
+      var radios={};
+      var radioName="qa-show-"+Math.random().toString(36).slice(2);
+      ["نعم","لا"].forEach(function(choice){
+        var lab=document.createElement("label");
+        var radio=document.createElement("input"); radio.type="radio"; radio.name=radioName; radio.value=choice;
+        radio.checked=(draft.show||"نعم")===choice;
+        radios[choice]=radio;
+        lab.appendChild(radio); lab.appendChild(document.createTextNode(choice));
+        showRow.appendChild(lab);
+      });
+      var sendBtn=document.createElement("button"); sendBtn.type="button"; sendBtn.className="btn pink"; sendBtn.textContent="إرسال الإجابة";
+      var status=document.createElement("p"); status.className="qa-answer-status"; status.setAttribute("aria-live","polite");
+      form.appendChild(answerLabel); form.appendChild(showRow); form.appendChild(sendBtn); form.appendChild(status);
+      function saveDraft(){
+        answerDrafts[q]={text:textarea.value,show:radios["لا"].checked?"لا":"نعم",open:!form.hidden};
+      }
+      textarea.addEventListener("input",saveDraft);
+      radios["نعم"].addEventListener("change",saveDraft);
+      radios["لا"].addEventListener("change",saveDraft);
+      btn.addEventListener("click",function(){
+        form.hidden=!form.hidden;
+        btn.textContent=form.hidden?"أجيبي":"إغلاق الإجابة";
+        saveDraft();
+        if(!form.hidden) textarea.focus();
+      });
+      if(draft.open){ form.hidden=false; btn.textContent="إغلاق الإجابة"; }
+      sendBtn.addEventListener("click",function(){
+        var answer=textarea.value.trim();
+        var show=radios["لا"].checked?"لا":"نعم";
+        if(!answer){ status.className="qa-answer-status error"; status.textContent="اكتب الإجابة أولًا."; textarea.focus(); return; }
+        sendBtn.disabled=true; textarea.disabled=true; radios["نعم"].disabled=true; radios["لا"].disabled=true;
+        status.className="qa-answer-status"; status.textContent="جارٍ إرسال الإجابة…";
+        var fd=new FormData();
+        fd.append("entry.694350954",q);
+        fd.append("entry.1774482722",answer);
+        fd.append("entry.807947350",show);
+        fetch("https://docs.google.com/forms/d/e/1FAIpQLSfv9ICkiTpcgHXsNDS53f6TKFzS9BCv7z33M7mSsee59vDCNQ/formResponse",{method:"POST",mode:"no-cors",body:fd})
+        .then(function(){
+          // ينتقل فورًا محليًا من الانتظار إلى المُجابة
+          locallyAnswered[q]={a:answer,show:show};
+          delete answerDrafts[q];
+          waitingItems=(waitingItems||[]).filter(function(x){ return x.q!==q; });
+          publishedItems=(publishedItems||[]).filter(function(x){ return x.q!==q; });
+          publishedItems.unshift({q:q,a:answer,justSent:true});
+          renderPending(); renderPublished();
+        })
+        .catch(function(){
+          sendBtn.disabled=false; textarea.disabled=false; radios["نعم"].disabled=false; radios["لا"].disabled=false;
+          status.className="qa-answer-status error"; status.textContent="تعذّر إرسال الإجابة، حاول مرة أخرى.";
+        });
+      });
+      div.appendChild(qp); div.appendChild(actions); div.appendChild(form); pending.appendChild(div);
     });
     }
   var allItems=[];
@@ -954,13 +1028,18 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
         if(!q) return;
         if(a==="__حذف__"||show==="حذف") return; // حذف قديم نهائي
         var answer=(a==="__إخفاء__")?"":a;
+        var justSent=false;
+        if(!answer&&locallyAnswered[q]){ // أُرسلت الإجابة للتو ولم تصل المزامنة بعد
+          answer=locallyAnswered[q].a; show=locallyAnswered[q].show; justSent=true;
+        }
+        if(answer&&locallyAnswered[q]&&a===locallyAnswered[q].a) delete locallyAnswered[q]; // وصلت المزامنة
         all.push({q:q,a:answer,token:token}); // المتابعة بالرمز تعرض الإجابة حتى لو مخفية عن العامة
         if(deletedQuestions[q]) return; // حُذف من العامة للتو: لا يظهر للعامة ولا في قوائم المشرف
         if(!answer){ if(!(a==="__إخفاء__"&&show==="لا")) waiting.push({q:q,contact:contact}); return; } // بلا إجابة: لا تظهر للعامة، في قائمة المشرف فقط
-        answered.push({q:q,a:answer}); // قائمة المشرف: كل سؤال مُجاب، منشورًا كان أم مخفيًا عن العامة
+        answered.push({q:q,a:answer,justSent:justSent}); // قائمة المشرف: كل سؤال مُجاب، منشورًا كان أم مخفيًا عن العامة
         if(show!=="نعم") return; // النشر العام بموافقة المشرفة: لا يظهر إلا ما اختارت إظهاره
         if(consent==="لا") return; // وبموافقة صاحب السؤال على العرض العام
-        items.push({q:q,a:a});
+        items.push({q:q,a:answer});
       });
       allItems=all;
       waitingItems=waiting;
