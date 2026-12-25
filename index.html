@@ -883,7 +883,26 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
   function cellText(c){ return (c && c.v!=null) ? String(c.v).trim() : ""; }
   function empty(){ box.innerHTML='<p class="qa-empty">لا إجابات منشورة بعد</p>'; }
   var deletedQuestions={};
-  var locallyAnswered={}; // أُجيب للتو من الموقع: يبقى في «المُجابة» حتى تصل المزامنة
+  // أُجيب من الموقع: يُحفظ في localStorage حتى لا يعود زر «أجيبي» بعد التحديث
+  // أو إعادة فتح الصفحة قبل اكتمال المزامنة، ويبقى معروضًا في «المُجابة».
+  var LOCALLY_ANSWERED_KEY="salwa-locally-answered";
+  var locallyAnswered={};
+  try{
+    var savedAnswered=JSON.parse(localStorage.getItem(LOCALLY_ANSWERED_KEY)||"{}");
+    if(savedAnswered&&typeof savedAnswered==="object"){
+      Object.keys(savedAnswered).forEach(function(q){
+        var it=savedAnswered[q];
+        // تجاهل المدخلات التالفة أو القديمة جدًا (أكثر من ٣٠ يومًا)
+        if(it&&typeof it.a==="string"&&it.a&&(!it.ts||Date.now()-it.ts<30*24*60*60*1000)){
+          locallyAnswered[q]={a:it.a,show:it.show==="لا"?"لا":"نعم",ts:it.ts||Date.now()};
+        }
+      });
+    }
+  }catch(e){ locallyAnswered={}; }
+  function saveLocallyAnswered(){
+    try{ localStorage.setItem(LOCALLY_ANSWERED_KEY,JSON.stringify(locallyAnswered)); }catch(e){}
+  }
+  saveLocallyAnswered(); // كتابة النسخة المنقّاة (حذف التالف/القديم)
   var answerDrafts={}; // مسودة إجابة قيد الكتابة، تُستعاد بعد أي تحديث للقائمة
   function deleteButton(q,a){
     var del=document.createElement("button"); del.type="button"; del.className="btn qa-delete-btn"; del.textContent="حذف من العامة";
@@ -906,8 +925,13 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
   }
   function renderPublished(){
     if(!published||!isAdmin()) return;
-    if(pendingFailed){ published.innerHTML="<h4>الأسئلة المُجابة</h4><p class=\"qa-empty\">تعذّر تحميل الأسئلة</p>"; return; }
-    var list=publishedItems||[];
+    if(pendingFailed&&!Object.keys(locallyAnswered).length){ published.innerHTML="<h4>الأسئلة المُجابة</h4><p class=\"qa-empty\">تعذّر تحميل الأسئلة</p>"; return; }
+    var list=(publishedItems||[]).slice();
+    Object.keys(locallyAnswered).forEach(function(q){
+      if(!list.some(function(it){ return it.q===q; })){
+        list.unshift({q:q,a:locallyAnswered[q].a,justSent:true});
+      }
+    });
     published.innerHTML="<h4>الأسئلة المُجابة</h4>";
     if(!list.length){ var n=document.createElement("p"); n.className="qa-empty"; n.textContent="لا أسئلة مُجابة"; published.appendChild(n); }
     list.forEach(function(it){
@@ -923,7 +947,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
   function renderPending(){
     if(!pending||!isAdmin()) return;
     if(pendingFailed){ pending.innerHTML="<h4>الأسئلة بانتظار الإجابة</h4><p class=\"qa-empty\">تعذّر تحميل الأسئلة</p>"; return; }
-    var waiting=waitingItems||[];
+    var waiting=(waitingItems||[]).filter(function(it){ return !locallyAnswered[it.q]; });
     pending.innerHTML="<h4>الأسئلة بانتظار الإجابة</h4>";
     if(!waiting.length){
       var none=document.createElement("p"); none.className="qa-empty"; none.textContent="لا أسئلة بانتظار الإجابة"; pending.appendChild(none);
@@ -994,7 +1018,8 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
         fetch("https://docs.google.com/forms/d/e/1FAIpQLSfv9ICkiTpcgHXsNDS53f6TKFzS9BCv7z33M7mSsee59vDCNQ/formResponse",{method:"POST",mode:"no-cors",body:fd})
         .then(function(){
           // ينتقل فورًا محليًا من الانتظار إلى المُجابة
-          locallyAnswered[q]={a:answer,show:show};
+          locallyAnswered[q]={a:answer,show:show,ts:Date.now()};
+          saveLocallyAnswered();
           delete answerDrafts[q];
           waitingItems=(waitingItems||[]).filter(function(x){ return x.q!==q; });
           publishedItems=(publishedItems||[]).filter(function(x){ return x.q!==q; });
@@ -1043,7 +1068,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
         if(!answer&&locallyAnswered[q]){ // أُرسلت الإجابة للتو ولم تصل المزامنة بعد
           answer=locallyAnswered[q].a; show=locallyAnswered[q].show; justSent=true;
         }
-        if(answer&&locallyAnswered[q]&&a===locallyAnswered[q].a) delete locallyAnswered[q]; // وصلت المزامنة
+        if(a&&a!=="__إخفاء__"&&locallyAnswered[q]){ delete locallyAnswered[q]; saveLocallyAnswered(); } // وصلت المزامنة إلى الجدول
         all.push({q:q,a:answer,token:token}); // المتابعة بالرمز تعرض الإجابة حتى لو مخفية عن العامة
         if(deletedQuestions[q]) return; // حُذف من العامة للتو: لا يظهر للعامة ولا في قوائم المشرف
         if(!answer){ if(!(a==="__إخفاء__"&&show==="لا")) waiting.push({q:q,contact:contact}); return; } // بلا إجابة: لا تظهر للعامة، في قائمة المشرف فقط
