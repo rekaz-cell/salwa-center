@@ -497,8 +497,8 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
     <h3>للمشرف العام: الرد على الأسئلة</h3>
     <ol class="qa-steps">
       <li><b>١</b> اضغطي «أجيبي» بجانب السؤال</li>
-      <li><b>٢</b> انسخي السؤال كما هو</li>
-      <li><b>٣</b> اكتبي الإجابة، واختاري «إظهار الإجابة في الموقع؟» نعم أو لا، ثم أرسلي</li>
+      <li><b>٢</b> سيظهر السؤال جاهزًا في النموذج</li>
+      <li><b>٣</b> اكتبي الإجابة واختاري الإظهار وأرسلي</li>
       <li><b>٤</b> إن اخترتِ «نعم» تظهر في الموقع خلال دقائق، وإن اخترتِ «لا» تبقى مخفية</li>
       <li><b>٥</b> لإخفاء سؤال وإجابة ظاهرة: أعيدي إرسال الإجابة نفسها مع اختيار «لا»</li>
     </ol>
@@ -696,8 +696,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
         var qp=document.createElement("p"); qp.textContent=q;
         var actions=document.createElement("div"); actions.className="qa-pending-actions";
         var btn=document.createElement("a"); btn.className="btn pink"; btn.textContent="أجيبي";
-        btn.href="https://docs.google.com/forms/d/e/1FAIpQLSfv9ICkiTpcgHXsNDS53f6TKFzS9BCv7z33M7mSsee59vDCNQ/viewform"; btn.target="_blank"; btn.rel="noopener";
-        btn.addEventListener("click",function(){ if(navigator.clipboard) navigator.clipboard.writeText(q).catch(function(){}); });
+        btn.href="https://docs.google.com/forms/d/e/1FAIpQLSfv9ICkiTpcgHXsNDS53f6TKFzS9BCv7z33M7mSsee59vDCNQ/viewform?usp=pp_url&entry.694350954="+encodeURIComponent(q); btn.target="_blank"; btn.rel="noopener";
         actions.appendChild(btn);
         if(it.contact){
           var msg="السلام عليكم ورحمة الله وبركاته،\nبخصوص سؤالك: "+q+"\nالإجابة: ";
