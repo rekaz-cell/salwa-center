@@ -200,6 +200,7 @@ html:not([data-theme="dark"]) .supervision-logo-link{background:#000;border-radi
 .qa-pending-item .btn{flex-shrink:0;padding:8px 26px 11px}
 .qa-pending-actions{display:flex;flex-direction:column;gap:8px;flex-shrink:0}
 .qa-pending-actions .btn{padding:8px 22px 11px;font-size:1rem}
+.qa-delete-btn{background:#b91c1c!important;color:#fff!important;border-color:#7f1d1d!important}
 .qa-modal .modal{max-width:760px;text-align:right}
 .qa-modal h2{text-align:center}
 .qa-modal .qa-list{margin-top:18px}
@@ -636,10 +637,12 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
       <li><b>٣</b> اكتبي الإجابة واختاري الإظهار وأرسلي</li>
       <li><b>٤</b> إن اخترتِ «نعم» تظهر في الموقع خلال دقائق، وإن اخترتِ «لا» تبقى مخفية</li>
       <li><b>٥</b> لإخفاء سؤال وإجابة ظاهرة: أعيدي إرسال الإجابة نفسها مع اختيار «لا»</li>
+      <li><b>٦</b> لحذف سؤال وإجابته نهائيًا: اضغطي «حذف» الأحمر بجانبه، أكّدي، ثم أرسلي النموذج الذي يفتح ممتلئًا</li>
     </ol>
     <p class="qa-note">التحكم فيما يظهر من الأسئلة والإجابات بيد المشرف العام، والأسئلة بلا إجابة لا تظهر للعامة أصلًا. وإن تركت السائلة وسيلة تواصل ظهر بجانب سؤالها زر «إرسال الإجابة للسائلة» لإرسالها إليها بنفسها.</p>
     <button type="button" class="btn pink" id="qaRefreshBtn">تحديث الأسئلة</button>
     <div class="qa-pending" id="qaPending" aria-live="polite"><h4>الأسئلة بانتظار الإجابة</h4><p class="qa-empty">جارٍ تحميل الأسئلة…</p></div>
+    <div class="qa-pending" id="qaPublished" aria-live="polite"><h4>الأسئلة المنشورة</h4><p class="qa-empty">جارٍ تحميل الأسئلة…</p></div>
     <a class="btn admin" href="https://docs.google.com/forms/d/e/1FAIpQLSfv9ICkiTpcgHXsNDS53f6TKFzS9BCv7z33M7mSsee59vDCNQ/viewform" target="_blank" rel="noopener">🔑 فتح نموذج إجابة المشرف</a>
     <p class="qa-note">خاص بالمشرف العام للرد على الأسئلة.</p>
   </div>
@@ -791,11 +794,12 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 (function(){
   var box=document.getElementById("qaAnswers");
   var pending=document.getElementById("qaPending");
+  var published=document.getElementById("qaPublished");
   var qaModal=document.getElementById("qaModal"), qaClose=document.getElementById("qaCloseBtn"), qaLastFocus=null;
   var adminModal=document.getElementById("qaAdminModal"), adminOpen=document.getElementById("qaAdminOpenBtn"), adminClose=document.getElementById("qaAdminCloseBtn"), adminLogout=document.getElementById("qaAdminLogoutBtn");
   var loginModal=document.getElementById("qaLoginModal"), loginForm=document.getElementById("qaLoginForm"), loginEmail=document.getElementById("qaLoginEmail"), loginPassword=document.getElementById("qaLoginPassword"), loginError=document.getElementById("qaLoginError"), loginClose=document.getElementById("qaLoginCloseBtn");
   var ADMIN_HASH="50b500b58762dad8ff7e6abef269f295b9c5801e98aa1a8f5111a2f7ac8f2fef";
-  var waitingItems=null, pendingFailed=false;
+  var waitingItems=null, publishedItems=null, pendingFailed=false;
   var adminRefresh=document.getElementById("qaRefreshBtn");
   var qaRefreshPromise=null;
   function isAdmin(){ try{ return sessionStorage.getItem("salwa-admin-auth")==="1"; }catch(e){ return false; } }
@@ -842,6 +846,29 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
   var url="https://docs.google.com/spreadsheets/d/1zXiNNnH2TvKI5vVU7iQZEtFtcxskpMaQiH-nEDLkjy0/gviz/tq?tqx=out:json&sheet=" + encodeURIComponent("الورقة1");
   function cellText(c){ return (c && c.v!=null) ? String(c.v).trim() : ""; }
   function empty(){ box.innerHTML='<p class="qa-empty">لا إجابات منشورة بعد</p>'; }
+  function deleteButton(q){
+    var del=document.createElement("button"); del.type="button"; del.className="btn qa-delete-btn"; del.textContent="حذف";
+    del.addEventListener("click",function(){
+      if(!window.confirm("حذف هذا السؤال وإجابته نهائيًا؟")) return;
+      var u="https://docs.google.com/forms/d/e/1FAIpQLSfv9ICkiTpcgHXsNDS53f6TKFzS9BCv7z33M7mSsee59vDCNQ/viewform?usp=pp_url&entry.694350954="+encodeURIComponent(q)+"&entry.1774482722="+encodeURIComponent("__حذف__")+"&entry.807947350="+encodeURIComponent("حذف");
+      window.open(u,"_blank","noopener");
+    });
+    return del;
+  }
+  function renderPublished(){
+    if(!published||!isAdmin()) return;
+    if(pendingFailed){ published.innerHTML="<h4>الأسئلة المنشورة</h4><p class=\"qa-empty\">تعذّر تحميل الأسئلة</p>"; return; }
+    var list=publishedItems||[];
+    published.innerHTML="<h4>الأسئلة المنشورة</h4>";
+    if(!list.length){ var n=document.createElement("p"); n.className="qa-empty"; n.textContent="لا أسئلة منشورة"; published.appendChild(n); }
+    list.forEach(function(it){
+      var div=document.createElement("div"); div.className="qa-pending-item";
+      var qp=document.createElement("p"); qp.textContent="السؤال: "+it.q+"\nالإجابة: "+it.a;
+      var actions=document.createElement("div"); actions.className="qa-pending-actions";
+      actions.appendChild(deleteButton(it.q));
+      div.appendChild(qp); div.appendChild(actions); published.appendChild(div);
+    });
+  }
   function renderPending(){
     if(!pending||!isAdmin()) return;
     if(pendingFailed){ pending.innerHTML="<h4>الأسئلة بانتظار الإجابة</h4><p class=\"qa-empty\">تعذّر تحميل الأسئلة</p>"; return; }
@@ -858,6 +885,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
       var btn=document.createElement("a"); btn.className="btn pink"; btn.textContent="أجيبي";
       btn.href="https://docs.google.com/forms/d/e/1FAIpQLSfv9ICkiTpcgHXsNDS53f6TKFzS9BCv7z33M7mSsee59vDCNQ/viewform?usp=pp_url&entry.694350954="+encodeURIComponent(q); btn.target="_blank"; btn.rel="noopener";
       actions.appendChild(btn);
+      actions.appendChild(deleteButton(q));
       if(it.contact){
         var msg="السلام عليكم ورحمة الله وبركاته،\nبخصوص سؤالك: "+q+"\nالإجابة: ";
         var send=document.createElement("a"); send.className="btn"; send.textContent="إرسال الإجابة للسائلة";
@@ -900,6 +928,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
             token=normalizeToken(cellText(cells[tokenIdx]));
         if(q==="السؤال" && a==="الإجابة") return; // header row
         if(!q) return;
+        if(a==="__حذف__"||show==="حذف") return;
         all.push({q:q,a:a,token:token});
         if(!a){ waiting.push({q:q,contact:contact}); return; } // بلا إجابة: لا تظهر للعامة، في قائمة المشرف فقط
         if(show!=="نعم") return; // النشر العام بموافقة المشرفة: لا يظهر إلا ما اختارت إظهاره
@@ -908,8 +937,9 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
       });
       allItems=all;
       waitingItems=waiting;
+      publishedItems=items;
       pendingFailed=false;
-      if(isAdmin()) renderPending();
+      if(isAdmin()){ renderPending(); renderPublished(); }
       if(!items.length){ empty(); }
       else{
         box.innerHTML="";
@@ -927,8 +957,9 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
     if(qaRefreshPromise) return qaRefreshPromise;
     box.innerHTML='<p class="qa-empty">جارٍ تحميل الأسئلة…</p>';
     if(pending&&isAdmin()) pending.innerHTML="<h4>الأسئلة بانتظار الإجابة</h4><p class=\"qa-empty\">جارٍ تحميل الأسئلة…</p>";
+    if(published&&isAdmin()) published.innerHTML="<h4>الأسئلة المنشورة</h4><p class=\"qa-empty\">جارٍ تحميل الأسئلة…</p>";
     if(adminRefresh){ adminRefresh.disabled=true; adminRefresh.textContent="جارٍ التحديث…"; }
-    qaRefreshPromise=loadQa().catch(function(){ empty(); pendingFailed=true; if(isAdmin()) renderPending(); }).then(function(){
+    qaRefreshPromise=loadQa().catch(function(){ empty(); pendingFailed=true; if(isAdmin()){ renderPending(); renderPublished(); } }).then(function(){
       qaRefreshPromise=null;
       if(adminRefresh){ adminRefresh.disabled=false; adminRefresh.textContent="تحديث الأسئلة"; }
     });
