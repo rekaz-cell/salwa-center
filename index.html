@@ -171,6 +171,14 @@ html:not([data-theme="dark"]) .supervision-logo-link{background:#000;border-radi
 .qa-modal-close{display:block;margin:22px auto 0}
 .qa-admin-open{display:block;margin:18px auto 0;background:none;border:1.5px solid var(--gold2);color:var(--pink);border-radius:999px;padding:4px 22px 7px;font-family:"Amiri",serif;font-weight:700;font-size:1rem;cursor:pointer;transition:transform .15s,background .2s}
 .qa-admin-open:hover{background:var(--alt)}
+.qa-login-form{display:grid;gap:14px;max-width:420px;margin:18px auto 0;text-align:right}
+.qa-login-form label{font-family:"Amiri",serif;font-weight:700;font-size:1.15rem;color:var(--pink)}
+.qa-login-form input{width:100%;box-sizing:border-box;padding:12px 16px;border:1.5px solid var(--gold2);border-radius:12px;background:var(--bg);color:var(--ink);font-family:inherit;font-size:1.05rem;text-align:left;direction:ltr}
+.qa-login-form input:focus{outline:2px solid var(--pink);outline-offset:1px}
+.qa-login-error{margin:0;color:#c0392b;font-weight:700;text-align:center}
+.qa-login-error[hidden]{display:none}
+.qa-admin-logout{display:block;margin:14px auto 0}
+
 .qa-admin-open:active{transform:scale(.96)}
 .admin-modal{z-index:70}
 .admin-modal .modal{max-width:760px;text-align:right}
@@ -490,6 +498,22 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
   </div>
 </div>
 
+<div class="modal-backdrop qa-modal" id="qaLoginModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="qaLoginTitle">
+    <h2 id="qaLoginTitle">🔑 دخول المشرف العام</h2>
+    <p class="qa-note">هذا الدخول خاص بالمشرف العام فقط.</p>
+    <form class="qa-login-form" id="qaLoginForm" autocomplete="off">
+      <label for="qaLoginEmail">الإيميل</label>
+      <input type="email" id="qaLoginEmail" name="email" autocomplete="username" required>
+      <label for="qaLoginPassword">الرقم السري</label>
+      <input type="password" id="qaLoginPassword" name="password" autocomplete="current-password" required>
+      <p class="qa-login-error" id="qaLoginError" role="alert" hidden>الإيميل أو الرقم السري غير صحيح، حاولي مرة أخرى.</p>
+      <button type="submit" class="btn pink" id="qaLoginSubmit">دخول</button>
+    </form>
+    <button type="button" class="btn pink qa-modal-close" id="qaLoginCloseBtn">إغلاق</button>
+  </div>
+</div>
+
 <div class="modal-backdrop qa-modal admin-modal" id="qaAdminModal" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="qaAdminTitle">
     <h2 id="qaAdminTitle">دخول المشرف العام</h2>
@@ -507,6 +531,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
     <a class="btn admin" href="https://docs.google.com/forms/d/e/1FAIpQLSfv9ICkiTpcgHXsNDS53f6TKFzS9BCv7z33M7mSsee59vDCNQ/viewform" target="_blank" rel="noopener">🔑 فتح نموذج إجابة المشرف</a>
     <p class="qa-note">خاص بالمشرف العام للرد على الأسئلة.</p>
   </div>
+    <button type="button" class="btn qa-admin-logout" id="qaAdminLogoutBtn">تسجيل الخروج</button>
     <button type="button" class="btn pink qa-modal-close" id="qaAdminCloseBtn">إغلاق</button>
   </div>
 </div>
@@ -637,12 +662,39 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
   var box=document.getElementById("qaAnswers");
   var pending=document.getElementById("qaPending");
   var qaModal=document.getElementById("qaModal"), qaClose=document.getElementById("qaCloseBtn"), qaLastFocus=null;
-  var adminModal=document.getElementById("qaAdminModal"), adminOpen=document.getElementById("qaAdminOpenBtn"), adminClose=document.getElementById("qaAdminCloseBtn");
-  function openAdmin(){ if(!adminModal) return; adminModal.hidden=false; document.body.style.overflow="hidden"; if(adminClose) adminClose.focus(); }
+  var adminModal=document.getElementById("qaAdminModal"), adminOpen=document.getElementById("qaAdminOpenBtn"), adminClose=document.getElementById("qaAdminCloseBtn"), adminLogout=document.getElementById("qaAdminLogoutBtn");
+  var loginModal=document.getElementById("qaLoginModal"), loginForm=document.getElementById("qaLoginForm"), loginEmail=document.getElementById("qaLoginEmail"), loginPassword=document.getElementById("qaLoginPassword"), loginError=document.getElementById("qaLoginError"), loginClose=document.getElementById("qaLoginCloseBtn");
+  var ADMIN_HASH="50b500b58762dad8ff7e6abef269f295b9c5801e98aa1a8f5111a2f7ac8f2fef";
+  var waitingItems=null, pendingFailed=false;
+  function isAdmin(){ try{ return sessionStorage.getItem("salwa-admin-auth")==="1"; }catch(e){ return false; } }
+  function openAdmin(){ if(!adminModal||!isAdmin()) return; renderPending(); adminModal.hidden=false; document.body.style.overflow="hidden"; if(adminClose) adminClose.focus(); }
   function closeAdmin(){ if(!adminModal) return; adminModal.hidden=true; if(qaModal&&qaModal.hidden) document.body.style.overflow=""; if(adminOpen) adminOpen.focus(); }
-  if(adminOpen) adminOpen.addEventListener("click",openAdmin);
+  function openLogin(){ if(!loginModal) return; if(loginError) loginError.hidden=true; loginModal.hidden=false; document.body.style.overflow="hidden"; if(loginEmail) loginEmail.focus(); }
+  function closeLogin(){ if(!loginModal) return; loginModal.hidden=true; if(loginPassword) loginPassword.value=""; if(qaModal&&qaModal.hidden) document.body.style.overflow=""; if(adminOpen) adminOpen.focus(); }
+  if(adminOpen) adminOpen.addEventListener("click",function(){ if(isAdmin()) openAdmin(); else openLogin(); });
   if(adminClose) adminClose.addEventListener("click",closeAdmin);
   if(adminModal) adminModal.addEventListener("click",function(e){ if(e.target===adminModal) closeAdmin(); });
+  if(loginClose) loginClose.addEventListener("click",closeLogin);
+  if(loginModal) loginModal.addEventListener("click",function(e){ if(e.target===loginModal) closeLogin(); });
+  if(adminLogout) adminLogout.addEventListener("click",function(){
+    try{ sessionStorage.removeItem("salwa-admin-auth"); }catch(e){}
+    if(pending) pending.innerHTML="<h4>الأسئلة بانتظار الإجابة</h4>";
+    closeAdmin();
+  });
+  if(loginForm) loginForm.addEventListener("submit",function(e){
+    e.preventDefault();
+    var value=(loginEmail.value.trim().toLowerCase())+":"+(loginPassword.value);
+    function fail(){ if(loginError) loginError.hidden=false; loginPassword.value=""; loginPassword.focus(); }
+    if(!window.crypto||!crypto.subtle||!window.TextEncoder){ fail(); return; }
+    crypto.subtle.digest("SHA-256",new TextEncoder().encode(value)).then(function(buf){
+      var hex=[].map.call(new Uint8Array(buf),function(b){ return ("0"+b.toString(16)).slice(-2); }).join("");
+      if(hex===ADMIN_HASH){
+        try{ sessionStorage.setItem("salwa-admin-auth","1"); }catch(err){}
+        loginPassword.value=""; if(loginError) loginError.hidden=true;
+        loginModal.hidden=true; openAdmin();
+      } else fail();
+    }).catch(fail);
+  });
   function openQa(from){ if(!qaModal) return; qaLastFocus=from||document.activeElement; qaModal.hidden=false; document.body.style.overflow="hidden"; if(qaClose) qaClose.focus(); }
   function closeQa(){ if(!qaModal) return; qaModal.hidden=true; document.body.style.overflow=""; if(qaLastFocus&&qaLastFocus.focus) qaLastFocus.focus(); }
   // Delegation: bottom-bar button (#qaOpenBtn2) is parsed after this script,
@@ -653,11 +705,41 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
   });
   if(qaClose) qaClose.addEventListener("click",closeQa);
   if(qaModal) qaModal.addEventListener("click",function(e){ if(e.target===qaModal) closeQa(); });
-  document.addEventListener("keydown",function(e){ if(e.key!=="Escape") return; if(adminModal&&!adminModal.hidden) closeAdmin(); else if(qaModal&&!qaModal.hidden) closeQa(); });
+  document.addEventListener("keydown",function(e){ if(e.key!=="Escape") return; if(loginModal&&!loginModal.hidden) closeLogin(); else if(adminModal&&!adminModal.hidden) closeAdmin(); else if(qaModal&&!qaModal.hidden) closeQa(); });
   if(!box) return;
   var url="https://docs.google.com/spreadsheets/d/1zXiNNnH2TvKI5vVU7iQZEtFtcxskpMaQiH-nEDLkjy0/gviz/tq?tqx=out:json&sheet=" + encodeURIComponent("الورقة1");
   function cellText(c){ return (c && c.v!=null) ? String(c.v).trim() : ""; }
   function empty(){ box.innerHTML='<p class="qa-empty">لا إجابات منشورة بعد</p>'; }
+  function renderPending(){
+    if(!pending||!isAdmin()) return;
+    if(pendingFailed){ pending.innerHTML="<h4>الأسئلة بانتظار الإجابة</h4><p class=\"qa-empty\">تعذّر تحميل الأسئلة</p>"; return; }
+    var waiting=waitingItems||[];
+    pending.innerHTML="<h4>الأسئلة بانتظار الإجابة</h4>";
+    if(!waiting.length){
+      var none=document.createElement("p"); none.className="qa-empty"; none.textContent="لا أسئلة بانتظار الإجابة"; pending.appendChild(none);
+    }
+    waiting.forEach(function(it){
+      var q=it.q;
+      var div=document.createElement("div"); div.className="qa-pending-item";
+      var qp=document.createElement("p"); qp.textContent=q;
+      var actions=document.createElement("div"); actions.className="qa-pending-actions";
+      var btn=document.createElement("a"); btn.className="btn pink"; btn.textContent="أجيبي";
+      btn.href="https://docs.google.com/forms/d/e/1FAIpQLSfv9ICkiTpcgHXsNDS53f6TKFzS9BCv7z33M7mSsee59vDCNQ/viewform?usp=pp_url&entry.694350954="+encodeURIComponent(q); btn.target="_blank"; btn.rel="noopener";
+      actions.appendChild(btn);
+      if(it.contact){
+        var msg="السلام عليكم ورحمة الله وبركاته،\nبخصوص سؤالك: "+q+"\nالإجابة: ";
+        var send=document.createElement("a"); send.className="btn"; send.textContent="إرسال الإجابة للسائلة";
+        if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(it.contact)){
+          send.href="mailto:"+it.contact+"?subject="+encodeURIComponent("إجابة عن سؤالك – مركز سلوى السبكي")+"&body="+encodeURIComponent(msg);
+        } else {
+          var digits=it.contact.replace(/[^0-9]/g,"");
+          if(digits.length>=7) send.href="https://wa.me/"+digits+"?text="+encodeURIComponent(msg);
+        }
+        if(send.href){ send.target="_blank"; send.rel="noopener"; actions.appendChild(send); }
+      }
+      div.appendChild(qp); div.appendChild(actions); pending.appendChild(div);
+    });
+    }
   fetch(url).then(function(r){ return r.text(); }).then(function(t){
     var start=t.indexOf("{"), end=t.lastIndexOf("}");
     if(start<0||end<start) throw new Error("bad response");
@@ -685,33 +767,8 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
       if(consent==="لا") return; // موافقة السائلة على العرض العام: لا تعني عدم العرض
       items.push({q:q,a:a});
     });
-    if(pending){
-      pending.innerHTML="<h4>الأسئلة بانتظار الإجابة</h4>";
-      if(!waiting.length){
-        var none=document.createElement("p"); none.className="qa-empty"; none.textContent="لا أسئلة بانتظار الإجابة"; pending.appendChild(none);
-      }
-      waiting.forEach(function(it){
-        var q=it.q;
-        var div=document.createElement("div"); div.className="qa-pending-item";
-        var qp=document.createElement("p"); qp.textContent=q;
-        var actions=document.createElement("div"); actions.className="qa-pending-actions";
-        var btn=document.createElement("a"); btn.className="btn pink"; btn.textContent="أجيبي";
-        btn.href="https://docs.google.com/forms/d/e/1FAIpQLSfv9ICkiTpcgHXsNDS53f6TKFzS9BCv7z33M7mSsee59vDCNQ/viewform?usp=pp_url&entry.694350954="+encodeURIComponent(q); btn.target="_blank"; btn.rel="noopener";
-        actions.appendChild(btn);
-        if(it.contact){
-          var msg="السلام عليكم ورحمة الله وبركاته،\nبخصوص سؤالك: "+q+"\nالإجابة: ";
-          var send=document.createElement("a"); send.className="btn"; send.textContent="إرسال الإجابة للسائلة";
-          if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(it.contact)){
-            send.href="mailto:"+it.contact+"?subject="+encodeURIComponent("إجابة عن سؤالك – مركز سلوى السبكي")+"&body="+encodeURIComponent(msg);
-          } else {
-            var digits=it.contact.replace(/[^0-9]/g,"");
-            if(digits.length>=7) send.href="https://wa.me/"+digits+"?text="+encodeURIComponent(msg);
-          }
-          if(send.href){ send.target="_blank"; send.rel="noopener"; actions.appendChild(send); }
-        }
-        div.appendChild(qp); div.appendChild(actions); pending.appendChild(div);
-      });
-    }
+    waitingItems=waiting;
+    if(isAdmin()) renderPending();
     if(!items.length){ empty(); return; }
     box.innerHTML="";
     items.forEach(function(it){
@@ -720,7 +777,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
       var ap=document.createElement("p"); ap.className="qa-a"; ap.textContent="الإجابة: "+it.a;
       div.appendChild(qp); div.appendChild(ap); box.appendChild(div);
     });
-  }).catch(function(){ empty(); if(pending) pending.innerHTML="<h4>الأسئلة بانتظار الإجابة</h4><p class=\"qa-empty\">تعذّر تحميل الأسئلة</p>"; });
+  }).catch(function(){ empty(); pendingFailed=true; if(isAdmin()) renderPending(); });
 })();
 </script>
 
