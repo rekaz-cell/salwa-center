@@ -1010,7 +1010,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
     });
     }
   var allItems=[];
-  function normalizeToken(v){ return String(v||"").trim().toUpperCase().replace(/\s+/g,""); }
+  function normalizeToken(v){ return String(v||"").trim().toUpperCase().replace(/\s+/g,"").replace(/^SLW-?/,""); } // قبول الرمز بمسافات أو حروف صغيرة أو دون SLW-
   function loadQa(){
     return fetch(url+"&_="+Date.now(),{cache:"no-store"}).then(function(r){ return r.text(); }).then(function(t){
       var start=t.indexOf("{"), end=t.lastIndexOf("}");
@@ -1103,7 +1103,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
     loadQa().then(function(all){
       var found=all.filter(function(it){ return it.token && it.token===token; });
       if(!found.length){
-        trackMessage("لم يُعثر على سؤال بهذا الرمز. تأكد من الرمز كما ظهر لك عند إرسال السؤال، فقد يكون سؤالك لم يصل بعد أو أُرسل قبل إضافة الرمز.");
+        trackMessage("لم يُعثر على سؤال بهذا الرمز بعد. قد يحتاج السؤال دقيقة للظهور، حاول بعد قليل بنفس الرمز، وتأكد من الرمز كما ظهر لك عند إرسال السؤال.");
         return;
       }
       trackResult.innerHTML="";
