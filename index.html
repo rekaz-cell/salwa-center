@@ -100,6 +100,13 @@ html[data-theme="dark"] .announce-logo{filter:brightness(1.22) drop-shadow(0 3px
 .home-announce-buttons button{flex:1 1 180px;max-width:280px;border:2px solid var(--gold2);border-radius:999px;background:linear-gradient(135deg,#a4135c,#8a0f4e);color:#fff;font-family:"Amiri",serif;font-weight:700;font-size:1.12rem;padding:10px 18px;cursor:pointer;box-shadow:var(--shadow);transition:transform .18s}
 .home-announce-buttons button:hover{transform:translateY(-2px)}
 .acc-detail .poster-zoom{width:min(280px,78vw);max-width:78vw;display:block;margin:0 auto 14px}
+.naqaa-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:16px 0}
+.naqaa-gallery .poster-zoom{width:100%;max-width:none;margin:0}
+.naqaa-gallery .poster-zoom img{width:100%;height:230px;object-fit:cover}
+.naqaa-gallery .wide{grid-column:1/-1}
+.naqaa-gallery .wide img{height:300px}
+.naqaa-gallery .tall img{height:340px;object-position:center}
+@media(max-width:640px){.naqaa-gallery{grid-template-columns:1fr}.naqaa-gallery .poster-zoom img{height:240px}.naqaa-gallery .wide img{height:240px}.naqaa-gallery .tall img{height:380px}}
 .acc-detail .detail-img{width:min(300px,80vw);display:block;margin:0 auto 14px;border-radius:14px;border:2px solid var(--gold2);box-shadow:var(--shadow)}
 /* centre photo slideshow */
 .center-slides{max-width:920px;margin:26px auto 0;padding:0 22px}
@@ -347,8 +354,8 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
   </div>
 </div>
 
-<div class="center-slides" aria-label="من داخل المركز">
-  <h2>من داخل المركز</h2>
+<div class="center-slides" aria-label="من أجواء المركز">
+  <h2>من أجواء المركز</h2>
   <div class="slides-frame" id="centerSlides">
     <img src="assets/center-1.jpg" alt="قاعة المركز" class="active">
     <img src="assets/center-2.jpg" alt="قاعة المركز" loading="lazy">
@@ -359,6 +366,9 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
     <img src="assets/center-7.jpg" alt="منصة الدرس في المركز" loading="lazy">
     <img src="assets/center-8.jpg" alt="منصة الدرس في المركز" loading="lazy">
     <img src="assets/center-9.jpg" alt="منصة الدرس في المركز" loading="lazy">
+    <img src="assets/naqaa-1.jpg" alt="طالبات برنامج نقاء يحملن شهاداتهن" loading="lazy">
+    <img src="assets/naqaa-3.jpg" alt="طالبات المركز في القاعة" loading="lazy">
+    <img src="assets/naqaa-2.jpg" alt="طالبتان من برنامج نقاء تحملان شهادتيهما" loading="lazy">
     <div class="slides-dots" id="centerDots" role="tablist" aria-label="التنقل بين صور المركز"></div>
   </div>
 </div>
@@ -488,6 +498,14 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
     </div></div></div></div>
     <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-prog-naqa"><span class="acc-title">برنامج نقاء للفتيات الصغيرات</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-prog-naqa"><div class="acc-panel-inner"><div class="acc-detail">
       <p>برنامج موجّه للفتيات الصغيرات لغرس العقيدة الصحيحة وحب القرآن والسنة منذ الصغر، استوعب في عام 2022 خمسين طالبة صغيرة.</p>
+      <h3>من أجواء برنامج نقاء</h3>
+      <div class="naqaa-gallery">
+        <button type="button" class="poster-zoom wide" data-full="assets/naqaa-1.jpg" data-caption="طالبات برنامج نقاء يحملن شهاداتهن" aria-label="تكبير صورة طالبات برنامج نقاء" title="اضغط لتكبير الصورة"><img src="assets/naqaa-1.jpg" alt="طالبات برنامج نقاء يحملن شهاداتهن" loading="lazy" decoding="async"></button>
+        <button type="button" class="poster-zoom" data-full="assets/naqaa-2.jpg" data-caption="طالبتان من برنامج نقاء تحملان شهادتيهما" aria-label="تكبير صورة طالبتين من برنامج نقاء" title="اضغط لتكبير الصورة"><img src="assets/naqaa-2.jpg" alt="طالبتان من برنامج نقاء تحملان شهادتيهما" loading="lazy" decoding="async"></button>
+        <button type="button" class="poster-zoom" data-full="assets/naqaa-3.jpg" data-caption="طالبات المركز في القاعة" aria-label="تكبير صورة طالبات المركز في القاعة" title="اضغط لتكبير الصورة"><img src="assets/naqaa-3.jpg" alt="طالبات المركز في القاعة" loading="lazy" decoding="async"></button>
+        <button type="button" class="poster-zoom" data-full="assets/naqaa-4.jpg" data-caption="شهادة طالبات برنامج نقاء" aria-label="تكبير صورة شهادة طالبات برنامج نقاء" title="اضغط لتكبير الصورة"><img src="assets/naqaa-4.jpg" alt="شهادة طالبات برنامج نقاء" loading="lazy" decoding="async"></button>
+        <button type="button" class="poster-zoom tall" data-full="assets/naqaa-5.jpg" data-caption="شهادة برنامج نقاء وهدية الطالبات" aria-label="تكبير صورة شهادة برنامج نقاء وهدية الطالبات" title="اضغط لتكبير الصورة"><img src="assets/naqaa-5.jpg" alt="شهادة برنامج نقاء وهدية الطالبات" loading="lazy" decoding="async"></button>
+      </div>
       <video class="naqaa-video" controls playsinline preload="metadata" src="assets/naqaa-video.mp4"></video>
     </div></div></div></div>
   </div>
