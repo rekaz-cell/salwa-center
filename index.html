@@ -205,20 +205,21 @@ html:not([data-theme="dark"]) .supervision-logo-link{background:#000;border-radi
 .qa-item .qa-q{font-weight:700;color:var(--gold2);margin:0 0 6px;line-height:1.8;white-space:pre-wrap}
 .qa-item .qa-a{color:var(--text);margin:0;line-height:1.9;white-space:pre-wrap}
 .qa-empty{color:var(--muted)}
-.qa-pending{text-align:right;display:grid;gap:12px;margin:14px auto;max-width:720px}
+.qa-pending{text-align:right;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:14px auto;max-width:720px;width:100%;min-width:0}
 .qa-pending h4{margin:0;font-size:1.2rem;color:var(--gold2);text-align:center}
-.qa-pending-item{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
-.qa-pending-item p{margin:0;line-height:1.8;white-space:pre-wrap;flex:1}
-.qa-pending-item .btn{flex-shrink:0;padding:8px 26px 11px}
-.qa-pending-actions{display:flex;flex-direction:column;gap:8px;flex-shrink:0}
-.qa-pending-actions .btn{padding:8px 22px 11px;font-size:1rem}
+.qa-pending-item{display:flex;flex-direction:column;align-items:stretch;gap:12px;width:100%;min-width:0;box-sizing:border-box;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg);text-align:right}
+.qa-pending-item>p{margin:0;width:100%;min-width:0;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;text-align:right}
+.qa-pending-item .btn{padding:8px 18px 11px;white-space:normal;text-align:center;min-width:0}
+.qa-pending-actions{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;width:100%;min-width:0}
+.qa-pending-actions .btn{flex:1 1 140px;padding:8px 14px 11px;font-size:1rem;margin:0}
 .qa-delete-btn{background:#b91c1c!important;color:#fff!important;border-color:#7f1d1d!important}
-.qa-answer-form{flex:1 1 100%;display:grid;gap:10px;text-align:right;border-top:1px dashed var(--gold2);padding-top:12px}
+.qa-answer-form{width:100%;min-width:0;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;text-align:right;border-top:1px dashed var(--gold2);padding-top:12px}
 .qa-answer-form[hidden]{display:none}
-.qa-answer-form label{font-family:"Amiri",serif;font-weight:700;color:var(--pink)}
-.qa-answer-form textarea{width:100%;box-sizing:border-box;min-height:110px;padding:12px 16px;border:1.5px solid var(--gold2);border-radius:12px;background:var(--card);color:var(--ink);font-family:inherit;font-size:1.05rem;line-height:1.9;resize:vertical}
+.qa-answer-form>label{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;width:100%;min-width:0;font-family:"Amiri",serif;font-weight:700;color:var(--pink)}
+.qa-answer-form textarea{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;min-height:110px;padding:12px 16px;border:1.5px solid var(--gold2);border-radius:12px;background:var(--card);color:var(--ink);font-family:inherit;font-size:1.05rem;line-height:1.9;resize:vertical}
 .qa-answer-form textarea:focus{outline:2px solid var(--pink);outline-offset:1px}
-.qa-answer-show{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.qa-answer-show{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;width:100%;min-width:0}
+.qa-answer-form .btn{width:100%;margin:0}
 .qa-answer-show label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--ink)}
 .qa-answer-show input{width:20px;height:20px;accent-color:#a4135c;cursor:pointer}
 .qa-answer-status{margin:0!important;flex:none!important;color:var(--muted);text-align:center}
@@ -261,7 +262,7 @@ html:not([data-theme="dark"]) .supervision-logo-link{background:#000;border-radi
 .admin-modal .modal{max-width:760px;text-align:right}
 .admin-modal h2{text-align:center}
 .admin-modal .qa-admin{margin-top:0;border:none;box-shadow:none;padding:6px 0 0;background:transparent}
-@media(max-width:640px){.qa-pending-item{flex-direction:column;align-items:stretch;text-align:center}.qa-pending-actions{flex-direction:row;justify-content:center;flex-wrap:wrap}}
+@media(max-width:640px){.qa-modal .modal,.admin-modal .modal{padding:22px 14px;overflow-x:hidden}.qa-admin{padding:16px 10px}.qa-pending-item{padding:14px 12px}.qa-pending-actions .btn{flex-basis:120px}}
 /* floating WhatsApp */
 .wa-float{position:fixed;bottom:20px;inset-inline-end:20px;z-index:50;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#a4135c,#c2185b);border:2px solid var(--gold2);box-shadow:0 12px 30px rgba(61,10,36,.4);transition:transform .15s}
 .wa-float:hover{transform:translateY(-3px) scale(1.04)}
@@ -671,12 +672,12 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
   <div class="qa-admin">
     <h3>للمشرف العام: الرد على الأسئلة</h3>
     <ol class="qa-steps">
-      <li><b>١</b> اضغط «أجيبي» بجانب السؤال</li>
+      <li><b>١</b> اضغط «أجيبي» أسفل السؤال</li>
       <li><b>٢</b> سيفتح مربع كتابة الإجابة أسفل السؤال هنا في الموقع</li>
       <li><b>٣</b> اكتب الإجابة واختر الإظهار ثم اضغط «إرسال الإجابة»</li>
       <li><b>٤</b> إن اخترت «نعم» تظهر في الموقع خلال دقائق، وإن اخترت «لا» تبقى مخفية عن العامة ويراها صاحب السؤال برمزه</li>
-      <li><b>٥</b> لإخفاء سؤال وإجابة ظاهرة: اضغط «حذف من العامة» بجانبه</li>
-      <li><b>٦</b> لحذف سؤال وإجابته من العامة فقط: اضغط «حذف من العامة» الأحمر بجانبه وأكّد، وسيختفي عن العامة ويبقى صاحب السؤال يرى إجابته برمزه</li>
+      <li><b>٥</b> لإخفاء سؤال وإجابة ظاهرة: اضغط «حذف من العامة» أسفله</li>
+      <li><b>٦</b> لحذف سؤال وإجابته من العامة فقط: اضغط «حذف من العامة» الأحمر أسفله وأكّد، وسيختفي عن العامة ويبقى صاحب السؤال يرى إجابته برمزه</li>
     </ol>
     <p class="qa-note">التحكم فيما يظهر من الأسئلة والإجابات بيد المشرف العام، والأسئلة بلا إجابة لا تظهر للعامة أصلًا. وإن ترك صاحب السؤال وسيلة تواصل ظهر بجانب سؤاله زر «إرسال الإجابة لصاحب السؤال» لإرسالها إليه.</p>
     <button type="button" class="btn pink" id="qaRefreshBtn">تحديث الأسئلة</button>
@@ -898,7 +899,22 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
   var url="https://docs.google.com/spreadsheets/d/1zXiNNnH2TvKI5vVU7iQZEtFtcxskpMaQiH-nEDLkjy0/gviz/tq?tqx=out:json&sheet=" + encodeURIComponent("الورقة1");
   function cellText(c){ return (c && c.v!=null) ? String(c.v).trim() : ""; }
   function empty(){ box.innerHTML='<p class="qa-empty">لا إجابات منشورة بعد</p>'; }
+  // حُذف من العامة: يُحفظ في localStorage حتى لا يعود بعد التحديث قبل اكتمال المزامنة
+  var DELETED_KEY="salwa-deleted-questions";
   var deletedQuestions={};
+  try{
+    var savedDeleted=JSON.parse(localStorage.getItem(DELETED_KEY)||"{}");
+    if(savedDeleted&&typeof savedDeleted==="object"){
+      Object.keys(savedDeleted).forEach(function(q){
+        var ts=savedDeleted[q];
+        if(ts&&Date.now()-ts<30*24*60*60*1000) deletedQuestions[q]=ts;
+      });
+    }
+  }catch(e){ deletedQuestions={}; }
+  function saveDeletedQuestions(){
+    try{ localStorage.setItem(DELETED_KEY,JSON.stringify(deletedQuestions)); }catch(e){}
+  }
+  saveDeletedQuestions();
   // أُجيب من الموقع: يُحفظ في localStorage حتى لا يعود زر «أجيبي» بعد التحديث
   // أو إعادة فتح الصفحة قبل اكتمال المزامنة، ويبقى معروضًا في «المُجابة».
   var LOCALLY_ANSWERED_KEY="salwa-locally-answered";
@@ -925,26 +941,27 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
     del.addEventListener("click",function(){
       if(!window.confirm("حذف هذا السؤال وإجابته من العامة فقط؟ سيبقى صاحب السؤال قادرًا على رؤية إجابته برمزه.")) return;
       var item=del.closest?del.closest(".qa-pending-item"):null;
-      deletedQuestions[q]=true;
+      deletedQuestions[q]=Date.now(); saveDeletedQuestions();
+      if(locallyAnswered[q]){ delete locallyAnswered[q]; saveLocallyAnswered(); }
       var status=document.createElement("p"); status.className="qa-empty"; status.textContent="جارٍ الحذف من العامة…";
       if(item&&item.parentNode){ item.parentNode.insertBefore(status,item); item.style.display="none"; }
       del.disabled=true;
       var fd=new FormData();
       fd.append("entry.694350954",q);
       fd.append("entry.1774482722",a?a:"__إخفاء__");
-      fd.append("entry.807947350","لا");
+      fd.append("entry.807947350","حذف"); // ترميز مميز عن الإجابة الخاصة «لا» حتى تعرفه المزامنة حذفًا
       fetch("https://docs.google.com/forms/d/e/1FAIpQLSfv9ICkiTpcgHXsNDS53f6TKFzS9BCv7z33M7mSsee59vDCNQ/formResponse",{method:"POST",mode:"no-cors",body:fd})
       .then(function(){ status.textContent="حُذف من العامة، ويبقى لصاحب السؤال برمزه"; if(item&&item.parentNode) item.parentNode.removeChild(item); })
-      .catch(function(){ delete deletedQuestions[q]; status.textContent="تعذّر الحذف من العامة، حاول مرة أخرى"; if(item) item.style.display=""; del.disabled=false; });
+      .catch(function(){ delete deletedQuestions[q]; saveDeletedQuestions(); status.textContent="تعذّر الحذف من العامة، حاول مرة أخرى"; if(item) item.style.display=""; del.disabled=false; });
     });
     return del;
   }
   function renderPublished(){
     if(!published||!isAdmin()) return;
     if(pendingFailed&&!Object.keys(locallyAnswered).length){ published.innerHTML="<h4>الأسئلة المُجابة</h4><p class=\"qa-empty\">تعذّر تحميل الأسئلة</p>"; return; }
-    var list=(publishedItems||[]).slice();
+    var list=(publishedItems||[]).filter(function(it){ return !deletedQuestions[it.q]; });
     Object.keys(locallyAnswered).forEach(function(q){
-      if(!list.some(function(it){ return it.q===q; })){
+      if(!deletedQuestions[q]&&!list.some(function(it){ return it.q===q; })){
         list.unshift({q:q,a:locallyAnswered[q].a,justSent:true});
       }
     });
@@ -963,7 +980,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
   function renderPending(){
     if(!pending||!isAdmin()) return;
     if(pendingFailed){ pending.innerHTML="<h4>الأسئلة بانتظار الإجابة</h4><p class=\"qa-empty\">تعذّر تحميل الأسئلة</p>"; return; }
-    var waiting=(waitingItems||[]).filter(function(it){ return !locallyAnswered[it.q]; });
+    var waiting=(waitingItems||[]).filter(function(it){ return !locallyAnswered[it.q]&&!deletedQuestions[it.q]; });
     pending.innerHTML="<h4>الأسئلة بانتظار الإجابة</h4>";
     if(!waiting.length){
       var none=document.createElement("p"); none.className="qa-empty"; none.textContent="لا أسئلة بانتظار الإجابة"; pending.appendChild(none);
@@ -1034,6 +1051,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
         fetch("https://docs.google.com/forms/d/e/1FAIpQLSfv9ICkiTpcgHXsNDS53f6TKFzS9BCv7z33M7mSsee59vDCNQ/formResponse",{method:"POST",mode:"no-cors",body:fd})
         .then(function(){
           // ينتقل فورًا محليًا من الانتظار إلى المُجابة
+          if(deletedQuestions[q]){ delete deletedQuestions[q]; saveDeletedQuestions(); }
           locallyAnswered[q]={a:answer,show:show,ts:Date.now()};
           saveLocallyAnswered();
           delete answerDrafts[q];
@@ -1047,7 +1065,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
           status.className="qa-answer-status error"; status.textContent="تعذّر إرسال الإجابة، حاول مرة أخرى.";
         });
       });
-      div.appendChild(qp); div.appendChild(actions); div.appendChild(form); pending.appendChild(div);
+      div.appendChild(qp); div.appendChild(form); div.appendChild(actions); pending.appendChild(div);
     });
     }
   var allItems=[];
@@ -1078,16 +1096,16 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
             token=normalizeToken(cellText(cells[tokenIdx]));
         if(q==="السؤال" && a==="الإجابة") return; // header row
         if(!q) return;
-        if(a==="__حذف__"||show==="حذف") return; // حذف قديم نهائي
-        var answer=(a==="__إخفاء__")?"":a;
+        var isDeleted=(show==="حذف"||a==="__حذف__"); // حُذف من العامة: يختفي عن العامة والمشرف، ويبقى لصاحبه برمزه
+        var answer=(a==="__إخفاء__"||a==="__حذف__")?"":a;
         var justSent=false;
-        if(!answer&&locallyAnswered[q]){ // أُرسلت الإجابة للتو ولم تصل المزامنة بعد
+        if(!answer&&!isDeleted&&!deletedQuestions[q]&&locallyAnswered[q]){ // أُرسلت الإجابة للتو ولم تصل المزامنة بعد
           answer=locallyAnswered[q].a; show=locallyAnswered[q].show; justSent=true;
         }
         if(a&&a!=="__إخفاء__"&&locallyAnswered[q]){ delete locallyAnswered[q]; saveLocallyAnswered(); } // وصلت المزامنة إلى الجدول
         all.push({q:q,a:answer,token:token}); // المتابعة بالرمز تعرض الإجابة حتى لو مخفية عن العامة
-        if(deletedQuestions[q]) return; // حُذف من العامة للتو: لا يظهر للعامة ولا في قوائم المشرف
-        if(!answer){ if(!(a==="__إخفاء__"&&show==="لا")) waiting.push({q:q,contact:contact}); return; } // بلا إجابة: لا تظهر للعامة، في قائمة المشرف فقط
+        if(isDeleted||deletedQuestions[q]) return; // حُذف من العامة: لا يظهر للعامة ولا في قوائم المشرف
+        if(!answer){ waiting.push({q:q,contact:contact}); return; } // بلا إجابة: لا تظهر للعامة، في قائمة المشرف فقط
         answered.push({q:q,a:answer,justSent:justSent}); // قائمة المشرف: كل سؤال مُجاب، منشورًا كان أم مخفيًا عن العامة
         if(show!=="نعم") return; // النشر العام بموافقة المشرفة: لا يظهر إلا ما اختارت إظهاره
         if(consent==="لا") return; // وبموافقة صاحب السؤال على العرض العام
