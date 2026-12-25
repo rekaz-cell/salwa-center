@@ -285,8 +285,19 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 .ask-modal .modal{max-width:760px;text-align:right;padding:26px 22px}
 .ask-modal h2{text-align:center;margin-bottom:2px}
 .ask-privacy{color:var(--muted);text-align:center;font-size:1.02rem;line-height:1.9;margin:0 auto 14px;max-width:600px}
-.ask-frame{display:block;width:100%;height:min(68vh,720px);border:2px solid var(--gold2);border-radius:16px;background:#fff}
-@media(max-width:640px){.bottom-item{font-size:.8rem;padding-inline:1px}.bottom-item svg{width:23px;height:23px}.bottom-ask .ask-circle{width:60px;height:60px;font-size:1.9rem;margin-top:-26px}.ask-modal .modal{padding:20px 12px}.ask-frame{height:66vh}}
+.ask-form{display:grid;gap:14px;max-width:600px;margin:0 auto;text-align:right}
+.ask-form label{font-weight:700;color:var(--ink)}
+.ask-form textarea,.ask-form input[type=text]{width:100%;box-sizing:border-box;padding:12px 16px;border:1.5px solid var(--gold2);border-radius:12px;background:var(--bg);color:var(--ink);font-family:inherit;font-size:1.1rem;line-height:1.8}
+.ask-form textarea{min-height:130px;resize:vertical}
+.ask-form textarea:focus,.ask-form input:focus{outline:2px solid var(--pink);outline-offset:1px}
+.ask-form .ask-hint{display:block;color:var(--muted);font-weight:400;font-size:.95rem;margin-top:2px}
+.ask-consent{display:flex;gap:10px;flex-wrap:wrap}
+.ask-consent label{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--gold2);border-radius:999px;padding:6px 22px 9px;cursor:pointer;background:var(--alt)}
+.ask-consent input{accent-color:var(--pink);width:19px;height:19px}
+.ask-success{text-align:center;border:2px solid var(--gold2);border-radius:16px;padding:20px 16px;background:var(--alt);max-width:600px;margin:0 auto}
+.ask-success p{margin:0 0 8px;line-height:1.9}
+.ask-status{text-align:center;color:var(--muted);margin:0;line-height:1.8}
+@media(max-width:640px){.bottom-item{font-size:.8rem;padding-inline:1px}.bottom-item svg{width:23px;height:23px}.bottom-ask .ask-circle{width:60px;height:60px;font-size:1.9rem;margin-top:-26px}.ask-modal .modal{padding:20px 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -1128,11 +1139,35 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
     <h2 id="askModalTitle" tabindex="-1">اطرح سؤالك</h2>
     <p class="ask-privacy">نحرص على خصوصيتك: وسيلة التواصل التي تتركها لن تُستخدم لغير إرسال الإجابة إليك، ولا يُطلب اسمك.</p>
     <div class="ask-token">
-      <p>رمز متابعة سؤالك السري — احتفظ به، فبه وحدك تستطيع معرفة حالة سؤالك وإجابته من «متابعة سؤالي». وهو ممتلئ جاهزًا في النموذج أدناه، فلا تحذفه.</p>
+      <p>رمز متابعة سؤالك السري — احتفظ به، فبه وحدك تستطيع معرفة حالة سؤالك وإجابته من «متابعة سؤالي».</p>
       <span class="ask-token-code" id="askTokenCode" dir="ltr">SLW-······</span>
       <button type="button" class="btn" id="askTokenCopy">نسخ الرمز</button>
     </div>
-    <iframe class="ask-frame" id="askFrame" title="نموذج طرح السؤال دون اسم" loading="lazy" data-src="https://docs.google.com/forms/d/e/1FAIpQLSfGnfFfdnYdmr630gZ_4lxC72rCU_FajB9SeLBJIUm8iLbU4g/viewform"></iframe>
+    <form class="ask-form" id="askForm" novalidate>
+      <label for="askQuestion">سؤالك
+        <span class="ask-hint">اكتب سؤالك هنا دون ذكر اسمك</span>
+        <textarea id="askQuestion" required placeholder="اكتب سؤالك…"></textarea>
+      </label>
+      <label for="askContact">وسيلة إرسال الإجابة إليك (اختياري)
+        <span class="ask-hint">رقم واتساب أو بريد إلكتروني، إن أردت أن تصلك الإجابة. اتركه فارغًا إن أردت البقاء مجهولًا تمامًا</span>
+        <input type="text" id="askContact" autocomplete="off">
+      </label>
+      <div>
+        <span style="font-weight:700">هل توافق على عرض سؤالك وإجابته عامًا في الموقع؟</span>
+        <div class="ask-consent" style="margin-top:8px">
+          <label><input type="radio" name="askConsent" value="نعم" checked> نعم</label>
+          <label><input type="radio" name="askConsent" value="لا"> لا</label>
+        </div>
+      </div>
+      <p class="ask-status" id="askStatus" aria-live="polite"></p>
+      <button type="submit" class="btn pink" id="askSubmitBtn" style="justify-self:center;padding:10px 44px 13px;font-size:1.15rem">إرسال السؤال</button>
+    </form>
+    <div class="ask-success" id="askSuccess" hidden>
+      <p><b>✅ أُرسل سؤالك بنجاح</b></p>
+      <p>احتفظ برمز المتابعة السري، فبه تستطيع معرفة حالة سؤالك وإجابته من «متابعة سؤالي» في نافذة «الأسئلة والإجابات»:</p>
+      <span class="ask-token-code" id="askSuccessCode" dir="ltr"></span>
+      <button type="button" class="btn" id="askSuccessCopy">نسخ الرمز</button>
+    </div>
     <button type="button" class="btn pink qa-modal-close" id="askCloseBtn">إغلاق</button>
   </div>
 </div>
@@ -1140,7 +1175,11 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 <script>
 (function(){
   var askModal=document.getElementById("askModal"),askOpen=document.getElementById("askOpenBtn"),
-      askClose=document.getElementById("askCloseBtn"),askFrame=document.getElementById("askFrame"),
+      askClose=document.getElementById("askCloseBtn"),askForm=document.getElementById("askForm"),
+      askQuestion=document.getElementById("askQuestion"),askContact=document.getElementById("askContact"),
+      askStatus=document.getElementById("askStatus"),askSubmitBtn=document.getElementById("askSubmitBtn"),
+      askSuccess=document.getElementById("askSuccess"),askSuccessCode=document.getElementById("askSuccessCode"),
+      askSuccessCopy=document.getElementById("askSuccessCopy"),
       askTokenCode=document.getElementById("askTokenCode"),askTokenCopy=document.getElementById("askTokenCopy"),
       currentToken="";
   function makeToken(){
@@ -1157,16 +1196,44 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
     currentToken=makeToken();
     if(askTokenCode) askTokenCode.textContent=currentToken;
     if(askTokenCopy) askTokenCopy.textContent="نسخ الرمز";
-    // النموذج يفتح ممتلئًا برمز المتابعة السري
-    askFrame.src=askFrame.getAttribute("data-src")+"?usp=pp_url&entry.2132815952="+encodeURIComponent(currentToken)+"&embedded=true";
+    if(askForm){ askForm.hidden=false; askForm.reset(); }
+    if(askSuccess) askSuccess.hidden=true;
+    if(askStatus) askStatus.textContent="";
+    if(askSubmitBtn) askSubmitBtn.disabled=false;
     askModal.hidden=false; document.body.style.overflow="hidden";
     var askBox=askModal.querySelector(".modal"); if(askBox) askBox.scrollTop=0;
     var askTitle=document.getElementById("askModalTitle"); if(askTitle) askTitle.focus({preventScroll:true}); }
-  if(askTokenCopy) askTokenCopy.addEventListener("click",function(){
-    function done(){ askTokenCopy.textContent="تم نسخ الرمز ✓"; }
+  function copyToken(btn){
+    function done(){ btn.textContent="تم نسخ الرمز ✓"; }
     if(navigator.clipboard&&navigator.clipboard.writeText){
       navigator.clipboard.writeText(currentToken).then(done).catch(function(){});
     }
+  }
+  if(askTokenCopy) askTokenCopy.addEventListener("click",function(){ copyToken(askTokenCopy); });
+  if(askSuccessCopy) askSuccessCopy.addEventListener("click",function(){ copyToken(askSuccessCopy); });
+  if(askForm) askForm.addEventListener("submit",function(e){
+    e.preventDefault();
+    var q=askQuestion.value.trim();
+    if(!q){ askStatus.textContent="اكتب سؤالك أولًا"; askQuestion.focus(); return; }
+    var consentEl=askForm.querySelector('input[name="askConsent"]:checked');
+    var fd=new FormData();
+    fd.append("entry.1705974474",q);
+    fd.append("entry.1923315751",askContact.value.trim());
+    fd.append("entry.2135847748",consentEl?consentEl.value:"نعم");
+    fd.append("entry.2132815952",currentToken);
+    askSubmitBtn.disabled=true; askStatus.textContent="جارٍ إرسال السؤال…";
+    fetch("https://docs.google.com/forms/d/e/1FAIpQLSfGnfFfdnYdmr630gZ_4lxC72rCU_FajB9SeLBJIUm8iLbU4g/formResponse",{method:"POST",mode:"no-cors",body:fd})
+    .then(function(){
+      askForm.hidden=true;
+      if(askSuccessCode) askSuccessCode.textContent=currentToken;
+      if(askSuccessCopy) askSuccessCopy.textContent="نسخ الرمز";
+      if(askSuccess) askSuccess.hidden=false;
+      var askBox=askModal.querySelector(".modal"); if(askBox) askBox.scrollTop=0;
+    })
+    .catch(function(){
+      askSubmitBtn.disabled=false;
+      askStatus.textContent="تعذّر إرسال السؤال، حاول مرة أخرى";
+    });
   });
   function closeAsk(){ askModal.hidden=true; document.body.style.overflow=""; askOpen.focus(); }
   document.addEventListener("click",function(e){
