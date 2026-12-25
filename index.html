@@ -84,7 +84,10 @@ html[data-theme="dark"] .announce-logo{filter:brightness(1.22) drop-shadow(0 3px
 .home-card p{margin:0;color:var(--muted);font-size:.98rem;line-height:1.85}
 .home-card .when{color:var(--gold);font-weight:700}
 .home-actions{margin-top:12px!important;display:flex;flex-wrap:wrap;gap:8px}
-@media(max-width:640px){.home-announce-grid{grid-template-columns:1fr}}
+.poster-zoom{flex:0 0 auto;width:118px;padding:0;border:2px solid var(--gold2);border-radius:14px;overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:var(--shadow);line-height:0}
+.poster-zoom img{width:100%;height:auto;display:block}
+.poster-zoom:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+@media(max-width:640px){.home-announce-grid{grid-template-columns:1fr}.poster-zoom{width:104px}}
 .grad-card{grid-column:1/-1;cursor:default}
 .grad-card img{flex:0 0 auto;width:150px;max-width:38vw;border-radius:14px;border:2px solid var(--gold2);box-shadow:var(--shadow)}
 .grad-details{margin-top:12px;border-top:1px dashed var(--gold2);padding-top:10px}
@@ -210,6 +213,21 @@ html:not([data-theme="dark"]) .supervision-logo-link{background:#000;border-radi
 .qa-login-error{margin:0;color:#c0392b;font-weight:700;text-align:center}
 .qa-login-error[hidden]{display:none}
 .qa-admin-logout{display:block;margin:14px auto 0}
+.qa-track{border:2px solid var(--gold2);border-radius:16px;padding:18px;margin-top:16px;background:var(--alt);text-align:right}
+.qa-track h3{margin:0 0 6px;text-align:center;font-size:1.35rem}
+.qa-track p{color:var(--muted);margin:0 0 12px;line-height:1.8;text-align:center}
+.qa-track-form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.qa-track-form input{flex:1;min-width:210px;box-sizing:border-box;padding:11px 16px;border:1.5px solid var(--gold2);border-radius:12px;background:var(--bg);color:var(--ink);font-family:inherit;font-size:1.1rem;text-align:center;direction:ltr;letter-spacing:1px;text-transform:uppercase}
+.qa-track-form input:focus{outline:2px solid var(--pink);outline-offset:1px}
+.qa-track-result{margin-top:14px;display:grid;gap:12px}
+.qa-track-result:empty{margin-top:0}
+.qa-status{display:inline-block;border-radius:999px;padding:2px 16px 5px;font-weight:700;background:linear-gradient(120deg,#8a6d1f,#c9a227);color:#2a0a1a}
+.qa-status.done{background:linear-gradient(120deg,#a4135c,#c2185b);color:#fff}
+.qa-published-title{text-align:center;margin:24px 0 0;font-size:1.35rem}
+.ask-token{border:2px dashed var(--gold2);border-radius:16px;padding:14px 16px;margin:0 auto 14px;max-width:600px;text-align:center;background:var(--alt)}
+.ask-token p{margin:0;color:var(--muted);font-size:1rem;line-height:1.8}
+.ask-token-code{display:block;direction:ltr;font-family:monospace;font-size:1.7rem;font-weight:700;letter-spacing:3px;color:var(--pink);margin:4px 0}
+.ask-token .btn{padding:6px 24px 9px;font-size:1rem}
 
 .qa-admin-open:active{transform:scale(.96)}
 .admin-modal{z-index:70}
@@ -293,7 +311,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
   <h2>إعلانات المركز</h2>
   <div class="home-announce-grid">
     <div class="home-card" data-card-acc="tawhid-lesson" title="اضغطي لعرض تفاصيل إعلان درس التوحيد">
-      <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5.2C10.6 3.9 8.7 3 6.2 3H4v15h2.2c2 0 3.7.7 5.8 2.1 2.1-1.4 3.8-2.1 5.8-2.1H20V3h-2.2c-2.5 0-4.4.9-5.8 2.2zm0 13.1c-1.7-1-3.4-1.5-5.8-1.5H6V5h.2c2.2 0 3.9.8 5.8 2.6 1.9-1.8 3.6-2.6 5.8-2.6h.2v11.8h-.2c-2.4 0-4.1.5-5.8 1.5z"/></svg></span>
+      <button type="button" class="poster-zoom" data-full="assets/tawhid-poster.jpg" data-caption="إعلان شرح كتاب التوحيد" aria-label="تكبير صورة إعلان شرح كتاب التوحيد" title="اضغطي لتكبير الصورة"><img src="assets/tawhid-poster.jpg" alt="إعلان شرح كتاب التوحيد للإمام محمد بن عبد الوهاب رحمه الله، تقديم الدكتورة رحاب حجازي، الثلاثاء من كل أسبوع" loading="lazy"></button>
       <span><h3>درس شرح كتاب التوحيد</h3><p><span class="when">كل ثلاثاء ٧ مساءً</span> بتوقيت السودان، أونلاين على قناة الإسلام والسنة.</p>
       <p class="home-actions"><button type="button" class="btn pink" data-open-acc="tawhid-lesson">إعلان درس التوحيد</button> <a class="btn ghost" href="https://t.me/rehabhjazy" target="_blank" rel="noopener noreferrer">قناة الإسلام والسنة</a></p></span>
     </div>
@@ -576,6 +594,16 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 <div class="modal-backdrop qa-modal" id="qaModal" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="qaModalTitle">
     <h2 id="qaModalTitle">الأسئلة والإجابات</h2>
+    <section class="qa-track" aria-labelledby="qaTrackTitle">
+      <h3 id="qaTrackTitle">متابعة سؤالي</h3>
+      <p>أدخلي رمز المتابعة السري الذي ظهر لكِ عند إرسال سؤالك، لتظهر لكِ وحدك حالة سؤالك وإجابته.</p>
+      <form class="qa-track-form" id="qaTrackForm" autocomplete="off">
+        <input type="text" id="qaTrackInput" placeholder="SLW-XXXXXX" aria-label="رمز متابعة السؤال" required>
+        <button type="submit" class="btn pink">عرض سؤالي</button>
+      </form>
+      <div class="qa-track-result" id="qaTrackResult" aria-live="polite"></div>
+    </section>
+    <h3 class="qa-published-title">الأسئلة والإجابات المنشورة</h3>
     <div class="qa-list" id="qaAnswers" aria-live="polite"><p class="qa-empty">جارٍ تحميل الإجابات…</p></div>
     <button type="button" class="qa-admin-open" id="qaAdminOpenBtn" aria-haspopup="dialog">🔑 دخول المشرف العام</button>
     <button type="button" class="btn pink qa-modal-close" id="qaCloseBtn">إغلاق</button>
@@ -745,7 +773,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
   var lb=document.getElementById("locLightbox"),lbImg=document.getElementById("locLightboxImg"),
       lbCap=document.getElementById("locLightboxCap"),lbClose=document.getElementById("locLightboxClose"),lbLast=null;
   function closeLb(){lb.hidden=true;lbImg.src="";document.body.style.overflow="";if(lbLast)lbLast.focus();}
-  document.querySelectorAll(".loc-photo").forEach(function(ph){
+  document.querySelectorAll(".loc-photo,.poster-zoom").forEach(function(ph){
     ph.addEventListener("click",function(){
       lbLast=ph;lbImg.src=ph.getAttribute("data-full");
       lbImg.alt=ph.querySelector("img").alt;lbCap.textContent=ph.getAttribute("data-caption");
@@ -842,44 +870,95 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
       div.appendChild(qp); div.appendChild(actions); pending.appendChild(div);
     });
     }
-  fetch(url).then(function(r){ return r.text(); }).then(function(t){
-    var start=t.indexOf("{"), end=t.lastIndexOf("}");
-    if(start<0||end<start) throw new Error("bad response");
-    var data=JSON.parse(t.slice(start,end+1));
-    var rows=(data.table && data.table.rows) || [];
-    var qIdx=1, aIdx=2, showIdx=3, contactIdx=4, consentIdx=5;
-    // detect header row / column labels
-    var cols=(data.table && data.table.cols) || [];
-    cols.forEach(function(col,i){
-      var label=(col.label||"").trim();
-      if(label==="السؤال") qIdx=i;
-      if(label==="الإجابة") aIdx=i;
-      if(label==="إظهار") showIdx=i;
-      if(label.indexOf("تواصل")>=0) contactIdx=i;
-      if(label.indexOf("العرض العام")>=0||label.indexOf("موافقة")>=0) consentIdx=i;
+  var allItems=[];
+  function normalizeToken(v){ return String(v||"").trim().toUpperCase().replace(/\s+/g,""); }
+  function loadQa(){
+    return fetch(url,{cache:"no-store"}).then(function(r){ return r.text(); }).then(function(t){
+      var start=t.indexOf("{"), end=t.lastIndexOf("}");
+      if(start<0||end<start) throw new Error("bad response");
+      var data=JSON.parse(t.slice(start,end+1));
+      var rows=(data.table && data.table.rows) || [];
+      var qIdx=1, aIdx=2, showIdx=3, contactIdx=4, consentIdx=5, tokenIdx=6;
+      // detect header row / column labels (رمز المتابعة هو العمود السابع)
+      var cols=(data.table && data.table.cols) || [];
+      cols.forEach(function(col,i){
+        var label=(col.label||"").trim();
+        if(label==="السؤال") qIdx=i;
+        if(label==="الإجابة") aIdx=i;
+        if(label==="إظهار") showIdx=i;
+        if(label.indexOf("تواصل")>=0) contactIdx=i;
+        if(label.indexOf("العرض العام")>=0||label.indexOf("موافقة")>=0) consentIdx=i;
+        if(label.indexOf("رمز")>=0) tokenIdx=i;
+      });
+      var items=[], waiting=[], all=[];
+      rows.forEach(function(row){
+        var cells=row.c||[];
+        var q=cellText(cells[qIdx]), a=cellText(cells[aIdx]), show=cellText(cells[showIdx]),
+            contact=cellText(cells[contactIdx]), consent=cellText(cells[consentIdx]),
+            token=normalizeToken(cellText(cells[tokenIdx]));
+        if(q==="السؤال" && a==="الإجابة") return; // header row
+        if(!q) return;
+        all.push({q:q,a:a,token:token});
+        if(!a){ waiting.push({q:q,contact:contact}); return; } // بلا إجابة: لا تظهر للعامة، في قائمة المشرف فقط
+        if(show!=="نعم") return; // النشر العام بموافقة المشرفة: لا يظهر إلا ما اختارت إظهاره
+        if(consent==="لا") return; // وبموافقة السائلة على العرض العام
+        items.push({q:q,a:a});
+      });
+      allItems=all;
+      waitingItems=waiting;
+      pendingFailed=false;
+      if(isAdmin()) renderPending();
+      if(!items.length){ empty(); }
+      else{
+        box.innerHTML="";
+        items.forEach(function(it){
+          var div=document.createElement("div"); div.className="qa-item";
+          var qp=document.createElement("p"); qp.className="qa-q"; qp.textContent="السؤال: "+it.q;
+          var ap=document.createElement("p"); ap.className="qa-a"; ap.textContent="الإجابة: "+it.a;
+          div.appendChild(qp); div.appendChild(ap); box.appendChild(div);
+        });
+      }
+      return all;
     });
-    var items=[], waiting=[];
-    rows.forEach(function(row){
-      var cells=row.c||[];
-      var q=cellText(cells[qIdx]), a=cellText(cells[aIdx]), show=cellText(cells[showIdx]), contact=cellText(cells[contactIdx]), consent=cellText(cells[consentIdx]);
-      if(q==="السؤال" && a==="الإجابة") return; // header row
-      if(!q) return;
-      if(!a){ waiting.push({q:q,contact:contact}); return; } // بلا إجابة: لا تظهر للعامة، في قائمة المشرف فقط
-      if(show!=="نعم") return; // التحكم بيد المشرف: لا يظهر إلا ما اختارت إظهاره
-      if(consent==="لا") return; // موافقة السائلة على العرض العام: لا تعني عدم العرض
-      items.push({q:q,a:a});
-    });
-    waitingItems=waiting;
-    if(isAdmin()) renderPending();
-    if(!items.length){ empty(); return; }
-    box.innerHTML="";
-    items.forEach(function(it){
-      var div=document.createElement("div"); div.className="qa-item";
-      var qp=document.createElement("p"); qp.className="qa-q"; qp.textContent="السؤال: "+it.q;
-      var ap=document.createElement("p"); ap.className="qa-a"; ap.textContent="الإجابة: "+it.a;
-      div.appendChild(qp); div.appendChild(ap); box.appendChild(div);
-    });
-  }).catch(function(){ empty(); pendingFailed=true; if(isAdmin()) renderPending(); });
+  }
+  loadQa().catch(function(){ empty(); pendingFailed=true; if(isAdmin()) renderPending(); });
+  // متابعة سؤالي: بالرمز السري وحده تظهر للسائلة حالتها وإجابتها، منشورة كانت أم خاصة
+  var trackForm=document.getElementById("qaTrackForm"),
+      trackInput=document.getElementById("qaTrackInput"),
+      trackResult=document.getElementById("qaTrackResult");
+  function trackMessage(text){
+    trackResult.innerHTML="";
+    var p=document.createElement("p"); p.className="qa-empty"; p.textContent=text;
+    trackResult.appendChild(p);
+  }
+  if(trackForm) trackForm.addEventListener("submit",function(e){
+    e.preventDefault();
+    var token=normalizeToken(trackInput.value);
+    if(!token){ trackMessage("أدخلي رمز المتابعة السري أولًا."); return; }
+    trackMessage("جارٍ البحث عن سؤالك…");
+    loadQa().then(function(all){
+      var found=all.filter(function(it){ return it.token && it.token===token; });
+      if(!found.length){
+        trackMessage("لم يُعثر على سؤال بهذا الرمز. تأكدي من الرمز كما ظهر لكِ عند إرسال السؤال، فقد يكون سؤالك لم يصل بعد أو أُرسل قبل إضافة الرمز.");
+        return;
+      }
+      trackResult.innerHTML="";
+      found.forEach(function(it){
+        var div=document.createElement("div"); div.className="qa-item";
+        var st=document.createElement("p");
+        var badge=document.createElement("span");
+        badge.className="qa-status"+(it.a?" done":"");
+        badge.textContent=it.a?"تمت الإجابة":"قيد المراجعة";
+        st.appendChild(badge); div.appendChild(st);
+        var qp=document.createElement("p"); qp.className="qa-q"; qp.textContent="سؤالك: "+it.q;
+        div.appendChild(qp);
+        var ap=document.createElement("p"); ap.className="qa-a";
+        ap.textContent=it.a?("الإجابة: "+it.a):"لم تتم الإجابة بعد، عودي لاحقًا بنفس الرمز لمعرفة الإجابة بإذن الله.";
+        div.appendChild(ap);
+        trackResult.appendChild(div);
+      });
+    }).catch(function(){ trackMessage("تعذّر البحث الآن، حاولي مرة أخرى بعد قليل."); });
+  });
 })();
 </script>
 
@@ -895,6 +974,11 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="askModalTitle">
     <h2 id="askModalTitle">اطرحي سؤالك</h2>
     <p class="ask-privacy">نحرص على خصوصيتك: وسيلة التواصل التي تتركينها لن تُستخدم لغير إرسال الإجابة إليك، ولا يُطلب اسمك.</p>
+    <div class="ask-token">
+      <p>رمز متابعة سؤالك السري — احتفظي به، فبه وحدك تستطيعين معرفة حالة سؤالك وإجابته من «متابعة سؤالي». وهو ممتلئ جاهزًا في النموذج أدناه، فلا تحذفيه.</p>
+      <span class="ask-token-code" id="askTokenCode" dir="ltr">SLW-······</span>
+      <button type="button" class="btn" id="askTokenCopy">نسخ الرمز</button>
+    </div>
     <iframe class="ask-frame" id="askFrame" title="نموذج طرح السؤال دون اسم" loading="lazy" data-src="https://docs.google.com/forms/d/e/1FAIpQLSfGnfFfdnYdmr630gZ_4lxC72rCU_FajB9SeLBJIUm8iLbU4g/viewform?embedded=true"></iframe>
     <button type="button" class="btn pink qa-modal-close" id="askCloseBtn">إغلاق</button>
   </div>
@@ -903,9 +987,32 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 <script>
 (function(){
   var askModal=document.getElementById("askModal"),askOpen=document.getElementById("askOpenBtn"),
-      askClose=document.getElementById("askCloseBtn"),askFrame=document.getElementById("askFrame");
-  function openAsk(){ if(!askFrame.src) askFrame.src=askFrame.getAttribute("data-src");
+      askClose=document.getElementById("askCloseBtn"),askFrame=document.getElementById("askFrame"),
+      askTokenCode=document.getElementById("askTokenCode"),askTokenCopy=document.getElementById("askTokenCopy"),
+      currentToken="";
+  function makeToken(){
+    var alphabet="ABCDEFGHJKLMNPQRSTUVWXYZ23456789", out="", i, n;
+    if(window.crypto&&crypto.getRandomValues){
+      var buf=new Uint32Array(6); crypto.getRandomValues(buf);
+      for(i=0;i<6;i++) out+=alphabet[buf[i]%alphabet.length];
+    }else{
+      for(i=0;i<6;i++){ n=Math.floor(Math.random()*alphabet.length); out+=alphabet[n]; }
+    }
+    return "SLW-"+out;
+  }
+  function openAsk(){
+    currentToken=makeToken();
+    if(askTokenCode) askTokenCode.textContent=currentToken;
+    if(askTokenCopy) askTokenCopy.textContent="نسخ الرمز";
+    // النموذج يفتح ممتلئًا برمز المتابعة السري
+    askFrame.src=askFrame.getAttribute("data-src")+"&usp=pp_url&entry.2132815952="+encodeURIComponent(currentToken);
     askModal.hidden=false; document.body.style.overflow="hidden"; askClose.focus(); }
+  if(askTokenCopy) askTokenCopy.addEventListener("click",function(){
+    function done(){ askTokenCopy.textContent="تم نسخ الرمز ✓"; }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(currentToken).then(done).catch(function(){});
+    }
+  });
   function closeAsk(){ askModal.hidden=true; document.body.style.overflow=""; askOpen.focus(); }
   document.addEventListener("click",function(e){
     if(e.target.closest&&e.target.closest("#askOpenBtn,[data-ask-open]")) openAsk();
