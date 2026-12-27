@@ -107,6 +107,13 @@ html[data-theme="dark"] .announce-logo{filter:brightness(1.22) drop-shadow(0 3px
 .naqaa-gallery .wide img{height:300px}
 .naqaa-gallery .tall img{height:340px;object-position:center}
 @media(max-width:640px){.naqaa-gallery{grid-template-columns:1fr}.naqaa-gallery .poster-zoom img{height:240px}.naqaa-gallery .wide img{height:240px}.naqaa-gallery .tall img{height:380px}}
+/* Rekaz graduates certificates + words */
+.cert-toggle{display:block;width:min(520px,100%);margin:10px auto 0;padding:0;border:2px solid var(--gold2);border-radius:14px;overflow:hidden;background:#fff;cursor:pointer;box-shadow:var(--shadow);line-height:0}
+.cert-toggle img{width:100%;height:auto;display:block}
+.cert-toggle:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.cert-words-btn{text-align:center;margin-top:14px!important}
+.cert-words{margin-top:14px;border-top:1px dashed var(--gold2);padding-top:14px}
+.cert-words p{margin:0 0 12px;line-height:2}
 .acc-detail .detail-img{width:min(300px,80vw);display:block;margin:0 auto 14px;border-radius:14px;border:2px solid var(--gold2);box-shadow:var(--shadow)}
 /* centre photo slideshow */
 .center-slides{max-width:920px;margin:26px auto 0;padding:0 22px}
@@ -362,7 +369,6 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 <div class="home-announce" id="homeAnnounce" aria-label="إعلانات المركز">
   <h2>إعلانات المركز</h2>
   <div class="home-announce-buttons">
-    <button type="button" data-open-acc="graduation">🎓 تخريج رِكاز</button>
     <button type="button" data-open-acc="tawhid-lesson">📖 درس التوحيد</button>
     <button type="button" data-open-acc="weekly">🗓 اليوم العلمي</button>
   </div>
@@ -462,9 +468,10 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
     <div class="acc-item"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-prog-lectures"><span class="acc-title">محاضرات متنوعة</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-prog-lectures"><div class="acc-panel-inner"><div class="acc-detail">
       <p>محاربة الشبهات الفكرية والتحديات المعاصرة التي تواجه المرأة المسلمة.</p>
     </div></div></div></div>
-    <div class="acc-item" id="graduation"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-prog-graduation"><span class="acc-title">تخريج الدفعة الثانية من طالبات برنامج رِكاز – أُقيم السبت ٢٦ ديسمبر</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-prog-graduation"><div class="acc-panel-inner"><div class="acc-detail">
+    <div class="acc-item" id="graduation"><button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-prog-graduation"><span class="acc-title">تخريج الدفعة الثانية – السبت ٢٦ ديسمبر</span><span class="acc-arrow" aria-hidden="true">▾</span></button><div class="acc-panel" id="acc-prog-graduation"><div class="acc-panel-inner"><div class="acc-detail">
       <button type="button" class="poster-zoom" data-full="assets/rekaz-graduation.jpg?v=64" data-caption="إعلان تخريج الدفعة الثانية من طالبات برنامج رِكاز" aria-label="تكبير صورة إعلان التخريج" title="اضغط لتكبير الصورة"><img src="assets/rekaz-graduation.jpg?v=64" alt="إعلان تخريج الدفعة الثانية من طالبات برنامج رِكاز" loading="lazy"></button>
       <p class="time">أُقيم يوم السبت ٢٦ ديسمبر، من الساعة ٩ إلى ١١:٣٠ صباحًا، وكانت الدعوة عامة للنساء.</p>
+      <p><b>تخريج الدفعة الأولى</b></p>
       <p>أُقيم احتفال تخريج طالبات برنامج رِكاز لتأهيل طالبة العلم، وكانت الدعوة عامة للنساء.</p>
       <p><b>المكان:</b> صالة إنفينيتي في أم درمان: الملازمين، قريب لداخلية علي عبد الفتاح، بشارع مجلس المهن الطبية.</p>
       <p><b>الوقت:</b> من الساعة التاسعة وحتى الساعة الحادية عشرة والنصف صباحًا.</p>
@@ -486,6 +493,48 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
         <button type="button" class="poster-zoom" data-full="assets/graduation-6.jpg" data-caption="شهادات تخريج طالبات رِكاز" aria-label="تكبير صورة شهادات تخريج طالبات رِكاز" title="اضغط لتكبير الصورة"><img src="assets/graduation-6.jpg" alt="شهادات تخريج طالبات رِكاز" loading="lazy" decoding="async"></button>
         <button type="button" class="poster-zoom" data-full="assets/graduation-7.jpg" data-caption="شهادة تخريج من برنامج رِكاز" aria-label="تكبير صورة شهادة تخريج من برنامج رِكاز" title="اضغط لتكبير الصورة"><img src="assets/graduation-7.jpg" alt="شهادة تخريج من برنامج رِكاز" loading="lazy" decoding="async"></button>
         <button type="button" class="poster-zoom" data-full="assets/graduation-8.jpg" data-caption="ضيافة احتفال تخريج رِكاز على الطاولات" aria-label="تكبير صورة ضيافة احتفال تخريج رِكاز على الطاولات" title="اضغط لتكبير الصورة"><img src="assets/graduation-8.jpg" alt="ضيافة احتفال تخريج رِكاز على الطاولات" loading="lazy" decoding="async"></button>
+      </div>
+
+      <h3>خريجات رِكاز</h3>
+      <h3>الطالبة فاطمة الزهراء – من طالبات رِكاز</h3>
+      <button type="button" class="cert-toggle" data-words="fatimaWords" aria-expanded="false" aria-controls="fatimaWords" title="اضغط لقراءة كلماتها"><img src="assets/fatima-certificate.jpg" alt="شهادة الطالبة فاطمة الزهراء من برنامج رِكاز" loading="lazy" decoding="async"></button>
+      <p class="cert-words-btn"><button type="button" class="btn pink" data-words="fatimaWords" aria-expanded="false" aria-controls="fatimaWords">كلمات الطالبة فاطمة الزهراء</button></p>
+      <div class="cert-words" id="fatimaWords" hidden>
+        <p>#ركاز.. رحلة لم تكن مجرد دراسة، بل كانت بناءً وأثرًا. 🌿</p>
+        <p>الحمد لله الذي بنعمته تتم الصالحات، الحمد لله الذي بلّغنا ختام هذه الرحلة المباركة، رحلة طلب العلم في ركاز.</p>
+        <p>بعض التجارب لا يمكن اختصارها في كلمات، لأنها لا تضيف إلى رصيدنا العلمي فحسب، بل تترك في نفوسنا أثرًا، وتغيّر فينا أشياء كثيرة. ومن هذه التجارب بالنسبة لي تجربتي في ركاز، تلك الرحلة في رحاب العلم الشرعي.</p>
+        <p>في ركاز عشنا رحلة علمية متدرجة، نتعلم فيها أصول ديننا، ونتفقه في أمور عقيدتنا وعباداتنا، ونزداد معرفة بأحكام شرعنا. وتعلمنا أن العلم ليس مجرد متون تُحفظ، وإنما هو عبادة ومسؤولية، وأثر ينبغي أن يظهر في سلوكنا وأخلاقنا وحياتنا.</p>
+        <p>ومن أجمل ما تميزت به هذه الرحلة أنها جمعت بين العلم والصحبة الطيبة، وبين التلقي والمذاكرة، وبين التعلم والتواصي بالخير. فكانت لنا مجالس علم، وأوقات بذل واجتهاد، ورفقة اجتمعت على غاية عظيمة: طلب العلم الشرعي.</p>
+        <p>كانت أيضًا رحلةً في التهذيب والتأدب؛ تعلمنا فيها التواضع، وحسن الخلق، ولطف المعشر، ورزانة القول، والرفق بالناس والحكمة في التعامل. وأدركنا أن العلم لا بد أن يصحبه العمل، وأن تظهر ثمرته في أخلاقنا وعباداتنا وسلوكنا، وأن تكون طالبة العلم قدوةً بما تعلمت، حاملةً للعلم برفق وبصيرة.</p>
+        <p>إننا بحاجة إلى مثل هذه البيئات العلمية التي تعين المرأة المسلمة على التفقه في دينها، وتربطها بالعلم الشرعي، وتغرس فيها معنى المسؤولية تجاه نفسها وأسرتها ومجتمعها.</p>
+        <p>ولا أستطيع أن أتحدث عن ركاز دون ذكر معلمتي الحبيبة الشيخة الدكتورة رحاب حجازي، التي لم تكتفِ بأن تعلمنا العلم، بل حرصت على أن نتأدب بآدابه، وأن نتلقى ديننا على المنهج الصحيح السليم، على نهج السلف الصالح، فكانت لنا معلمة ومربية ومرشدة. مهما قلت فلن أوفيها حقها؛ بذلت الوقت والجهد، أسأل الله أن يجزيها عنا خير الجزاء، ويبارك في علمها وعملها، ويجعل ما غرسته فينا ثوابًا وأجرًا لا ينقطع. 🤍</p>
+        <p>مشرفاتنا العزيزات، أستاذة براءة وأستاذة رماز، جزاكم الله خيرًا على متابعتكنّ واهتمامكنّ، وعلى كل ما بذلتنّه من جهد وتعاون طوال هذه الرحلة. كنتنّ جزءًا جميلًا من تجربتنا، فجزاكنّ الله عنا خير الجزاء، وبارك فيكنّ وفي جهودكنّ. 🤍</p>
+        <p>إلى رفيقات رحلتي في ركاز، 🤍</p>
+        <p>جمعني طريق العلم بصحبة طيبة! سعيدة بكل لحظة جمعتني بكنّ، وبكل موقف تقاسمنا فيه الاجتهاد والتعب، والفرح والإنجاز، كنتنّ نعم الأخوات 💜 زانتِ الرحلة بصحبتكنّ وبوجودكنّ 💜</p>
+        <p>أنصح كل من تتوق نفسها لطلب العلم الشرعي أن تغتنم فرصة التسجيل في ركاز القادم. 🤍 تجربة تستحق أن تُعاش، وخطوة مباركة في طريق العلم والقرب من الله، مع معلمة ومربية فاضلة وعلى منهج قويم. لا تترددن، وأقبلن بقلوب متعطشة للعلم، فقد كانت هذه التجربة الخطوة التي طالما احتجنا إليها، وقد نِلنا ولله الحمد والمنة.</p>
+        <p>اللهم اجعل ما تعلمناه حجة لنا لا علينا، وارزقنا الإخلاص والقبول والعمل الصالح، وأن ينفع بنا، واجعلنا من طالبات العلم العاملات به، الداعيات إليه على بصيرة.</p>
+        <p>#ركاز.. بدايةً لأثرٍ عظيم بإذن الله. 🌿</p>
+        <p>الحمد لله على تمام النعمة، والحمد لله على بلوغ الختام. 🤍</p>
+      </div>
+      <h3 style="margin-top:34px">الطالبة ربا الحيلي – من طالبات رِكاز</h3>
+      <button type="button" class="cert-toggle" data-words="rubaWords" aria-expanded="false" aria-controls="rubaWords" title="اضغط لقراءة كلماتها"><img src="assets/ruba-certificate.jpg" alt="شهادة الطالبة ربا الحيلي من برنامج رِكاز" loading="lazy" decoding="async"></button>
+      <p class="cert-words-btn"><button type="button" class="btn pink" data-words="rubaWords" aria-expanded="false" aria-controls="rubaWords">كلمات الطالبة ربا الحيلي</button></p>
+      <div class="cert-words" id="rubaWords" hidden>
+        <p>#ركاز.. رحلة لم تكن مجرد دراسة، بل كانت بناءً وأثرًا. 🌿</p>
+        <p>الحمد لله الذي بنعمته تتم الصالحات، الحمد لله الذي بلّغنا ختام هذه الرحلة المباركة، رحلة طلب العلم في ركاز.</p>
+        <p>بعض التجارب لا يمكن اختصارها في كلمات، لأنها لا تضيف إلى رصيدنا العلمي فحسب، بل تترك في نفوسنا أثرًا، وتغيّر فينا أشياء كثيرة. ومن هذه التجارب بالنسبة لي تجربتي في ركاز، تلك الرحلة في رحاب العلم الشرعي.</p>
+        <p>في ركاز عشنا رحلة علمية متدرجة، نتعلم فيها أصول ديننا، ونتفقه في أمور عقيدتنا وعباداتنا، ونزداد معرفة بأحكام شرعنا. وتعلمنا أن العلم ليس مجرد متون تُحفظ، وإنما هو عبادة ومسؤولية، وأثر ينبغي أن يظهر في سلوكنا وأخلاقنا وحياتنا.</p>
+        <p>ومن أجمل ما تميزت به هذه الرحلة أنها جمعت بين العلم والصحبة الطيبة، وبين التلقي والمذاكرة، وبين التعلم والتواصي بالخير. فكانت لنا مجالس علم، وأوقات بذل واجتهاد، ورفقة اجتمعت على غاية عظيمة: طلب العلم الشرعي.</p>
+        <p>كانت أيضًا رحلةً في التهذيب والتأدب؛ تعلمنا فيها التواضع، وحسن الخلق، ولطف المعشر، ورزانة القول، والرفق بالناس والحكمة في التعامل. وأدركنا أن العلم لا بد أن يصحبه العمل، وأن تظهر ثمرته في أخلاقنا وعباداتنا وسلوكنا، وأن تكون طالبة العلم قدوةً بما تعلمت، حاملةً للعلم برفق وبصيرة.</p>
+        <p>إننا بحاجة إلى مثل هذه البيئات العلمية التي تعين المرأة المسلمة على التفقه في دينها، وتربطها بالعلم الشرعي، وتغرس فيها معنى المسؤولية تجاه نفسها وأسرتها ومجتمعها.</p>
+        <p>ولا أستطيع أن أتحدث عن ركاز دون ذكر معلمتي الحبيبة الشيخة الدكتورة رحاب حجازي، التي لم تكتفِ بأن تعلمنا العلم، بل حرصت على أن نتأدب بآدابه، وأن نتلقى ديننا على المنهج الصحيح السليم، على نهج السلف الصالح، فكانت لنا معلمة ومربية ومرشدة. مهما قلت فلن أوفيها حقها؛ بذلت الوقت والجهد، أسأل الله أن يجزيها عنا خير الجزاء، ويبارك في علمها وعملها، ويجعل ما غرسته فينا ثوابًا وأجرًا لا ينقطع. 🤍</p>
+        <p>مشرفاتنا العزيزات، أستاذة براءة وأستاذة رماز، جزاكم الله خيرًا على متابعتكنّ واهتمامكنّ، وعلى كل ما بذلتنّه من جهد وتعاون طوال هذه الرحلة. كنتنّ جزءًا جميلًا من تجربتنا، فجزاكنّ الله عنا خير الجزاء، وبارك فيكنّ وفي جهودكنّ. 🤍</p>
+        <p>إلى رفيقات رحلتي في ركاز، 🤍</p>
+        <p>جمعني طريق العلم بصحبة طيبة! سعيدة بكل لحظة جمعتني بكنّ، وبكل موقف تقاسمنا فيه الاجتهاد والتعب، والفرح والإنجاز، كنتنّ نعم الأخوات 💜 زانتِ الرحلة بصحبتكنّ وبوجودكنّ 💜</p>
+        <p>أنصح كل من تتوق نفسها لطلب العلم الشرعي أن تغتنم فرصة التسجيل في ركاز القادم. 🤍 تجربة تستحق أن تُعاش، وخطوة مباركة في طريق العلم والقرب من الله، مع معلمة ومربية فاضلة وعلى منهج قويم. لا تترددن، وأقبلن بقلوب متعطشة للعلم، فقد كانت هذه التجربة الخطوة التي طالما احتجنا إليها، وقد نِلنا ولله الحمد والمنة.</p>
+        <p>اللهم اجعل ما تعلمناه حجة لنا لا علينا، وارزقنا الإخلاص والقبول والعمل الصالح، وأن ينفع بنا، واجعلنا من طالبات العلم العاملات به، الداعيات إليه على بصيرة.</p>
+        <p>#ركاز.. بدايةً لأثرٍ عظيم بإذن الله. 🌿</p>
+        <p>الحمد لله على تمام النعمة، والحمد لله على بلوغ الختام. 🤍</p>
       </div>
       <p><a class="btn pink" href="https://maps.app.goo.gl/mY47RWWcdVt8YfKa7?g_st=ac" target="_blank" rel="noopener">📍 موقع صالة إنفينيتي</a></p>
     </div></div></div></div>
@@ -845,6 +894,16 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
     });
   });
 
+  // Rekaz graduates: certificate / button toggles the student's words below it
+  document.querySelectorAll("[data-words]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var box=document.getElementById(btn.getAttribute("data-words"));
+      if(!box)return;
+      var open=box.hidden;
+      box.hidden=!open;
+      document.querySelectorAll('[data-words="'+btn.getAttribute("data-words")+'"]').forEach(function(b){b.setAttribute("aria-expanded",open?"true":"false");});
+    });
+  });
   // search within accordion titles/details (deduplicated by title)
   var input=document.getElementById("searchInput"),results=document.getElementById("searchResults"),form=document.getElementById("siteSearch");
   var items=[].slice.call(document.querySelectorAll(".acc-item"));
