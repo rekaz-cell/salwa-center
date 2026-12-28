@@ -335,6 +335,34 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 .ask-status{text-align:center;color:var(--muted);margin:0;line-height:1.8}
 @media(max-width:640px){.bottom-item{font-size:.8rem;padding-inline:1px}.bottom-item svg{width:23px;height:23px}.bottom-ask .ask-circle{width:60px;height:60px;font-size:1.9rem;margin-top:-26px}.ask-modal .modal{padding:20px 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* شهادات طالبات ركاز 2 */
+.cover-btn{position:relative;display:block;width:min(640px,100%);margin:0 auto;padding:0;border:2px solid var(--gold2);border-radius:18px;overflow:hidden;background:#4a1226;cursor:pointer;box-shadow:var(--shadow),0 0 0 6px rgba(224,170,62,.12);transition:transform .3s ease}
+.cover-btn:hover,.cover-btn:focus-visible{transform:translateY(-3px)}
+.cover-btn img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.cover-btn .cover-hint{position:absolute;inset-inline:0;bottom:14px;display:flex;justify-content:center;pointer-events:none}
+.cover-btn .cover-hint span{background:linear-gradient(135deg,var(--goldsoft),var(--gold2));color:#3a1628;font-weight:700;padding:6px 26px;border-radius:999px;border:1px solid var(--gold);font-family:"Amiri",serif;font-size:1.05rem}
+.certs-viewer{margin-top:24px;animation:certOpen .45s ease}
+.certs-viewer[hidden]{display:none}
+@keyframes certOpen{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+.cert-stage{position:relative;border:2px solid var(--gold2);border-radius:18px;overflow:hidden;background:#fff;box-shadow:var(--shadow);touch-action:pan-y}
+.cert-stage button.cert-main{display:block;width:100%;padding:0;border:0;background:#fff;cursor:zoom-in}
+.cert-stage img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#fff;user-select:none;-webkit-user-drag:none}
+.cert-stage img.swap{animation:certFade .35s ease}
+@keyframes certFade{from{opacity:.25}to{opacity:1}}
+.cert-arrow{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1.5px solid var(--gold);background:linear-gradient(135deg,var(--goldsoft),var(--gold2));color:#3a1628;font-size:1.7rem;line-height:1;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;z-index:2}
+.cert-arrow.prev{inset-inline-start:10px}.cert-arrow.next{inset-inline-end:10px}
+.cert-caption{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap}
+.cert-name{font-family:"Amiri",serif;font-size:1.35rem;font-weight:700;color:var(--pink)}
+.cert-count{background:var(--alt);border:1px solid var(--line);border-radius:999px;padding:2px 18px;font-weight:700;color:var(--muted)}
+.cert-progress{height:5px;border-radius:99px;background:var(--alt);margin-top:10px;overflow:hidden}
+.cert-progress i{display:block;height:100%;width:9.09%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold2),var(--goldsoft));transition:width .35s ease}
+.cert-thumbs{display:flex;gap:10px;margin-top:16px;overflow-x:auto;padding:6px 2px 10px;scrollbar-width:thin}
+.cert-thumbs button{flex:0 0 auto;width:104px;padding:0;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;cursor:pointer;opacity:.72}
+.cert-thumbs button img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.cert-thumbs button.active{opacity:1;border-color:var(--gold2);box-shadow:0 0 0 3px rgba(224,170,62,.35)}
+@media(max-width:560px){.cert-arrow{width:42px;height:42px}.cert-thumbs button{width:84px}.cert-name{font-size:1.2rem}}
+@media(prefers-reduced-motion:reduce){.certs-viewer,.cert-stage img.swap{animation:none}}
 </style>
 </head>
 <body>
@@ -493,6 +521,37 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
         <button type="button" class="poster-zoom" data-full="assets/graduation-6.jpg" data-caption="شهادات تخريج طالبات رِكاز" aria-label="تكبير صورة شهادات تخريج طالبات رِكاز" title="اضغط لتكبير الصورة"><img src="assets/graduation-6.jpg" alt="شهادات تخريج طالبات رِكاز" loading="lazy" decoding="async"></button>
         <button type="button" class="poster-zoom" data-full="assets/graduation-7.jpg" data-caption="شهادة تخريج من برنامج رِكاز" aria-label="تكبير صورة شهادة تخريج من برنامج رِكاز" title="اضغط لتكبير الصورة"><img src="assets/graduation-7.jpg" alt="شهادة تخريج من برنامج رِكاز" loading="lazy" decoding="async"></button>
         <button type="button" class="poster-zoom" data-full="assets/graduation-8.jpg" data-caption="ضيافة احتفال تخريج رِكاز على الطاولات" aria-label="تكبير صورة ضيافة احتفال تخريج رِكاز على الطاولات" title="اضغط لتكبير الصورة"><img src="assets/graduation-8.jpg" alt="ضيافة احتفال تخريج رِكاز على الطاولات" loading="lazy" decoding="async"></button>
+      </div>
+
+
+      <h3>شهادات طالبات ركاز 2</h3>
+      <button class="cover-btn" type="button" id="certsCoverBtn" aria-expanded="false" aria-controls="certsViewer" title="اضغط لفتح شهادات الطالبات" aria-label="افتح شهادات طالبات ركاز 2">
+        <img src="assets/certificate-cover.jpg" alt="غلاف شهادات طالبات برنامج رِكاز" width="1200" height="800" loading="lazy">
+        <span class="cover-hint"><span>اضغطي لفتح الشهادات</span></span>
+      </button>
+      <div class="certs-viewer" id="certsViewer" hidden>
+        <div class="cert-stage" id="certStage">
+          <button type="button" class="cert-main" id="certMainBtn" aria-label="تكبير الشهادة"><img id="certMainImg" alt="شهادة طالبة من برنامج رِكاز"></button>
+          <button type="button" class="cert-arrow prev" id="certPrev" aria-label="الشهادة السابقة">›</button>
+          <button type="button" class="cert-arrow next" id="certNext" aria-label="الشهادة التالية">‹</button>
+        </div>
+        <div class="cert-caption"><span class="cert-name" id="certName" aria-live="polite"></span><span class="cert-count" id="certCount"></span></div>
+        <div class="cert-progress" aria-hidden="true"><i id="certProgress"></i></div>
+        <div class="cert-thumbs" id="certThumbs" aria-label="شهادات الطالبات">
+          <button type="button" data-index="0" aria-label="شهادة إيثار يوسف علي" title="إيثار يوسف علي"><img data-src="assets/certificates/cert-01.jpg" alt="شهادة إيثار يوسف علي" loading="lazy"></button>
+          <button type="button" data-index="1" aria-label="شهادة إيلاف نصر بخيت" title="إيلاف نصر بخيت"><img data-src="assets/certificates/cert-02.jpg" alt="شهادة إيلاف نصر بخيت" loading="lazy"></button>
+          <button type="button" data-index="2" aria-label="شهادة خنساء الحاج أحمد" title="خنساء الحاج أحمد"><img data-src="assets/certificates/cert-03.jpg" alt="شهادة خنساء الحاج أحمد" loading="lazy"></button>
+          <button type="button" data-index="3" aria-label="شهادة ربا الجيلي الأمين" title="ربا الجيلي الأمين"><img data-src="assets/certificates/cert-04.jpg" alt="شهادة ربا الجيلي الأمين" loading="lazy"></button>
+          <button type="button" data-index="4" aria-label="شهادة عسجد عبدالغني عبدالله" title="عسجد عبدالغني عبدالله"><img data-src="assets/certificates/cert-05.jpg" alt="شهادة عسجد عبدالغني عبدالله" loading="lazy"></button>
+          <button type="button" data-index="5" aria-label="شهادة فاطمة مرتضى ادم" title="فاطمة مرتضى ادم"><img data-src="assets/certificates/cert-06.jpg" alt="شهادة فاطمة مرتضى ادم" loading="lazy"></button>
+          <button type="button" data-index="6" aria-label="شهادة فاطمة الزهراء مدثر جبارة" title="فاطمة الزهراء مدثر جبارة"><img data-src="assets/certificates/cert-07.jpg" alt="شهادة فاطمة الزهراء مدثر جبارة" loading="lazy"></button>
+          <button type="button" data-index="7" aria-label="شهادة مثاني علي فضل المولىٰ" title="مثاني علي فضل المولىٰ"><img data-src="assets/certificates/cert-08.jpg" alt="شهادة مثاني علي فضل المولىٰ" loading="lazy"></button>
+          <button type="button" data-index="8" aria-label="شهادة مريم خالد الدليل" title="مريم خالد الدليل"><img data-src="assets/certificates/cert-09.jpg" alt="شهادة مريم خالد الدليل" loading="lazy"></button>
+          <button type="button" data-index="9" aria-label="شهادة هالة جمال محمد" title="هالة جمال محمد"><img data-src="assets/certificates/cert-10.jpg" alt="شهادة هالة جمال محمد" loading="lazy"></button>
+          <button type="button" data-index="10" aria-label="شهادة نسيبة عبد الباقي حسن" title="نسيبة عبد الباقي حسن"><img data-src="assets/certificates/cert-11.jpg" alt="شهادة نسيبة عبد الباقي حسن" loading="lazy"></button>
+        </div>
+        <p style="text-align:center;margin:6px 0 0;color:var(--muted)">تنقّلي بين الشهادات بالسحب أو الأسهم، واضغطي الشهادة لتكبيرها.</p>
+        <p style="text-align:center;margin-top:16px"><a class="btn ghost" href="assets/certificates/rekaz-certificates.pdf" target="_blank" rel="noopener">ملف الشهادات PDF</a></p>
       </div>
 
       <h3>خريجات رِكاز</h3>
@@ -1649,6 +1708,51 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
   function match(t){ return t && t.tagName==="TEXTAREA" && (t.id==="askQuestion" || t.closest(".qa-answer-form")); }
   document.addEventListener("input",function(e){ if(match(e.target)) grow(e.target); });
   document.addEventListener("click",function(){ setTimeout(function(){ document.querySelectorAll("#askQuestion,.qa-answer-form textarea").forEach(function(t){ if(!t.closest("[hidden]")) grow(t); }); },0); });
+})();
+</script>
+
+<script>
+(function(){
+  var CERTS=[{name:'إيثار يوسف علي',src:'assets/certificates/cert-01.jpg'},{name:'إيلاف نصر بخيت',src:'assets/certificates/cert-02.jpg'},{name:'خنساء الحاج أحمد',src:'assets/certificates/cert-03.jpg'},{name:'ربا الجيلي الأمين',src:'assets/certificates/cert-04.jpg'},{name:'عسجد عبدالغني عبدالله',src:'assets/certificates/cert-05.jpg'},{name:'فاطمة مرتضى ادم',src:'assets/certificates/cert-06.jpg'},{name:'فاطمة الزهراء مدثر جبارة',src:'assets/certificates/cert-07.jpg'},{name:'مثاني علي فضل المولىٰ',src:'assets/certificates/cert-08.jpg'},{name:'مريم خالد الدليل',src:'assets/certificates/cert-09.jpg'},{name:'هالة جمال محمد',src:'assets/certificates/cert-10.jpg'},{name:'نسيبة عبد الباقي حسن',src:'assets/certificates/cert-11.jpg'}];
+  var viewer=document.getElementById('certsViewer'),coverBtn=document.getElementById('certsCoverBtn'),
+  mainImg=document.getElementById('certMainImg'),mainBtn=document.getElementById('certMainBtn'),
+  nameEl=document.getElementById('certName'),countEl=document.getElementById('certCount'),
+  progressEl=document.getElementById('certProgress'),thumbsEl=document.getElementById('certThumbs');
+  if(!viewer||!coverBtn)return;
+  var thumbBtns=Array.prototype.slice.call(thumbsEl.querySelectorAll('button')),cur=0,loaded=false;
+  function show(i,focus){
+    cur=(i+CERTS.length)%CERTS.length;
+    mainImg.classList.remove('swap');void mainImg.offsetWidth;mainImg.classList.add('swap');
+    mainImg.src=CERTS[cur].src;mainImg.alt='شهادة '+CERTS[cur].name+' من برنامج رِكاز';
+    mainBtn.setAttribute('aria-label','تكبير شهادة '+CERTS[cur].name);
+    nameEl.textContent=CERTS[cur].name;countEl.textContent=(cur+1)+' من '+CERTS.length;
+    progressEl.style.width=((cur+1)/CERTS.length*100)+'%';
+    thumbBtns.forEach(function(b,j){b.classList.toggle('active',j===cur);});
+    if(focus&&thumbBtns[cur])thumbBtns[cur].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+    [cur+1,cur-1].forEach(function(k){var im=new Image();im.src=CERTS[(k+CERTS.length)%CERTS.length].src;});
+  }
+  coverBtn.addEventListener('click',function(){
+    var open=viewer.hidden;viewer.hidden=!open;
+    coverBtn.setAttribute('aria-expanded',open?'true':'false');
+    if(open){if(!loaded){loaded=true;thumbBtns.forEach(function(b){var im=b.querySelector('img');if(im&&im.dataset.src)im.src=im.dataset.src;});}
+      show(cur);viewer.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+  document.getElementById('certPrev').addEventListener('click',function(){show(cur-1,true);});
+  document.getElementById('certNext').addEventListener('click',function(){show(cur+1,true);});
+  thumbBtns.forEach(function(b){b.addEventListener('click',function(){show(parseInt(b.dataset.index,10),true);});});
+  var x0=null,y0=null,stage=document.getElementById('certStage');
+  stage.addEventListener('touchstart',function(e){x0=e.changedTouches[0].clientX;y0=e.changedTouches[0].clientY;},{passive:true});
+  stage.addEventListener('touchend',function(e){
+    if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
+    if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4)show(cur+(dx<0?1:-1),true);
+  },{passive:true});
+  mainBtn.addEventListener('click',function(){
+    var lb=document.getElementById('locLightbox'),im=document.getElementById('locLightboxImg'),
+    cap=document.getElementById('locLightboxCap'),cl=document.getElementById('locLightboxClose');
+    if(!lb)return;im.src=CERTS[cur].src;im.alt='شهادة '+CERTS[cur].name;
+    cap.textContent=CERTS[cur].name+' — '+(cur+1)+' من '+CERTS.length;
+    lb.hidden=false;document.body.style.overflow='hidden';if(cl)cl.focus();
+  });
 })();
 </script>
 </body>
